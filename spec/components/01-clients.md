@@ -1,0 +1,49 @@
+# Client management
+
+| | |
+|---|---|
+| **Status** | Draft |
+| **Prefix** | CLI |
+
+## 1. Purpose
+Single source of truth for SmartFuture's clients, their contacts, addresses and billing
+details. Does not hold financial balances (Invoicing) or assets (Asset service).
+
+## 2. Users and use cases
+| Role | Can do |
+|---|---|
+| Sales / account staff | Create and edit clients and contacts; search; view client summary |
+| Finance staff | Edit billing details and payment terms |
+| Administrator | Merge duplicates, archive clients, manage reference data |
+
+## 3. Functional requirements
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| CLI-001 | The system shall let staff create a client with legal name, type (company / individual), and a system-generated unique client number. | Must | Draft |
+| CLI-002 | The system shall store one or more contacts per client with name, job role, email, phone(s) and preferred contact method, with one contact marked primary. | Must | Draft |
+| CLI-003 | The system shall store multiple addresses per client, each typed as billing, site or delivery, with exactly one default billing address. | Must | Draft |
+| CLI-004 | The system shall store billing details per client: billing currency, payment terms (days), tax ID, invoice email recipients. | Must | Draft |
+| CLI-005 | The system shall let staff search clients by name, client number, contact name, email, phone and postcode. | Must | Draft |
+| CLI-006 | The system shall warn of likely duplicates (similar name, same email/phone/tax ID) when a client is created. | Should | Draft |
+| CLI-007 | The system shall let an administrator merge two duplicate clients, moving all contacts, assets and invoices to the surviving record. | Could | Draft |
+| CLI-008 | The system shall let clients be archived (not deleted) when they have assets or invoices; archived clients are hidden from default searches. | Must | Draft |
+| CLI-009 | The client page shall show a summary: contacts, assets held, open invoices and outstanding balance (read from other services). | Should | Draft |
+| CLI-010 | The system shall record known bank account names / payer names used by the client, to help payment matching. | Should | Draft |
+| CLI-011 | The system shall support import of the existing client list from a spreadsheet (CSV/XLSX) during setup. | Must | Draft |
+| CLI-012 | The system shall record consent / marketing preference per contact where required by privacy law. | Should | Draft |
+
+## 4. UI
+- **Client list:** searchable, filterable (status, type), export to CSV.
+- **Client detail:** tabs for Details, Contacts, Addresses, Assets, Invoices, Payments, Activity log.
+- **Create/edit client** form with duplicate warning.
+
+## 5. Interfaces
+**Provides:** client CRUD and search API; client summary API.
+**Publishes:** ClientCreated, ClientUpdated, ClientArchived, ClientsMerged.
+**Depends on:** Platform (auth, audit). Reads summaries from Asset, Invoicing, Reconciliation.
+
+## 6. Data
+Client, Contact, Address, known payer names. See [data model](../data-model.md).
+
+## 7. Open questions
+OQ-003 (source and size of existing client data), OQ-004 (privacy regime).

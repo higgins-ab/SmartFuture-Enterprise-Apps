@@ -1,0 +1,111 @@
+# Architecture
+
+Status: Draft. The deployment style (separate services vs. a modular monolith) is proposed
+in [ADR-0002](decisions/ADR-0002-modular-backend.md) and not yet agreed.
+
+## 1. Component overview
+
+```mermaid
+flowchart LR
+  subgraph UI["Web UI (single app, one area per component)"]
+    UC[Clients UI]
+    UK[Catalogue UI]
+    UA[Assets UI]
+    UI2[Invoicing UI]
+    UR[Reconciliation UI]
+    UAdm[Admin UI]
+  end
+
+  subgraph Backend
+    CLI[Client service]
+    CAT[Catalogue service]
+    AST[Asset service]
+    INV[Invoicing service]
+    REC[Reconciliation service]
+    PLT["Platform: identity, audit,<br/>documents, notifications"]
+  end
+
+  DB[(Database)]
+  AI["AI matching<br/>(LLM provider)"]
+  BANK["Mizuho Bank<br/>API or statement files"]
+  MAIL[Email]
+
+  UC --> CLI
+  UK --> CAT
+  UA --> AST
+  UI2 --> INV
+  UR --> REC
+  UAdm --> PLT
+
+  AST --> CLI
+  AST --> CAT
+  INV --> CLI
+  INV --> CAT
+  INV --> AST
+  REC --> INV
+  REC --> CLI
+  REC --> AI
+  REC --> BANK
+  PLT --> MAIL
+
+  CLI & CAT & AST & INV & REC & PLT --> DB
+```
+
+| Component | Responsibility | Spec |
+|---|---|---|
+| Client service | Clients, contacts, addresses, billing details | [clients](components/01-clients.md) |
+| Catalogue service | Products, services, prices, rental terms | [catalogue](components/02-catalogue.md) |
+| Asset service | Units bought/rented by clients, serial numbers, rentals, service history | [assets](components/03-customer-assets.md) |
+| Invoicing service | Invoices, credit notes, recurring rental invoices, expected payments | [invoicing](components/04-invoicing.md) |
+| Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
+| Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs | [platform](components/06-platform.md) |
+
+## 2. Dependency rules
+- Dependencies point one way: Reconciliation → Invoicing → Assets → Clients/Catalogue.
+  Lower components never call higher ones; they publish events instead.
+- Each service owns its data. Other services read it through that service's API, not
+  directly from its tables.
+- All UI calls go through the backend APIs; the UI holds no business rules.
+
+## 3. Key flows
+
+### 3.1 Sale or rental → invoice → payment → reconciliation
+```mermaid
+sequenceDiagram
+  actor Staff
+  participant AST as Asset service
+  participant INV as Invoicing service
+  participant REC as Reconciliation service
+  participant BANK as Mizuho Bank
+  participant AI as AI matching
+
+  Staff->>AST: Record sale/rental of catalogue item to client
+  AST-->>INV: AssetSold / RentalStarted event
+  INV->>INV: Create draft invoice (or rental schedule)
+  Staff->>INV: Review and issue invoice
+  INV-->>REC: InvoiceIssued (expected payment, due date)
+  BANK-->>REC: Statement transactions (API pull or file import)
+  REC->>REC: Rule-based matching (exact reference / amount)
+  REC->>AI: Unmatched transactions + open expected payments
+  AI-->>REC: Suggested matches with confidence and reason
+  Staff->>REC: Approve / reject / adjust suggestions
+  REC-->>INV: PaymentMatched → invoice marked paid / part-paid
+```
+
+### 3.2 Service work
+Staff record a service visit against a customer asset; billable service items create
+invoice lines in Invoicing; non-billable (e.g. warranty) work is recorded only.
+
+## 4. Events (initial list)
+| Event | Published by | Consumed by |
+|---|---|---|
+| ClientUpdated | Client | Invoicing (billing details cache) |
+| CatalogueItemPriceChanged | Catalogue | Invoicing (future invoices only) |
+| AssetSold / RentalStarted / RentalEnded | Asset | Invoicing |
+| ServiceRecorded (billable) | Asset | Invoicing |
+| InvoiceIssued / InvoiceCancelled / CreditNoteIssued | Invoicing | Reconciliation |
+| PaymentMatched / MatchReversed | Reconciliation | Invoicing |
+
+## 5. Technology
+Not yet decided. See OQ-010 (hosting) and OQ-011 (tech stack). For a small-scale internal
+system the default proposal is one web app, one backend deployment, one relational database.
