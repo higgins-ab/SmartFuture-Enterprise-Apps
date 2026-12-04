@@ -1,0 +1,29 @@
+# CLAUDE.md — how to maintain this repository
+
+This repository holds the **specification** for SmartFuture Enterprise Apps. There is no
+application code yet. All spec content lives under `spec/`.
+
+## Workflow
+- Never commit to `main` directly. Every change goes on a branch and through a pull request.
+- One logical change per PR (e.g. "Agree invoicing numbering rules"), so the PR history
+  reads as a decision log.
+- When a requirement changes, update every file that references it in the same PR
+  (component file, `spec/data-model.md`, `spec/architecture.md`, interfaces).
+- When an open question is answered, remove it from `spec/open-questions.md`, apply the
+  answer to the relevant files, and mention the question ID in the PR description.
+- Significant design choices get an ADR in `spec/decisions/` (copy the format of ADR-0001).
+
+## Requirement conventions
+- Requirement IDs are `<PREFIX>-<NNN>` and are **never reused or renumbered**. Retired
+  requirements stay in the table with status `Withdrawn`.
+- Prefixes: `CLI` clients, `CAT` catalogue, `AST` customer assets/stock, `INV` invoicing,
+  `REC` reconciliation, `PLT` platform/cross-cutting, `NFR` non-functional, `INT` integrations.
+- Each requirement row has: ID, requirement (one testable "shall" statement), priority
+  (MoSCoW: Must / Should / Could / Won't), status.
+- Status values: `Draft` → `Proposed` → `Agreed`. Use `Withdrawn` for removed items.
+- Write requirements as observable behaviour, not implementation.
+
+## Style
+- Markdown only; diagrams in Mermaid fenced blocks so GitHub renders them.
+- New component files start from `spec/templates/component-template.md`.
+- Unknowns are written as `OQ-NNN` entries in `spec/open-questions.md`, never guessed.
