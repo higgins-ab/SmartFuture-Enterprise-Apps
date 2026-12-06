@@ -33,6 +33,11 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 | CLI-012 | The system shall record the purpose of use and consent / marketing preference per contact as required by APPI (Japan's Act on the Protection of Personal Information), and by other privacy laws if other countries are added. | Should | Draft |
 | CLI-014 | Clients and contacts shall be shared across the group. Each client shall have a **client account** per legal entity it trades with, holding that entity's billing currency, payment terms, credit limit and invoice recipients. | Must | Draft |
 | CLI-015 | Staff shall only see a client's financial data (invoices, balances, payments) for entities where they have a role. | Must | Draft |
+| CLI-016 | Each client shall record the **originating legal entity**: the group company that first introduced the client. It is required, set on creation, and shown on the client page. | Must | Draft |
+| CLI-017 | The originating entity shall only be changed by an administrator, with a reason, and the change audited. Adding client accounts for other entities shall not change it. | Must | Draft |
+| CLI-018 | The system shall also record the date the client was introduced and the staff member who introduced them. | Should | Draft |
+| CLI-019 | Client lists and reports shall be filterable by originating entity, and show which entities the client trades with. | Should | Draft |
+| CLI-020 | Client names shall be stored in Japanese (with kana reading) and in English / romanised form; documents use the form matching their language. | Must | Draft |
 | CLI-013 | The system shall record a client's qualified invoice issuer registration number (T + 13 digits) where they have one, for information. | Could | Draft |
 
 ## 4. UI

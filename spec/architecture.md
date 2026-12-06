@@ -29,7 +29,8 @@ flowchart LR
 
   DB[(Database)]
   AI["AI matching<br/>(LLM provider)"]
-  BANK["Mizuho Bank<br/>API or statement files"]
+  BANK["Mizuho Bank API<br/>(file import fallback)"]
+  ODOO["Odoo<br/>(accounting)"]
   MAIL[Email]
 
   UC --> CLI
@@ -52,6 +53,9 @@ flowchart LR
   REC --> AI
   REC --> BANK
   PLT --> MAIL
+  INV --> ODOO
+  REC --> ODOO
+  STK --> ODOO
 
   CLI & CAT & AST & STK & INV & REC & PLT --> DB
 ```
@@ -64,7 +68,8 @@ flowchart LR
 | Inventory service | SmartFuture's own stock by location: receipts, transfers, dispatch, returns, parts, counts | [inventory](components/07-inventory.md) |
 | Invoicing service | Invoices, credit notes, recurring rental invoices, expected payments | [invoicing](components/04-invoicing.md) |
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
-| Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs | [platform](components/06-platform.md) |
+| Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
+| Odoo integration | Posts invoices, payments, bank lines, stock values and rental assets to Odoo | [odoo](integrations/odoo.md) |
 
 ## 2. Dependency rules
 - Dependencies point one way: Reconciliation → Invoicing → Assets → Inventory → Clients/Catalogue.

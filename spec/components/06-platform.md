@@ -18,11 +18,11 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-004 | Every create, update, delete, issue, approve and reverse action shall be written to an audit log with user, time, before and after values. | Must | Draft |
 | PLT-005 | Administrators shall be able to view and filter the audit log. | Should | Draft |
 | PLT-006 | The platform shall generate PDFs from templates (invoices, credit notes, statements). | Must | Draft |
-| PLT-007 | The platform shall send email from a SmartFuture address and record delivery status. | Should | Draft |
+| PLT-007 | The platform shall send email from the entity's address, using English or Japanese templates, and record delivery status. | Should | Draft |
 | PLT-008 | The platform shall run scheduled jobs (bank fetch, rental billing reminders, overdue reminders) with a visible job history. | Should | Draft |
 | PLT-009 | The web UI shall be a single application with navigation across all areas and a global search (clients, invoices, serial numbers). | Should | Draft |
 | PLT-010 | All lists shall support export to CSV. | Should | Draft |
-| PLT-011 | The UI shall support more than one language; which languages ship first is OQ-005. Dates, numbers and currency amounts shall be formatted for the user's locale (Japan: YYYY/MM/DD, ¥ with no decimals; Japanese era (和暦) display optional). | Must | Draft |
+| PLT-011 | The whole UI shall be available in **English and Japanese** at launch, and be able to add languages later. Dates, numbers and currency amounts shall be formatted for the user's locale (Japan: YYYY/MM/DD, ¥ with no decimals; Japanese era (和暦) display optional). | Must | Draft |
 | PLT-012 | The platform shall hold **legal entities** (see [ADR-0004](../decisions/ADR-0004-multi-entity.md)): legal name(s), registered address, country, functional currency, tax jurisdiction and registration numbers, time zone, locale, invoice number series, letterhead/logo and sender email. SmartFuture Japan (Asia/Tokyo, JPY) is the only entity at launch; adding another must be configuration plus country-specific rules, not a redesign. | Must | Draft |
 | PLT-013 | The platform shall hold the list of enabled currencies (ISO 4217, with minor units) and a dated exchange-rate table between currencies (at least to each entity's functional currency and the group reporting currency), maintained manually or by import. | Must | Draft |
 | PLT-014 | All timestamps shall be stored in UTC and displayed in the relevant legal entity's time zone (or the user's own, where set). | Must | Draft |
@@ -30,7 +30,10 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-017 | Users with roles in several entities shall be able to switch the active entity, and see combined lists where their roles allow. The entity selector may be hidden while only one entity exists. | Must | Draft |
 | PLT-018 | Every transactional record (asset, rental, stock, invoice, expected payment, bank transaction, match) shall carry the ID of the legal entity it belongs to, set on creation and never changed. | Must | Draft |
 | PLT-019 | Administrators shall be able to add a legal entity without code changes, provided its country's tax and invoice rules are already supported. | Should | Draft |
+| PLT-020 | Each user shall choose their language (English or Japanese), defaulting from their entity; they can switch at any time. | Must | Draft |
+| PLT-021 | Reference data shown to users (statuses, categories, roles, tax category names, email and document templates, error messages) shall be held in English and Japanese. | Must | Draft |
+| PLT-022 | Legal entity names and addresses shall be held in English and Japanese for use on documents. | Must | Draft |
 | PLT-015 | Text input and search shall handle Japanese (kanji, hiragana, katakana, full-/half-width characters) correctly. | Must | Draft |
 
 ## 3. Open questions
-OQ-005 (UI languages), OQ-010 (hosting), OQ-013 (identity provider), OQ-020 (intercompany), OQ-022 (group reporting).
+OQ-010 (hosting), OQ-013 (identity provider), OQ-020 (intercompany), OQ-022 (group reporting).

@@ -8,7 +8,7 @@
 ## 1. Purpose
 Creates, issues and tracks invoices and credit notes for sales, rentals and service work,
 and turns each issued invoice into an **expected payment** for Reconciliation. It is not a
-general ledger (see OQ-007 for accounting export).
+general ledger: accounting is done in Odoo ([ADR-0005](../decisions/ADR-0005-odoo-accounting.md)).
 
 ## 2. Users and use cases
 | Role | Can do |
@@ -28,16 +28,17 @@ general ledger (see OQ-007 for accounting export).
 | INV-005 | On issue, the invoice shall receive a sequential, gap-free number from the issuing entity's number series and become read-only. | Must | Draft |
 | INV-021 | Each invoice and credit note shall be issued by exactly one legal entity, using that entity's legal name, address, tax registration, letterhead, bank details and tax rules. | Must | Draft |
 | INV-022 | Invoices between two group entities (intercompany) shall be supported later (OQ-020); until then the system shall prevent invoicing a client record that represents another group entity. | Could | Draft |
-| INV-006 | The system shall generate an invoice PDF in SmartFuture's layout (Japanese, with English option), including bank transfer details and a unique **payment reference** short enough to fit in a Japanese bank transfer's remitter field. | Must | Draft |
+| INV-006 | The system shall generate an invoice PDF in the issuing entity's layout, in **Japanese or English** (per client account setting, default Japanese; bilingual layout optional), including bank transfer details and a unique **payment reference** short enough to fit in a Japanese bank transfer's remitter field. | Must | Draft |
 | INV-020 | Each invoice shall be in a single currency, defaulting to the client's billing currency; amounts shall be shown with that currency's symbol and decimal rules (JPY: no decimals). | Must | Draft |
-| INV-007 | The system shall email the invoice PDF to the client's invoice recipients and record when it was sent. | Should | Draft |
+| INV-007 | The system shall email the invoice PDF to the client's invoice recipients, with the email text in the invoice's language, and record when it was sent. | Should | Draft |
+| INV-023 | Each client account shall have a document language (Japanese or English) used for invoices, credit notes, statements and reminders. | Must | Draft |
 | INV-008 | Issued invoices can only be corrected by a credit note (full or partial), never edited or deleted. | Must | Draft |
 | INV-009 | Issuing an invoice shall create an expected payment (amount, currency, due date from payment terms, payment reference). | Must | Draft |
 | INV-010 | Invoice status shall follow: Draft → Issued → Part-paid → Paid, or Cancelled / Credited; updated from Reconciliation matches. | Must | Draft |
 | INV-011 | The system shall run rental billing in batch for a chosen period, producing draft invoices for review before issue. | Must | Draft |
 | INV-012 | The system shall show an aged debtors view (current, 1–30, 31–60, 61–90, 90+ days overdue), per entity and currency, with a group total in the group reporting currency. | Should | Draft |
 | INV-013 | The system shall produce payment reminder emails for overdue invoices, triggered manually or on a schedule. | Could | Draft |
-| INV-014 | The system shall export invoices, credit notes and payments for the accounting system. | Should | Draft |
+| INV-014 | The system shall post issued invoices, credit notes and payments to Odoo (see [Odoo integration](../integrations/odoo.md)). | Must | Draft |
 | INV-015 | The system shall support client statements listing invoices, credits and payments over a period. | Could | Draft |
 | INV-016 | The system shall support monthly consolidated invoicing per client (one invoice per closing date covering all items in the period), a common practice in Japan. | Should | Draft |
 | INV-017 | Issued invoices and credit notes shall be stored as electronic records meeting Japan's Electronic Books Maintenance Act (電子帳簿保存法) requirements for searchability and tamper-evidence. | Must | Draft |
@@ -58,4 +59,4 @@ general ledger (see OQ-007 for accounting export).
 Invoice, Invoice line, Credit note, Expected payment. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-007 (accounting system), OQ-008 (confirm invoice and retention rules with tax adviser), OQ-014 (approval threshold), OQ-015 (payment terms).
+OQ-023 (Odoo boundary), OQ-008 (confirm invoice and retention rules with tax adviser), OQ-014 (approval threshold), OQ-015 (payment terms).

@@ -29,7 +29,7 @@ Entities sit under one **group** (the SmartFuture group), which is the tenant of
 | Data | Scope | Notes |
 |---|---|---|
 | Users and roles | Group | Each user is granted roles **per entity** |
-| Clients and contacts | Group | One client record across the group, to avoid duplicates |
+| Clients and contacts | Group | One client record across the group, to avoid duplicates; each client records its **originating entity**, the company that introduced it (CLI-016) |
 | Client account (billing currency, payment terms, credit limit, invoice recipients) | Per entity | A client may trade with one or several entities |
 | Catalogue items | Group | Shared product/service definitions |
 | Item availability, prices, tax categories | Per entity | An entity chooses which items it sells and at what price |

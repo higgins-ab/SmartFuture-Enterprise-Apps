@@ -22,8 +22,8 @@ AI suggestion** before it affects an invoice.
 ### 3.1 Bank data
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| REC-001 | The system shall fetch transactions automatically from Mizuho Bank where an API is available (see [integration](../integrations/mizuho-bank.md)). | Should | Draft |
-| REC-002 | The system shall import bank statement files uploaded by staff, in the formats Mizuho provides (format list in OQ-009). | Must | Draft |
+| REC-001 | The system shall fetch transactions automatically from Mizuho Bank through Mizuho's API (see [integration](../integrations/mizuho-bank.md)). | Should | Draft |
+| REC-002 | As a fallback (API outage, historical backfill), the system shall import bank statement files uploaded by staff, in the formats Mizuho provides. | Should | Draft |
 | REC-003 | The system shall prevent duplicate import of the same transaction (by bank transaction ID, or by date + amount + reference hash). | Must | Draft |
 | REC-004 | The system shall support more than one bank account, each belonging to one legal entity and having one currency (JPY at launch). | Must | Draft |
 | REC-025 | A bank transaction shall only be matched to expected payments of the legal entity that owns the bank account. A payment received by the wrong entity shall be flagged as an exception. | Must | Draft |
@@ -35,7 +35,7 @@ AI suggestion** before it affects an invoice.
 | REC-010 | The system shall automatically match a credit to an expected payment when the payment reference and amount both match exactly. | Must | Draft |
 | REC-011 | The system shall support configurable rules (e.g. invoice number in reference text, known payer name + exact amount). | Should | Draft |
 | REC-012 | For transactions not matched by rules, the system shall request AI suggestions, providing the transaction details and candidate open expected payments. | Must | Draft |
-| REC-013 | Each AI suggestion shall include the proposed match (one-to-one, one-to-many or many-to-one), a confidence level and a plain-language reason. | Must | Draft |
+| REC-013 | Each AI suggestion shall include the proposed match (one-to-one, one-to-many or many-to-one), a confidence level and a plain-language reason, in the user's language (English or Japanese). | Must | Draft |
 | REC-014 | AI suggestions shall never be applied without explicit approval by a finance user. | Must | Draft |
 | REC-015 | The system shall support partial payments, overpayments and one payment covering several invoices, recording the amount allocated to each. | Must | Draft |
 | REC-022 | A transaction shall only be matched to expected payments in the same currency; cross-currency matching is out of scope until needed. | Must | Draft |
@@ -73,4 +73,4 @@ AI suggestion** before it affects an invoice.
 Bank account, Bank statement, Bank transaction, Match, Match allocation, AI suggestion log.
 
 ## 7. Open questions
-OQ-009 (Mizuho entity, API access and file formats), OQ-012 (AI provider and data residency).
+OQ-009 (Mizuho API access and contract), OQ-012 (AI provider and data residency).

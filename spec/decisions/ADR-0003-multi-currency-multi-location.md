@@ -40,12 +40,12 @@ or opens locations (offices, warehouses) elsewhere.
 **Locale**
 - All dates/times stored in UTC and shown in the legal entity's time zone (Asia/Tokyo for SmartFuture Japan).
 - Text is held so it can be translated; Japanese name/address fields (kana reading, postal
-  code format) are supported. Which UI languages ship first is OQ-005.
+  code format) are supported. English and Japanese are both required throughout (PLT-011, PLT-020–022).
 
 ## Alternatives considered
 - **JPY-only, add currencies later:** simplest now, but retrofitting currency onto every
   amount, invoice and bank transaction is expensive and risky.
-- **Full multi-currency general ledger now:** more than SmartFuture needs; accounting stays in the accounting system (OQ-007).
+- **Full multi-currency general ledger now:** more than SmartFuture needs; accounting stays in Odoo (ADR-0005).
 
 ## Consequences
 - Slightly more complex data model and UI (currency shown on amounts) from day one.

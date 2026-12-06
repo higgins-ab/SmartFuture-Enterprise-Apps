@@ -37,11 +37,11 @@ erDiagram
 
 | Entity | Owner | Key attributes |
 |---|---|---|
-| Client | Client service | client number, legal name, name kana reading, type (company/individual), country (default JP), status, billing currency (default JPY), payment terms, qualified invoice registration number (if any) |
-| Client account | Client service | client, legal entity, billing currency, payment terms, credit limit, invoice recipients, status |
+| Client | Client service | client number, originating legal entity, introduced date and by, legal name (Japanese and English), name kana reading, type (company/individual), country (default JP), status, billing currency (default JPY), payment terms, qualified invoice registration number (if any) |
+| Client account | Client service | client, legal entity, billing currency, document language (JA/EN), payment terms, credit limit, invoice recipients, status |
 | Contact | Client service | name, role, email, phone, preferred contact method, primary flag |
 | Address | Client service | type (billing/site/delivery), country, postcode, prefecture/region, city, lines |
-| Catalogue item | Catalogue service | SKU/code, name, type (product/service/rental plan), tax category, active flag |
+| Catalogue item | Catalogue service | SKU/code, name and description (EN/JA), type (product/service/rental plan), tax category, active flag |
 | Price | Catalogue service | item, price type (sale/rental per period/service rate), amount, currency, valid from/to |
 | Stock location | Inventory service | code, name, type (warehouse/office/van/repair), address, legal entity |
 | Stock unit | Inventory service | item, serial number, current location, status, condition, unit cost + currency |

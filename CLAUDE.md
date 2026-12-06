@@ -30,6 +30,9 @@ application code yet. All spec content lives under `spec/`.
   currency, tax rate, time zone or locale: see `spec/decisions/ADR-0003-multi-currency-multi-location.md`.
 - Multi-entity: every new transactional record or requirement must say which legal entity
   owns it, or that it is group-wide: see `spec/decisions/ADR-0004-multi-entity.md`.
+- Bilingual: anything users or clients read must be available in English and Japanese.
+- Accounting lives in Odoo (`spec/decisions/ADR-0005-odoo-accounting.md`); do not add
+  general-ledger features here.
 
 ## Style
 - Markdown only; diagrams in Mermaid fenced blocks so GitHub renders them.

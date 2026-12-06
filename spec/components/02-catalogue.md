@@ -20,6 +20,7 @@ quantities ([Inventory](07-inventory.md)).
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | CAT-001 | The system shall store catalogue items with a unique code, name, description, category and type: product, service, or rental plan. | Must | Draft |
+| CAT-014 | Item names, descriptions and category names shall be held in both English and Japanese; documents and screens use the language in use. | Must | Draft |
 | CAT-002 | The system shall flag whether a product can be sold, rented, serviced, or any combination. | Must | Draft |
 | CAT-003 | The system shall store prices per item, price type (sale price, rental rate per period, service rate per hour / per visit / fixed) and currency. JPY prices are required; prices in other currencies are optional. | Must | Draft |
 | CAT-004 | Prices shall have valid-from / valid-to dates so that price changes apply only from their effective date and past invoices are unaffected. | Must | Draft |
@@ -46,4 +47,4 @@ quantities ([Inventory](07-inventory.md)).
 Catalogue item, Price, Tax category. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-005 (UI languages).
+OQ-021 (confirm catalogue shared across entities).
