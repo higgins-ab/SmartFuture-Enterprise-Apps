@@ -14,6 +14,7 @@ Status: Draft. Figures are initial proposals for a small-scale internal system.
 | NFR-008 | Security | Dependencies scanned for known vulnerabilities; critical issues fixed within 14 days. | Should | Draft |
 | NFR-009 | Privacy | Personal data handled per APPI (Japan), including stated purpose of use, security measures, and disclosure/correction/deletion requests where not overridden by financial record retention. Other countries' laws are assessed when a location is added. | Must | Draft |
 | NFR-015 | Data residency | Data hosted in Japan by default (OQ-010); any transfer abroad, including to the AI provider (OQ-012), must meet APPI cross-border transfer rules. | Should | Draft |
+| NFR-016 | Data segregation | Access control shall enforce legal-entity boundaries in the backend, not only in the UI; automated tests shall prove a user cannot read or change another entity's data without a role there. | Must | Draft |
 | NFR-010 | Retention | Invoices, credit notes, bank transactions, matches and stock records retained for at least the period required by Japanese tax law (generally 7 years, longer in some cases; to confirm in OQ-008). | Must | Draft |
 | NFR-011 | Audit | Audit log is append-only and retained at least as long as financial records. | Must | Draft |
 | NFR-012 | Usability | Works in current Chrome, Edge and Safari on desktop; usable on tablet/phone for service and warehouse staff. | Should | Draft |

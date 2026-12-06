@@ -10,7 +10,7 @@ Get SmartFuture's bank account transactions into the Reconciliation service with
 manual effort as possible, and as soon as possible after the money arrives.
 
 ## 2. Options (to be confirmed with Mizuho)
-SmartFuture's account(s) are with Mizuho Bank in Japan, in JPY. API availability and
+SmartFuture Japan's account(s) are with Mizuho Bank in Japan, in JPY. Future entities may bank elsewhere (INT-008), and each bank connection belongs to one entity. API availability and
 file formats depend on the corporate banking service SmartFuture is contracted for and any
 onboarding/contract Mizuho requires for API access. None of the options below are
 confirmed yet.

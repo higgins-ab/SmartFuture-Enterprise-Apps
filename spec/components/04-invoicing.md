@@ -25,7 +25,9 @@ general ledger (see OQ-007 for accounting export).
 | INV-004 | The system shall calculate tax from each line's tax category and the client's tax status. For Japan, consumption tax shall be calculated on the total per tax rate per invoice, with rounding applied once per rate (rounding method configurable: round down / half up / up). | Must | Draft |
 | INV-018 | Japanese invoices shall meet the qualified invoice (適格請求書) requirements: SmartFuture's registration number (T + 13 digits), transaction dates, line descriptions with reduced-rate items marked, subtotal per tax rate, applicable tax rates, consumption tax amount per rate, and the recipient's name. | Must | Draft |
 | INV-019 | Credit notes issued against Japanese invoices shall meet the qualified return invoice (適格返還請求書) requirements. | Must | Draft |
-| INV-005 | On issue, the invoice shall receive a sequential, gap-free number and become read-only. | Must | Draft |
+| INV-005 | On issue, the invoice shall receive a sequential, gap-free number from the issuing entity's number series and become read-only. | Must | Draft |
+| INV-021 | Each invoice and credit note shall be issued by exactly one legal entity, using that entity's legal name, address, tax registration, letterhead, bank details and tax rules. | Must | Draft |
+| INV-022 | Invoices between two group entities (intercompany) shall be supported later (OQ-020); until then the system shall prevent invoicing a client record that represents another group entity. | Could | Draft |
 | INV-006 | The system shall generate an invoice PDF in SmartFuture's layout (Japanese, with English option), including bank transfer details and a unique **payment reference** short enough to fit in a Japanese bank transfer's remitter field. | Must | Draft |
 | INV-020 | Each invoice shall be in a single currency, defaulting to the client's billing currency; amounts shall be shown with that currency's symbol and decimal rules (JPY: no decimals). | Must | Draft |
 | INV-007 | The system shall email the invoice PDF to the client's invoice recipients and record when it was sent. | Should | Draft |
@@ -33,7 +35,7 @@ general ledger (see OQ-007 for accounting export).
 | INV-009 | Issuing an invoice shall create an expected payment (amount, currency, due date from payment terms, payment reference). | Must | Draft |
 | INV-010 | Invoice status shall follow: Draft → Issued → Part-paid → Paid, or Cancelled / Credited; updated from Reconciliation matches. | Must | Draft |
 | INV-011 | The system shall run rental billing in batch for a chosen period, producing draft invoices for review before issue. | Must | Draft |
-| INV-012 | The system shall show an aged debtors view (current, 1–30, 31–60, 61–90, 90+ days overdue), per currency and totalled in JPY. | Should | Draft |
+| INV-012 | The system shall show an aged debtors view (current, 1–30, 31–60, 61–90, 90+ days overdue), per entity and currency, with a group total in the group reporting currency. | Should | Draft |
 | INV-013 | The system shall produce payment reminder emails for overdue invoices, triggered manually or on a schedule. | Could | Draft |
 | INV-014 | The system shall export invoices, credit notes and payments for the accounting system. | Should | Draft |
 | INV-015 | The system shall support client statements listing invoices, credits and payments over a period. | Could | Draft |

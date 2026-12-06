@@ -23,7 +23,10 @@ SmartFuture Enterprise Apps is an internal system used by SmartFuture employees 
 SmartFuture operates in **Japan** only today. All clients are in Japan and all business is
 in **JPY**. The system must be **built to support multiple currencies and multiple
 locations** (countries, offices, warehouses) without redesign; see
-[ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md). Japan-specific rules apply
+[ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md). It is also a
+**multi-entity** system: several legal companies can share one system, each with its own
+invoices, bank accounts, stock and tax registration, while sharing clients and the catalogue;
+see [ADR-0004](decisions/ADR-0004-multi-entity.md). Japan-specific rules apply
 at launch: consumption tax, the qualified invoice system (インボイス制度), APPI for personal
 data, and Japanese bank formats.
 
@@ -46,7 +49,7 @@ payment matching.
 
 **Out of scope (for now):** general ledger / full accounting, payroll, purchase orders and
 supplier invoices (stock receipts *are* in scope; see OQ-016), customer self-service portal,
-payment collection (card/direct debit), multiple legal entities (OQ-019).
+payment collection (card/direct debit), intercompany transactions between group entities (OQ-020).
 
 ## 4. Scale
 Small scale initially: a single company, tens of users, thousands (not millions) of clients,
@@ -72,8 +75,10 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 | Customer asset | A specific product unit held by a client (bought, rented, or client-owned and serviced), tracked over its life. |
 | Stock location | A place SmartFuture holds stock: warehouse, office, service van, repair centre. |
 | Stock movement | Any change to stock: receipt, transfer, dispatch, return, parts use, adjustment. |
-| Operating location | A country/region SmartFuture operates in, with its time zone, tax jurisdiction and locale. Japan only at launch. |
-| Base currency | The currency used for company-wide reporting and stock valuation: JPY. |
+| Legal entity | A company in the SmartFuture group that issues invoices and owns bank accounts and stock, with its own country, functional currency and tax registration. SmartFuture Japan only at launch. |
+| Client account | A client's trading relationship with one legal entity: billing currency, payment terms, credit limit. |
+| Functional currency | The currency a legal entity keeps its books in (JPY for SmartFuture Japan). |
+| Group reporting currency | The currency used for group-wide totals across entities (JPY proposed). |
 | Service record | A record of service work performed on a customer asset. |
 | Expected payment | An amount SmartFuture expects to receive, derived from an issued invoice. |
 | Bank transaction | A credit/debit line from a bank statement. |

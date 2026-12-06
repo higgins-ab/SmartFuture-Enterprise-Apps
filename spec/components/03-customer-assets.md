@@ -32,6 +32,7 @@ It is the source of billable events for rentals and service work.
 | AST-009 | The system shall track warranty end dates and maintenance plan coverage per asset. | Should | Draft |
 | AST-010 | The system shall show upcoming events: rentals ending, warranties expiring, scheduled services due. | Should | Draft |
 | AST-011 | The system shall allow an asset to be transferred between clients or sites, keeping history. | Could | Draft |
+| AST-014 | Each customer asset, rental agreement and service record shall belong to the legal entity that sold, rents or services it, and billing shall go to that entity's invoicing. | Must | Draft |
 | AST-012 | The system shall keep a full status history per asset (active, under service, returned, retired). | Should | Draft |
 
 ## 4. UI

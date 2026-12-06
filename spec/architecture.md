@@ -125,10 +125,15 @@ currency); the stock becomes available to sell or rent.
 | InvoiceIssued / InvoiceCancelled / CreditNoteIssued | Invoicing | Reconciliation |
 | PaymentMatched / MatchReversed | Reconciliation | Invoicing |
 
-## 5. Multi-currency and multi-location
+## 5. Multi-entity, multi-currency and multi-location
 Built Japan-first, but every amount carries a currency, and countries, tax jurisdictions,
-time zones and stock locations are data rather than hard-coded. See
-[ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md).
+time zones and stock locations are data rather than hard-coded
+([ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md)).
+
+The system is **multi-entity** ([ADR-0004](decisions/ADR-0004-multi-entity.md)): every
+transactional record belongs to one legal entity; clients, contacts, the catalogue and
+users are shared across the group. Every service API takes the entity into account, and
+permission checks are made per entity in the backend.
 
 ## 6. Technology
 Not yet decided. See OQ-010 (hosting) and OQ-011 (tech stack). For a small-scale internal

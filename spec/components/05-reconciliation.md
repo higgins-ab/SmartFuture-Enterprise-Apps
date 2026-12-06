@@ -25,7 +25,8 @@ AI suggestion** before it affects an invoice.
 | REC-001 | The system shall fetch transactions automatically from Mizuho Bank where an API is available (see [integration](../integrations/mizuho-bank.md)). | Should | Draft |
 | REC-002 | The system shall import bank statement files uploaded by staff, in the formats Mizuho provides (format list in OQ-009). | Must | Draft |
 | REC-003 | The system shall prevent duplicate import of the same transaction (by bank transaction ID, or by date + amount + reference hash). | Must | Draft |
-| REC-004 | The system shall support more than one bank account, each with its own currency (JPY at launch). | Must | Draft |
+| REC-004 | The system shall support more than one bank account, each belonging to one legal entity and having one currency (JPY at launch). | Must | Draft |
+| REC-025 | A bank transaction shall only be matched to expected payments of the legal entity that owns the bank account. A payment received by the wrong entity shall be flagged as an exception. | Must | Draft |
 | REC-005 | Imported transactions shall be immutable; corrections are made through matches, not by editing bank data. | Must | Draft |
 
 ### 3.2 Matching

@@ -30,6 +30,7 @@ quantities ([Inventory](07-inventory.md)).
 | CAT-009 | The system shall support client-specific prices or discounts. | Could | Draft |
 | CAT-010 | The system shall support import of the existing product/service list from CSV/XLSX. | Must | Draft |
 | CAT-011 | The system shall flag whether a product is stock-tracked and its unit of measure (each, box, metre…). | Must | Draft |
+| CAT-013 | Catalogue items shall be shared across the group; each legal entity shall choose which items it offers and hold its own prices and tax categories for them. | Must | Draft |
 | CAT-012 | Prices shall be stated as tax-exclusive, with a per-item option to enter tax-inclusive prices (税込) that the system converts consistently. | Should | Draft |
 
 ## 4. UI

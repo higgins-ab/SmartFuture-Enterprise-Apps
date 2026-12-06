@@ -21,7 +21,7 @@ stock arriving is recorded as a goods receipt.
 | Warehouse staff | Receive stock, move it between locations, pick and dispatch, process returns, count stock |
 | Service staff | Take parts from stock (including van stock) for service work |
 | Sales / account staff | See availability before promising a sale or rental; reserve stock |
-| Finance staff | See stock value; approve write-offs and count adjustments |
+| Finance staff | See stock value and average costs; approve write-offs, count adjustments and cost corrections |
 | Administrator | Manage locations and reorder settings |
 
 ## 3. Functional requirements
@@ -31,7 +31,7 @@ stock arriving is recorded as a goods receipt.
 |---|---|---|---|
 | STK-001 | The system shall support multiple stock locations, each with a type (warehouse, office, service van, repair centre), an address and a country. | Must | Draft |
 | STK-002 | Locations may optionally be divided into bins/shelves for picking. | Could | Draft |
-| STK-003 | Each location shall belong to an operating location (see PLT-012) so that stock in other countries can be added later without redesign. | Should | Draft |
+| STK-003 | Each stock location shall belong to one legal entity, which owns the stock held there. | Must | Draft |
 
 ### 3.2 Stock records
 | ID | Requirement | Priority | Status |
@@ -40,7 +40,23 @@ stock arriving is recorded as a goods receipt.
 | STK-011 | The system shall track each serial-numbered unit individually, with its current location and status: in stock, reserved, at client (sold), at client (rented), in repair, in transit, written off. | Must | Draft |
 | STK-012 | The system shall show available quantity = on hand − reserved, per product and location, and in total. | Must | Draft |
 | STK-013 | The system shall record unit condition (new, refurbished, used, faulty) for serial-numbered units, notably rental units returned to stock. | Should | Draft |
-| STK-014 | The system shall record the unit cost of stock on receipt (in the currency paid and in JPY base currency) for valuation. | Should | Draft |
+| STK-014 | The system shall record the unit cost of stock on receipt (in the currency paid and converted to the owning entity's functional currency at the receipt date's exchange rate). | Must | Draft |
+
+### 3.2a Valuation: weighted average cost
+Stock is valued at **moving weighted average cost**, calculated **per product per legal
+entity** (all of that entity's locations share one average).
+
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| STK-040 | On each goods receipt, the system shall recalculate the product's average cost for the entity: (quantity on hand × current average cost + quantity received × receipt unit cost) ÷ (quantity on hand + quantity received). | Must | Draft |
+| STK-041 | Every outbound movement (sale dispatch, parts used, write-off, negative adjustment) shall be valued at the average cost at the time of the movement and record that cost on the movement. | Must | Draft |
+| STK-042 | Transfers between locations of the same entity shall not change the average cost. | Must | Draft |
+| STK-043 | A rental unit going out to a client shall record its cost at that time; when it returns to stock it shall re-enter at that recorded cost (and the average recalculated as for a receipt), unless OQ-017 decides rental units are depreciated. | Must | Draft |
+| STK-044 | Positive adjustments and stocktake gains shall enter at the current average cost unless Finance enters a different cost. | Must | Draft |
+| STK-045 | Average unit cost shall be held to at least 4 decimal places of the functional currency (even for JPY) to avoid rounding drift; movement values shall be rounded to the currency's minor unit (¥1). | Must | Draft |
+| STK-046 | If a receipt's cost is corrected after stock has already been issued, the system shall recalculate the average from that point and post the difference as a cost adjustment, with Finance approval and audit. | Should | Draft |
+| STK-047 | If quantity on hand reaches zero, the last average cost shall be kept as the starting cost for the next receipt; negative stock shall not be allowed. | Must | Draft |
+| STK-048 | The system shall report, per product and entity, the average cost history and the cost of goods issued in a period, for export to the accounting system. | Should | Draft |
 
 ### 3.3 Movements
 Every change to stock is a **movement** with a type, quantity, from/to location, user, time and reason; on-hand figures are derived from movements and never edited directly.
@@ -61,9 +77,10 @@ Every change to stock is a **movement** with a type, quantity, from/to location,
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | STK-030 | The system shall let a minimum (reorder) level be set per product per location, and alert warehouse staff when available stock falls below it. | Should | Draft |
-| STK-031 | The system shall report stock on hand and stock value (JPY) by location and product, at today's date or a past date. | Should | Draft |
+| STK-031 | The system shall report stock on hand and stock value (in the entity's functional currency) by entity, location and product, at today's date or a past date. | Should | Draft |
 | STK-032 | The system shall report rental fleet utilisation: units rented vs in stock vs in repair, per product. | Could | Draft |
 | STK-033 | The system shall support barcode/QR scanning of product codes and serial numbers on a mobile device or tablet. | Could | Draft |
+| STK-035 | Transfers between locations of **different** legal entities shall be blocked until intercompany transactions are supported (OQ-020). | Must | Draft |
 | STK-034 | The system shall support initial stock import from CSV/XLSX (quantities per location, serial numbers). | Must | Draft |
 
 ## 4. UI
@@ -84,4 +101,4 @@ Stock location, Stock unit (serialised), Stock balance (derived), Stock movement
 Reservation, Stocktake. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-016 (purchasing), OQ-017 (stock valuation method), OQ-018 (van stock and barcode scanning).
+OQ-016 (purchasing), OQ-017 (rental fleet depreciation), OQ-018 (van stock and barcode scanning).

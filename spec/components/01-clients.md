@@ -22,7 +22,7 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 | CLI-001 | The system shall let staff create a client with legal name, name reading (furigana/kana), type (company / individual), country (default Japan), and a system-generated unique client number. | Must | Draft |
 | CLI-002 | The system shall store one or more contacts per client with name, job role, email, phone(s) and preferred contact method, with one contact marked primary. | Must | Draft |
 | CLI-003 | The system shall store multiple addresses per client, each typed as billing, site or delivery, with exactly one default billing address. Address fields shall follow the country's format (Japan: postal code 〒NNN-NNNN, prefecture, city/ward, street, building). | Must | Draft |
-| CLI-004 | The system shall store billing details per client: billing currency (default JPY), payment terms (e.g. days, or Japanese closing-date terms such as 月末締め翌月末払い), tax status, invoice email recipients. | Must | Draft |
+| CLI-004 | The system shall store billing details per client account (see CLI-014): billing currency (default JPY), payment terms (e.g. days, or Japanese closing-date terms such as 月末締め翌月末払い), tax status, invoice email recipients. | Must | Draft |
 | CLI-005 | The system shall let staff search clients by name (kanji or kana), client number, contact name, email, phone and postcode. | Must | Draft |
 | CLI-006 | The system shall warn of likely duplicates (similar name, same email/phone/tax ID) when a client is created. | Should | Draft |
 | CLI-007 | The system shall let an administrator merge two duplicate clients, moving all contacts, assets and invoices to the surviving record. | Could | Draft |
@@ -31,6 +31,8 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 | CLI-010 | The system shall record known bank account names / payer names used by the client, to help payment matching. | Should | Draft |
 | CLI-011 | The system shall support import of the existing client list from a spreadsheet (CSV/XLSX) during setup. | Must | Draft |
 | CLI-012 | The system shall record the purpose of use and consent / marketing preference per contact as required by APPI (Japan's Act on the Protection of Personal Information), and by other privacy laws if other countries are added. | Should | Draft |
+| CLI-014 | Clients and contacts shall be shared across the group. Each client shall have a **client account** per legal entity it trades with, holding that entity's billing currency, payment terms, credit limit and invoice recipients. | Must | Draft |
+| CLI-015 | Staff shall only see a client's financial data (invoices, balances, payments) for entities where they have a role. | Must | Draft |
 | CLI-013 | The system shall record a client's qualified invoice issuer registration number (T + 13 digits) where they have one, for information. | Could | Draft |
 
 ## 4. UI
