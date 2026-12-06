@@ -51,11 +51,12 @@ entity** (all of that entity's locations share one average).
 | STK-040 | On each goods receipt, the system shall recalculate the product's average cost for the entity: (quantity on hand × current average cost + quantity received × receipt unit cost) ÷ (quantity on hand + quantity received). | Must | Draft |
 | STK-041 | Every outbound movement (sale dispatch, parts used, write-off, negative adjustment) shall be valued at the average cost at the time of the movement and record that cost on the movement. | Must | Draft |
 | STK-042 | Transfers between locations of the same entity shall not change the average cost. | Must | Draft |
-| STK-043 | A rental unit going out to a client shall record its cost at that time; when it returns to stock it shall re-enter at that recorded cost (and the average recalculated as for a receipt), unless OQ-017 decides rental units are depreciated. | Must | Draft |
+| STK-043 | A rental unit going out to a client shall record its cost at that time; when it returns to stock it shall re-enter at that recorded cost (and the average recalculated as for a receipt). Rental units are not depreciated in this system. | Must | Draft |
 | STK-044 | Positive adjustments and stocktake gains shall enter at the current average cost unless Finance enters a different cost. | Must | Draft |
 | STK-045 | Average unit cost shall be held to at least 4 decimal places of the functional currency (even for JPY) to avoid rounding drift; movement values shall be rounded to the currency's minor unit (¥1). | Must | Draft |
 | STK-046 | If a receipt's cost is corrected after stock has already been issued, the system shall recalculate the average from that point and post the difference as a cost adjustment, with Finance approval and audit. | Should | Draft |
 | STK-047 | If quantity on hand reaches zero, the last average cost shall be kept as the starting cost for the next receipt; negative stock shall not be allowed. | Must | Draft |
+| STK-049 | Depreciation of rental fleet units is done only in the accounting system. This system shall export, per rental unit, the data the accounting system's fixed-asset register needs: serial number, product, owning entity, cost, date first rented, current status, and date retired or written off. | Should | Draft |
 | STK-048 | The system shall report, per product and entity, the average cost history and the cost of goods issued in a period, for export to the accounting system. | Should | Draft |
 
 ### 3.3 Movements
@@ -101,4 +102,4 @@ Stock location, Stock unit (serialised), Stock balance (derived), Stock movement
 Reservation, Stocktake. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-016 (purchasing), OQ-017 (rental fleet depreciation), OQ-018 (van stock and barcode scanning).
+OQ-016 (purchasing), OQ-018 (van stock and barcode scanning).
