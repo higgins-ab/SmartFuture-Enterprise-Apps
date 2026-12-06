@@ -25,7 +25,7 @@ AI suggestion** before it affects an invoice.
 | REC-001 | The system shall fetch transactions automatically from Mizuho Bank where an API is available (see [integration](../integrations/mizuho-bank.md)). | Should | Draft |
 | REC-002 | The system shall import bank statement files uploaded by staff, in the formats Mizuho provides (format list in OQ-009). | Must | Draft |
 | REC-003 | The system shall prevent duplicate import of the same transaction (by bank transaction ID, or by date + amount + reference hash). | Must | Draft |
-| REC-004 | The system shall support more than one bank account and currency. | Should | Draft |
+| REC-004 | The system shall support more than one bank account, each with its own currency (JPY at launch). | Must | Draft |
 | REC-005 | Imported transactions shall be immutable; corrections are made through matches, not by editing bank data. | Must | Draft |
 
 ### 3.2 Matching
@@ -37,9 +37,12 @@ AI suggestion** before it affects an invoice.
 | REC-013 | Each AI suggestion shall include the proposed match (one-to-one, one-to-many or many-to-one), a confidence level and a plain-language reason. | Must | Draft |
 | REC-014 | AI suggestions shall never be applied without explicit approval by a finance user. | Must | Draft |
 | REC-015 | The system shall support partial payments, overpayments and one payment covering several invoices, recording the amount allocated to each. | Must | Draft |
+| REC-022 | A transaction shall only be matched to expected payments in the same currency; cross-currency matching is out of scope until needed. | Must | Draft |
+| REC-023 | The system shall handle short payments where the client deducted the bank transfer fee (振込手数料), letting staff write off the difference as a fee within a configurable limit. | Must | Draft |
 | REC-016 | The system shall let users match manually, searching open expected payments by client, amount, invoice number or date. | Must | Draft |
 | REC-017 | The system shall let users reverse a match, restoring invoice status, with the reason audited. | Must | Draft |
 | REC-018 | The system shall record for each match: method (rule / AI / manual), who approved it and when, and the AI confidence and reason if applicable. | Must | Draft |
+| REC-024 | Payer names shall be compared after normalising Japanese text (full-width/half-width kana, company-type abbreviations such as カ) / (カ, spacing). | Must | Draft |
 | REC-019 | Approved AI matches where the payer name was new shall offer to save that name to the client's known payer names (CLI-010). | Should | Draft |
 | REC-020 | The system shall classify unmatched items as exceptions (unknown payer, amount mismatch, duplicate payment, non-customer receipt) for follow-up. | Should | Draft |
 | REC-021 | The system shall report match rates (rule vs AI vs manual) and AI suggestion acceptance rate. | Could | Draft |

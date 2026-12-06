@@ -3,38 +3,50 @@
 | | |
 |---|---|
 | **Status** | Draft |
-| **Version** | 0.1 |
-| **Last updated** | 2026-12-04 |
+| **Version** | 0.2 |
+| **Last updated** | 2026-12-06 |
 
 ## 1. Purpose
 SmartFuture Enterprise Apps is an internal system used by SmartFuture employees to:
 
 1. Maintain the list of **clients** and their **contact details**.
 2. Maintain the **catalogue** of products and services SmartFuture sells, rents and services.
-3. Track the **customer assets** (stock) each client has **bought**, **rented** or has
+3. Track the **customer assets** each client has **bought**, **rented** or has
    **serviced** by SmartFuture.
-4. Produce and manage **invoices**.
-5. **Reconcile** expected customer payments against **bank statements**, with AI-assisted
+4. Track SmartFuture's own **warehouse stock**: products for sale, the rental fleet and
+   spare parts, across one or more locations.
+5. Produce and manage **invoices**.
+6. **Reconcile** expected customer payments against **bank statements**, with AI-assisted
    matching and an integration with Mizuho Bank where possible.
+
+### 1.1 Operating context
+SmartFuture operates in **Japan** only today. All clients are in Japan and all business is
+in **JPY**. The system must be **built to support multiple currencies and multiple
+locations** (countries, offices, warehouses) without redesign; see
+[ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md). Japan-specific rules apply
+at launch: consumption tax, the qualified invoice system (インボイス制度), APPI for personal
+data, and Japanese bank formats.
 
 ## 2. Users
 | Role | Description |
 |---|---|
 | Sales / account staff | Manage clients, contacts, and what each client has bought or rented. |
-| Service staff | Record service work against client assets. |
+| Service staff | Record service work against client assets; use spare parts from stock. |
+| Warehouse staff | Receive, move, dispatch and count stock; process rental returns. |
 | Finance staff | Raise invoices, run reconciliation, chase overdue payments. |
 | Administrator | Manage users, roles, reference data and integrations. |
 
 Only SmartFuture employees use the system. There is no customer-facing portal in scope (see OQ-001).
 
 ## 3. Scope
-**In scope:** the five functional areas above, each with a management UI and backend
+**In scope:** the six functional areas above, each with a management UI and backend
 service(s); a shared platform for sign-in, permissions, audit and document generation;
 bank statement import (Mizuho API where available, file import otherwise); AI-suggested
 payment matching.
 
-**Out of scope (for now):** general ledger / full accounting, payroll, procurement of stock
-from suppliers, customer self-service portal, payment collection (card/direct debit).
+**Out of scope (for now):** general ledger / full accounting, payroll, purchase orders and
+supplier invoices (stock receipts *are* in scope; see OQ-016), customer self-service portal,
+payment collection (card/direct debit), multiple legal entities (OQ-019).
 
 ## 4. Scale
 Small scale initially: a single company, tens of users, thousands (not millions) of clients,
@@ -57,7 +69,11 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 | Client | An organisation or person that buys, rents or has products serviced by SmartFuture. |
 | Contact | A named person at a client, with contact details. |
 | Catalogue item | A product or service SmartFuture offers, with prices. |
-| Customer asset | A specific product unit held by a client (bought or rented), tracked over its life. |
+| Customer asset | A specific product unit held by a client (bought, rented, or client-owned and serviced), tracked over its life. |
+| Stock location | A place SmartFuture holds stock: warehouse, office, service van, repair centre. |
+| Stock movement | Any change to stock: receipt, transfer, dispatch, return, parts use, adjustment. |
+| Operating location | A country/region SmartFuture operates in, with its time zone, tax jurisdiction and locale. Japan only at launch. |
+| Base currency | The currency used for company-wide reporting and stock valuation: JPY. |
 | Service record | A record of service work performed on a customer asset. |
 | Expected payment | An amount SmartFuture expects to receive, derived from an issued invoice. |
 | Bank transaction | A credit/debit line from a bank statement. |

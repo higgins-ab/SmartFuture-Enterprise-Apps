@@ -11,6 +11,7 @@ flowchart LR
     UC[Clients UI]
     UK[Catalogue UI]
     UA[Assets UI]
+    US[Stock UI]
     UI2[Invoicing UI]
     UR[Reconciliation UI]
     UAdm[Admin UI]
@@ -20,6 +21,7 @@ flowchart LR
     CLI[Client service]
     CAT[Catalogue service]
     AST[Asset service]
+    STK[Inventory service]
     INV[Invoicing service]
     REC[Reconciliation service]
     PLT["Platform: identity, audit,<br/>documents, notifications"]
@@ -33,12 +35,15 @@ flowchart LR
   UC --> CLI
   UK --> CAT
   UA --> AST
+  US --> STK
   UI2 --> INV
   UR --> REC
   UAdm --> PLT
 
   AST --> CLI
   AST --> CAT
+  AST --> STK
+  STK --> CAT
   INV --> CLI
   INV --> CAT
   INV --> AST
@@ -48,7 +53,7 @@ flowchart LR
   REC --> BANK
   PLT --> MAIL
 
-  CLI & CAT & AST & INV & REC & PLT --> DB
+  CLI & CAT & AST & STK & INV & REC & PLT --> DB
 ```
 
 | Component | Responsibility | Spec |
@@ -56,12 +61,13 @@ flowchart LR
 | Client service | Clients, contacts, addresses, billing details | [clients](components/01-clients.md) |
 | Catalogue service | Products, services, prices, rental terms | [catalogue](components/02-catalogue.md) |
 | Asset service | Units bought/rented by clients, serial numbers, rentals, service history | [assets](components/03-customer-assets.md) |
+| Inventory service | SmartFuture's own stock by location: receipts, transfers, dispatch, returns, parts, counts | [inventory](components/07-inventory.md) |
 | Invoicing service | Invoices, credit notes, recurring rental invoices, expected payments | [invoicing](components/04-invoicing.md) |
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs | [platform](components/06-platform.md) |
 
 ## 2. Dependency rules
-- Dependencies point one way: Reconciliation → Invoicing → Assets → Clients/Catalogue.
+- Dependencies point one way: Reconciliation → Invoicing → Assets → Inventory → Clients/Catalogue.
   Lower components never call higher ones; they publish events instead.
 - Each service owns its data. Other services read it through that service's API, not
   directly from its tables.
@@ -73,6 +79,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor Staff
+  participant STK as Inventory service
   participant AST as Asset service
   participant INV as Invoicing service
   participant REC as Reconciliation service
@@ -80,6 +87,7 @@ sequenceDiagram
   participant AI as AI matching
 
   Staff->>AST: Record sale/rental of catalogue item to client
+  AST->>STK: Dispatch unit (serial no.) from stock location
   AST-->>INV: AssetSold / RentalStarted event
   INV->>INV: Create draft invoice (or rental schedule)
   Staff->>INV: Review and issue invoice
@@ -93,19 +101,35 @@ sequenceDiagram
 ```
 
 ### 3.2 Service work
-Staff record a service visit against a customer asset; billable service items create
-invoice lines in Invoicing; non-billable (e.g. warranty) work is recorded only.
+Staff record a service visit against a customer asset; parts used are taken from stock
+(warehouse or van); billable service items create invoice lines in Invoicing; non-billable
+(e.g. warranty) work is recorded only.
+
+### 3.3 Rental return
+Staff end the rental in Assets; Inventory receives the unit back into a chosen location with
+its condition (ready to rent, needs repair, write-off); rental billing stops.
+
+### 3.4 Stock receipt
+Warehouse staff record goods arriving (product, quantity, serial numbers, unit cost and
+currency); the stock becomes available to sell or rent.
 
 ## 4. Events (initial list)
 | Event | Published by | Consumed by |
 |---|---|---|
 | ClientUpdated | Client | Invoicing (billing details cache) |
 | CatalogueItemPriceChanged | Catalogue | Invoicing (future invoices only) |
-| AssetSold / RentalStarted / RentalEnded | Asset | Invoicing |
-| ServiceRecorded (billable) | Asset | Invoicing |
+| AssetSold / RentalStarted / RentalEnded | Asset | Invoicing, Inventory |
+| ServiceRecorded | Asset | Invoicing (if billable), Inventory (parts used) |
+| StockReceived / StockMoved / StockAdjusted | Inventory | (reporting) |
+| StockBelowReorderLevel | Inventory | Platform (notifications) |
 | InvoiceIssued / InvoiceCancelled / CreditNoteIssued | Invoicing | Reconciliation |
 | PaymentMatched / MatchReversed | Reconciliation | Invoicing |
 
-## 5. Technology
+## 5. Multi-currency and multi-location
+Built Japan-first, but every amount carries a currency, and countries, tax jurisdictions,
+time zones and stock locations are data rather than hard-coded. See
+[ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md).
+
+## 6. Technology
 Not yet decided. See OQ-010 (hosting) and OQ-011 (tech stack). For a small-scale internal
 system the default proposal is one web app, one backend deployment, one relational database.
