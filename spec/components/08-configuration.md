@@ -103,12 +103,12 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Accounting | Stock entry summarisation | Entity | Daily / monthly; daily | INT-016 |
 | Assets | Service scheduling | Entity | On/off; off (OQ-006) | AST-010 |
 | Security | Sensitive settings list | Group | List; see CFG-007 | CFG-007 |
-| iPhone app | App enabled for entity | Entity | On/off; on | MOB-001 |
-| iPhone app | Biometric unlock period | Group | Hours; 8 | MOB-003 |
-| iPhone app | Offline working | Entity | On/off; on | MOB-050 |
-| iPhone app | Client signature on service | Entity | On/off; off | MOB-023 |
-| iPhone app | Restrict screenshots on sensitive screens | Group | On/off; off | MOB-063 |
-| iPhone app | Minimum app version allowed | Group | Version; to set | NFR-056 |
+| Mobile apps | Mobile apps enabled for entity (per platform) | Entity | On/off; on | MOB-001, MOB-011 |
+| Mobile apps | Biometric unlock period | Group | Hours; 8 | MOB-003 |
+| Mobile apps | Offline working | Entity | On/off; on | MOB-050 |
+| Mobile apps | Client signature on service | Entity | On/off; off | MOB-023 |
+| Mobile apps | Restrict screenshots on sensitive screens | Group | On/off; off | MOB-063 |
+| Mobile apps | Minimum app version allowed (per platform) | Group | Version; to set | NFR-056 |
 
 ## 5. Interfaces
 **Provides:** settings API (read effective value for a scope; subscribe to changes), feature-switch API.

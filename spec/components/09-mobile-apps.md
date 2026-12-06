@@ -1,4 +1,4 @@
-# iPhone app
+# Mobile apps (native: iPhone first, then iPad and Android)
 
 | | |
 |---|---|
@@ -6,16 +6,25 @@
 | **Prefix** | MOB |
 
 ## 1. Purpose
-A **native iPhone app** for staff who work away from a desk: service engineers at client
-sites, warehouse staff, and sales staff visiting clients. It also lets managers deal with
-approvals wherever they are. It is a second front end to the same backend as the web app
-([ADR-0007](../decisions/ADR-0007-web-and-iphone.md)) and holds no business rules of its own.
+**Native mobile apps** for staff who work away from a desk: service engineers at client
+sites, warehouse staff, and sales staff visiting clients. They also let managers deal with
+approvals wherever they are. They are additional front ends to the same backend as the web
+app ([ADR-0007](../decisions/ADR-0007-web-and-native-mobile.md)) and hold no business rules
+of their own.
 
-The web app remains the complete front end. The iPhone app covers the tasks in section 3;
-which further tasks it covers is OQ-029. The Configuration console is web only.
+| Release | Platform |
+|---|---|
+| First | **iPhone** (native, Swift/SwiftUI) |
+| Later | **iPad** (same Apple app, iPad layouts) |
+| Later | **Android** phones and tablets (native, Kotlin/Jetpack Compose) |
+
+The requirements below are written for every mobile app, whatever the platform, unless
+marked otherwise. "Mobile app" means each of these apps. The web app remains the complete
+front end; the mobile apps cover the tasks in section 3 (further tasks: OQ-029). The
+Configuration console is web only.
 
 ## 2. Users
-| Role | Main uses on iPhone |
+| Role | Main uses on mobile |
 |---|---|
 | Service staff | Look up assets, record service visits and parts used, take photos, get client sign-off |
 | Warehouse staff | Receive, move, pick and count stock using the camera to scan barcodes |
@@ -27,9 +36,12 @@ which further tasks it covers is OQ-029. The Configuration console is web only.
 ### 3.1 General
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| MOB-001 | The app shall be a native iPhone app, supporting the current and previous major iOS versions. | Must | Draft |
+| MOB-001 | The first mobile app shall be a native iPhone app, supporting the current and previous major iOS versions. | Must | Draft |
+| MOB-010 | The iPhone app shall be built so iPad support can be added later as the same app with layouts for the larger screen, without a rewrite. | Must | Draft |
+| MOB-011 | A native Android app (phones and tablets) shall later provide the same tasks as the iPhone app, supporting Android versions covering at least 90% of active devices at the time of release. | Should | Draft |
+| MOB-012 | Requirements, API contracts, acceptance tests and English/Japanese texts shall be shared between the mobile apps, so each platform implements the same behaviour. | Must | Draft |
 | MOB-002 | The app shall use only the same backend APIs as the web app; all validation, pricing, tax, permission and workflow rules are applied by the backend. | Must | Draft |
-| MOB-003 | Sign-in shall use the company identity provider with multi-factor authentication (PLT-001); after sign-in, the app may be unlocked with Face ID / Touch ID / device passcode for a configurable period. | Must | Draft |
+| MOB-003 | Sign-in shall use the company identity provider with multi-factor authentication (PLT-001); after sign-in, the app may be unlocked with the device's biometrics (Face ID / Touch ID on Apple; fingerprint or face unlock on Android) or passcode for a configurable period. | Must | Draft |
 | MOB-004 | The app shall respect the same per-entity roles and permissions as the web app (PLT-016) and offer the same entity switch (PLT-017). | Must | Draft |
 | MOB-005 | The app shall be available in English and Japanese, following the user's language setting (PLT-020). | Must | Draft |
 | MOB-006 | Features switched off in the Configuration console shall be hidden in the app as in the web app (CFG-031). | Must | Draft |
@@ -44,12 +56,12 @@ which further tasks it covers is OQ-029. The Configuration console is web only.
 | MOB-021 | Record a service visit (AST-007): work done, time spent, parts used from the engineer's van or a warehouse, billable or not. | Must | Draft |
 | MOB-022 | Attach photos taken with the camera to a service record. | Should | Draft |
 | MOB-023 | Capture the client's on-screen signature and name to confirm the service visit. | Could | Draft |
-| MOB-024 | Open the site address in Apple Maps and call or email a client contact from the app. | Should | Draft |
+| MOB-024 | Open the site address in the device's maps app and call or email a client contact from the app. | Should | Draft |
 
 ### 3.3 Warehouse
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| MOB-030 | Scan product barcodes and serial numbers with the iPhone camera (STK-033). | Must | Draft |
+| MOB-030 | Scan product barcodes and serial numbers with the device camera (STK-033). | Must | Draft |
 | MOB-031 | Record goods receipts, transfers, rental returns (with condition) and adjustments (STK-020–025). | Must | Draft |
 | MOB-032 | Carry out stocktake counts by scanning (STK-026). | Should | Draft |
 | MOB-033 | Check stock availability by product and location. | Must | Draft |
@@ -77,10 +89,17 @@ which further tasks it covers is OQ-029. The Configuration console is web only.
 | MOB-062 | The app shall support management through a mobile device management (MDM) service if SmartFuture uses one (OQ-030). | Should | Draft |
 | MOB-063 | Screenshots and copying of sensitive screens may be restricted by a run-time setting. | Could | Draft |
 
-## 4. Interfaces
+## 4. Distribution and accounts
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| MOB-070 | The Apple Developer account is held by the SmartFuture project owner; it should be enrolled as an organisation in SmartFuture's legal name, with at least one other administrator, and app signing credentials held in the secrets manager. | Must | Draft |
+| MOB-071 | The app shall be distributed privately to SmartFuture staff (method in OQ-030), with a test channel (e.g. TestFlight) for pilot users before each release. | Must | Draft |
+
+## 5. Interfaces
 **Uses:** the backend component APIs (versioned, NFR-047) and the notification service.
-Push notifications are sent through Apple's push service behind a notification connector
+Push notifications are sent through each platform's push service (Apple Push Notification
+service; Firebase Cloud Messaging for Android later) behind a notification connector
 (architecture §2).
 
-## 5. Open questions
-OQ-029 (tasks on iPhone beyond section 3; iPad; Android), OQ-030 (distribution and device management).
+## 6. Open questions
+OQ-029 (further tasks; offline need), OQ-030 (distribution and device management).

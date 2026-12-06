@@ -48,7 +48,7 @@ Only SmartFuture employees use the system. There is no customer-facing portal in
 
 ## 3. Scope
 **In scope:** the six functional areas above, each with backend service(s) and screens in
-the **web app**, plus a **native iPhone app** for field service, warehouse, sales and
+the **web app**, plus **native mobile apps** (iPhone first; iPad and Android later) for field service, warehouse, sales and
 approvals; a shared platform for sign-in, permissions, audit and document generation;
 bank statement import (Mizuho API, with file import as fallback); AI-suggested
 payment matching.
@@ -66,7 +66,7 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 |---|---|
 | [`architecture.md`](architecture.md) | Components, how they interact, key flows |
 | [`data-model.md`](data-model.md) | Core entities and relationships |
-| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) and [`09-iphone-app.md`](components/09-iphone-app.md) (native iPhone app) |
+| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) and [`09-mobile-apps.md`](components/09-mobile-apps.md) (native mobile apps) |
 | [`integrations/mizuho-bank.md`](integrations/mizuho-bank.md) | Bank data integration (Mizuho API) |
 | [`integrations/accounting.md`](integrations/accounting.md) | Accounting integration: package-neutral connector, Odoo first |
 | [`non-functional.md`](non-functional.md) | Security, availability, performance, data retention |

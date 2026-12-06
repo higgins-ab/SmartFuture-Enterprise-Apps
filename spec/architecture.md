@@ -18,8 +18,8 @@ flowchart LR
     UCfg[Configuration console]
   end
 
-  IOS["iPhone app<br/>(field, warehouse, sales, approvals)"]
-  APNS["Apple push<br/>notifications"]
+  IOS["Native mobile apps<br/>iPhone first; iPad, Android later"]
+  APNS["Push services<br/>(Apple; Google later)"]
 
   subgraph Backend
     CLI[Client service]
@@ -80,7 +80,7 @@ flowchart LR
 | Invoicing service | Invoices, credit notes, recurring rental invoices, expected payments | [invoicing](components/04-invoicing.md) |
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
-| iPhone app | Native app for field service, warehouse, sales and approvals; same backend APIs as the web app | [iPhone app](components/09-iphone-app.md) |
+| Mobile apps | Native apps (iPhone first; iPad and Android later) for field service, warehouse, sales and approvals; same backend APIs as the web app | [mobile apps](components/09-mobile-apps.md) |
 | Configuration | Run-time settings, feature switches, companies, countries and locations; separate console | [configuration](components/08-configuration.md) |
 | Accounting connector | Sends accounting documents (invoices, payments, bank lines, stock values, rental assets) to the accounting package; one connector per package, Odoo first | [accounting](integrations/accounting.md) |
 
@@ -89,8 +89,9 @@ flowchart LR
   Lower components never call higher ones; they publish events instead.
 - Each service owns its data. Other services read it through that service's API, not
   directly from its tables.
-- **Two front ends, one backend:** the web app and the native iPhone app call the same
-  versioned backend APIs; neither holds business rules ([ADR-0007](decisions/ADR-0007-web-and-iphone.md)).
+- **Several front ends, one backend:** the web app and the native mobile apps (iPhone first,
+  iPad and Android later) call the same versioned backend APIs; none holds business rules
+  ([ADR-0007](decisions/ADR-0007-web-and-native-mobile.md)).
 - **Policies are configuration.** Limits, thresholds, approvals, optional features and the
   number of companies, countries and locations are read from the Configuration service at
   run time, never hard-coded ([ADR-0006](decisions/ADR-0006-runtime-configuration.md)).

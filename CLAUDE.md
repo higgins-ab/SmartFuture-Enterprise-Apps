@@ -17,7 +17,7 @@ application code yet. All spec content lives under `spec/`.
 - Requirement IDs are `<PREFIX>-<NNN>` and are **never reused or renumbered**. Retired
   requirements stay in the table with status `Withdrawn`.
 - Prefixes: `CLI` clients, `CAT` catalogue, `AST` customer assets, `STK` warehouse stock/inventory, `INV` invoicing,
-  `REC` reconciliation, `PLT` platform/cross-cutting, `CFG` configuration, `MOB` iPhone app, `NFR` non-functional, `INT` integrations.
+  `REC` reconciliation, `PLT` platform/cross-cutting, `CFG` configuration, `MOB` mobile apps, `NFR` non-functional, `INT` integrations.
 - Each requirement row has: ID, requirement (one testable "shall" statement), priority
   (MoSCoW: Must / Should / Could / Won't), status.
 - Status values: `Draft` → `Proposed` → `Agreed`. Use `Withdrawn` for removed items.
