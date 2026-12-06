@@ -20,6 +20,7 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-018 | For initial set-up only: which warehouses/stock locations exist today? (Number of locations, van stock and scanning are run-time settings.) | Inventory (data set-up) | | Open |
 | OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
 | OQ-025 | Odoo Online: does SmartFuture's plan include external API access? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
+| OQ-028 | Confirm non-functional targets: business hours for availability, RPO/RTO, support hours and incident response times, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). Who will provide support: in-house or a supplier? | NFR | | Open |
 
 ## Answered
 | ID | Question | Answer | Date | Applied in |

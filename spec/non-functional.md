@@ -1,24 +1,117 @@
 # Non-functional requirements
 
-Status: Draft. Figures are initial proposals for a small-scale internal system.
+| | |
+|---|---|
+| **Status** | Draft |
+| **Prefix** | NFR |
 
-| ID | Area | Requirement | Priority | Status |
-|---|---|---|---|---|
-| NFR-001 | Scale | Support up to 50 named users, 20 concurrent; 10,000 clients; 50,000 assets; 10 stock locations and 100,000 stock movements per year; 20,000 invoices and 50,000 bank transactions per year, without redesign. | Must | Draft |
-| NFR-002 | Performance | Searches and page loads complete in under 2 seconds for 95% of requests. | Should | Draft |
-| NFR-003 | Performance | AI suggestions for a day's unmatched transactions are available within 5 minutes of import. | Should | Draft |
-| NFR-004 | Availability | Available during SmartFuture business hours with 99.5% monthly availability; planned maintenance outside business hours. | Should | Draft |
-| NFR-005 | Backup | Database backed up daily with point-in-time recovery; restore tested quarterly. RPO ≤ 24h (target 1h), RTO ≤ 1 business day. | Must | Draft |
-| NFR-006 | Security | All traffic encrypted in transit (TLS); data encrypted at rest. | Must | Draft |
-| NFR-007 | Security | Principle of least privilege for users and services; no shared accounts. | Must | Draft |
-| NFR-008 | Security | Dependencies scanned for known vulnerabilities; critical issues fixed within 14 days. | Should | Draft |
-| NFR-009 | Privacy | Personal data handled per APPI (Japan), including stated purpose of use, security measures, and disclosure/correction/deletion requests where not overridden by financial record retention. Other countries' laws are assessed when a location is added. | Must | Draft |
-| NFR-015 | Data residency | Data hosted in Japan by default (OQ-010); any transfer abroad, including to the AI provider (OQ-012), must meet APPI cross-border transfer rules. | Should | Draft |
-| NFR-016 | Data segregation | Access control shall enforce legal-entity boundaries in the backend, not only in the UI; automated tests shall prove a user cannot read or change another entity's data without a role there. | Must | Draft |
-| NFR-017 | Localisation | All user-facing text is externalised for translation; a release shall not contain untranslated English or Japanese text; layouts shall be tested in both languages. | Must | Draft |
-| NFR-018 | Configurability | No release or restart shall be needed to add a legal entity, country (with supported rules), stock location, bank account or user, or to change any setting in the registry. | Must | Draft |
-| NFR-010 | Retention | Invoices, credit notes, bank transactions, matches and stock records retained for at least the period required by Japanese tax law (generally 7 years, longer in some cases; to confirm in OQ-008). | Must | Draft |
-| NFR-011 | Audit | Audit log is append-only and retained at least as long as financial records. | Must | Draft |
-| NFR-012 | Usability | Works in current Chrome, Edge and Safari on desktop; usable on tablet/phone for service and warehouse staff. | Should | Draft |
-| NFR-013 | Maintainability | Each component has automated tests covering its "Must" requirements. | Should | Draft |
-| NFR-014 | Cost | Running cost appropriate to a small business; target to be set in OQ-010. | Should | Draft |
+Figures are initial proposals for a small-scale internal system that must grow to several
+companies and countries. Targets marked *(confirm)* are to be agreed in OQ-028. IDs are not
+in numeric order because requirements are grouped by area and IDs are never renumbered.
+
+## 1. Capacity and growth
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-001 | **Launch volumes:** 50 named users (20 concurrent); 10,000 clients; 50,000 customer assets; 10 stock locations and 100,000 stock movements a year; 20,000 invoices and 50,000 bank transactions a year. | Must | Draft |
+| NFR-019 | **Growth without redesign:** at least 10 legal entities, 10 countries, 100 stock locations, 200 users and 5× launch volumes, by adding resources only (no code or schema redesign). | Must | Draft |
+
+## 2. Performance
+Measured at launch volumes, from a user in Japan on a normal office connection.
+
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-002 | Screens and searches respond in under 2 seconds for 95% of requests, and under 5 seconds for 99%. | Must | Draft |
+| NFR-020 | A rental billing run producing 1,000 draft invoices completes in under 10 minutes; a single invoice PDF is generated in under 5 seconds. | Should | Draft |
+| NFR-021 | A day's bank transactions for one account are imported and rule-matched in under 1 minute. | Should | Draft |
+| NFR-003 | AI suggestions for a day's unmatched transactions are available within 5 minutes of import. | Should | Draft |
+| NFR-022 | Standard reports (aged debtors, stock on hand, stock value) for one entity run in under 10 seconds; group-wide versions in under 60 seconds. | Should | Draft |
+| NFR-023 | Long-running work (billing runs, imports, exports, report generation) runs in the background with visible progress; users are never blocked waiting for it. | Must | Draft |
+
+## 3. Availability and resilience
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-004 | 99.5% monthly availability during business hours (08:00–20:00 in each entity's time zone, working days) *(confirm)*. Planned maintenance outside those hours, announced 3 working days ahead. | Should | Draft |
+| NFR-024 | **Graceful degradation:** if an external system is unavailable (Mizuho API, accounting package, AI provider, email), core work continues. Bank import falls back to file upload; accounting documents and emails are queued and sent later; reconciliation continues with rules and manual matching. | Must | Draft |
+| NFR-025 | Scheduled jobs and integrations are safe to re-run: a failure or retry never creates duplicate invoices, payments, stock movements or accounting postings. | Must | Draft |
+| NFR-026 | Events between components are delivered at least once and never lost, even if a component restarts; consumers ignore duplicates. | Must | Draft |
+| NFR-027 | Deployments of new versions cause no downtime in business hours. | Should | Draft |
+
+## 4. Backup and disaster recovery
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-005 | Database backed up continuously with point-in-time recovery, and daily full backups. **RPO ≤ 1 hour**, **RTO ≤ 1 business day** *(confirm)*. Restore tested quarterly. | Must | Draft |
+| NFR-028 | Backups are encrypted, kept in a second location within Japan, and retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
+| NFR-029 | A documented disaster recovery plan exists, and a full recovery into a separate environment is rehearsed at least once a year. | Should | Draft |
+
+## 5. Security
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-006 | All traffic encrypted in transit (TLS 1.2 or later); all data encrypted at rest, including backups and file storage. | Must | Draft |
+| NFR-007 | Least privilege for users and services; no shared accounts; service accounts have only the permissions they need. | Must | Draft |
+| NFR-030 | Staff sign in through the company identity provider with multi-factor authentication (PLT-001). Idle sessions time out after a configurable period (default 30 minutes). | Must | Draft |
+| NFR-031 | The application meets **OWASP ASVS Level 2**, verified before go-live. | Must | Draft |
+| NFR-032 | An independent penetration test is carried out before go-live and then yearly, and after major changes; high and critical findings are fixed before go-live. | Must | Draft |
+| NFR-008 | Dependencies and container images are scanned for known vulnerabilities on every build; critical issues are fixed within 7 days and high within 30 days. | Must | Draft |
+| NFR-033 | Secrets (bank API credentials, Odoo API keys, AI provider keys) are held in a secrets manager, never in code or configuration, and rotated at least yearly or when staff with access leave. | Must | Draft |
+| NFR-034 | Security events (sign-ins, failed sign-ins, permission changes, configuration changes, bulk exports, bank and accounting connector changes) are logged and alert administrators when unusual. | Must | Draft |
+| NFR-035 | Bank account numbers and tax registration numbers are masked on screens and exports except for users who need them. | Should | Draft |
+| NFR-036 | Test and development environments never hold real personal or bank data unless masked. | Must | Draft |
+
+## 6. Privacy and data residency
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-009 | Personal data is handled per APPI (Japan): stated purposes of use, security measures, and handling of disclosure, correction and deletion requests where financial record retention does not override them. Other countries' laws are assessed before an entity in that country is activated. | Must | Draft |
+| NFR-015 | Data is hosted in Japan by default (OQ-010). Any transfer abroad, including to the AI provider (OQ-012), meets APPI cross-border transfer rules. | Must | Draft |
+| NFR-037 | A record of personal data held (what, where, why, retention) is kept up to date as part of the system documentation. | Should | Draft |
+| NFR-038 | In a suspected data breach, the system can identify which clients, contacts and records were affected, to support reporting to the authorities and the people affected. | Should | Draft |
+
+## 7. Data integrity and segregation
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-016 | Legal-entity boundaries are enforced in the backend, not only in the UI; automated tests prove a user cannot read or change another entity's data without a role there. | Must | Draft |
+| NFR-039 | Money is calculated exactly (integers in minor units, decimals for average costs; never floating point), per ADR-0003. | Must | Draft |
+| NFR-040 | Automated daily checks confirm that stock balances equal the sum of movements, invoice totals equal the sum of lines and tax, and matched amounts equal allocations; differences alert administrators. | Should | Draft |
+
+## 8. Compliance, records and audit
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-010 | Invoices, credit notes, bank transactions, matches, stock records and accounting documents are retained for at least the period required by Japanese tax law (generally 7 years, longer in some cases; confirm in OQ-008), and per local law for other entities. | Must | Draft |
+| NFR-041 | Electronic records of invoices and credit notes meet Japan's Electronic Books Maintenance Act (電子帳簿保存法): protection against undetected change (or a change history), and search by transaction date, amount and counterparty (INV-017). Confirm details with the tax adviser (OQ-008). | Must | Draft |
+| NFR-011 | The audit log is append-only, covers data and configuration changes, and is retained at least as long as financial records. | Must | Draft |
+
+## 9. Usability and accessibility
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-012 | Works in current Chrome, Edge and Safari on desktop; key service and warehouse tasks are usable on tablet and phone. | Must | Draft |
+| NFR-017 | All user-facing text is externalised; a release contains no untranslated English or Japanese text; layouts are tested in both languages. | Must | Draft |
+| NFR-042 | Japanese input (IME), full-width and half-width characters, and Japanese fonts work correctly in all fields, documents and exports (CSV exports offer UTF-8 and, where needed for Excel, UTF-8 with BOM). | Must | Draft |
+| NFR-043 | Core screens meet WCAG 2.2 level AA. | Should | Draft |
+| NFR-044 | All screens follow one design system (layout, terms, buttons, date and amount formats), so moving between areas needs no relearning. | Should | Draft |
+
+## 10. Maintainability and quality
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-013 | Every "Must" requirement is covered by automated tests; tests run on every change. | Must | Draft |
+| NFR-045 | Changes are built, tested and deployed through an automated pipeline, with separate test and production environments. | Must | Draft |
+| NFR-046 | Module boundaries (ADR-0002) and the no-direct-dependency rule for external products (architecture §2) are enforced by automated checks. | Should | Draft |
+| NFR-047 | Every component API is documented (e.g. OpenAPI) and versioned; breaking changes need a new version. | Should | Draft |
+| NFR-048 | Each connector (bank, accounting, AI, email, identity) has contract tests run against a test instance of the external system (e.g. before each Odoo Online upgrade, INT-030). | Must | Draft |
+| NFR-018 | No release or restart is needed to add a legal entity, country (with supported rules), stock location, bank account or user, or to change any setting in the registry. | Must | Draft |
+
+## 11. Monitoring and support
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-049 | Health, errors, response times, queue lengths and integration failures are monitored, with alerts to the support team; logs are structured, carry a correlation ID across components, and are kept for 12 months. | Must | Draft |
+| NFR-050 | Support hours and incident targets are agreed before go-live, e.g. critical (system down or invoices cannot be issued): response within 1 business hour *(confirm)*. | Should | Draft |
+
+## 12. Portability and cost
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-051 | The system runs on standard, widely supported technology (e.g. containers and a mainstream relational database) and avoids cloud services that cannot be replaced, so hosting can be moved if needed. | Should | Draft |
+| NFR-014 | Running cost is appropriate for a small business; a monthly target is set in OQ-010. | Should | Draft |
+
+## 13. Data migration and go-live
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-052 | Import tools for clients, catalogue, prices, stock, customer assets, rentals and open invoices validate every row and report errors before anything is loaded. | Must | Draft |
+| NFR-053 | At least one full trial migration is carried out before go-live, with record counts and totals (clients, stock quantities and value, open receivables) agreed against the old records. | Must | Draft |
