@@ -25,6 +25,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | NFR-021 | A day's bank transactions for one account are imported and rule-matched in under 1 minute. | Should | Draft |
 | NFR-003 | AI suggestions for a day's unmatched transactions are available within 5 minutes of import. | Should | Draft |
 | NFR-022 | Standard reports (aged debtors, stock on hand, stock value) for one entity run in under 10 seconds; group-wide versions in under 60 seconds. | Should | Draft |
+| NFR-055 | The iPhone app opens to a usable screen in under 2 seconds, and its screens respond in under 2 seconds on a 4G connection for 95% of requests; a barcode scan is recognised in under 1 second. | Should | Draft |
 | NFR-023 | Long-running work (billing runs, imports, exports, report generation) runs in the background with visible progress; users are never blocked waiting for it. | Must | Draft |
 
 ## 3. Availability and resilience
@@ -82,10 +83,11 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 ## 9. Usability and accessibility
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| NFR-012 | Works in current Chrome, Edge and Safari on desktop; key service and warehouse tasks are usable on tablet and phone. | Must | Draft |
+| NFR-012 | The web app works in current Chrome, Edge and Safari on desktop and laptop. Mobile tasks are provided by the native iPhone app (MOB-001). | Must | Draft |
+| NFR-054 | The iPhone app follows Apple's Human Interface Guidelines and supports Dynamic Type (larger text) and VoiceOver. | Should | Draft |
 | NFR-017 | All user-facing text is externalised; a release contains no untranslated English or Japanese text; layouts are tested in both languages. | Must | Draft |
 | NFR-042 | Japanese input (IME), full-width and half-width characters, and Japanese fonts work correctly in all fields, documents and exports (CSV exports offer UTF-8 and, where needed for Excel, UTF-8 with BOM). | Must | Draft |
-| NFR-043 | Core screens meet WCAG 2.2 level AA. | Should | Draft |
+| NFR-043 | Core web screens meet WCAG 2.2 level AA. | Should | Draft |
 | NFR-044 | All screens follow one design system (layout, terms, buttons, date and amount formats), so moving between areas needs no relearning. | Should | Draft |
 
 ## 10. Maintainability and quality
@@ -95,6 +97,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | NFR-045 | Changes are built, tested and deployed through an automated pipeline, with separate test and production environments. | Must | Draft |
 | NFR-046 | Module boundaries (ADR-0002) and the no-direct-dependency rule for external products (architecture §2) are enforced by automated checks. | Should | Draft |
 | NFR-047 | Every component API is documented (e.g. OpenAPI) and versioned; breaking changes need a new version. | Should | Draft |
+| NFR-056 | The backend supports the current and previous release of the iPhone app at the same time; administrators can require a minimum app version, and older versions are asked to update. | Must | Draft |
 | NFR-048 | Each connector (bank, accounting, AI, email, identity) has contract tests run against a test instance of the external system (e.g. before each Odoo Online upgrade, INT-030). | Must | Draft |
 | NFR-018 | No release or restart is needed to add a legal entity, country (with supported rules), stock location, bank account or user, or to change any setting in the registry. | Must | Draft |
 

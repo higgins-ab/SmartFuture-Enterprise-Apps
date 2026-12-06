@@ -21,6 +21,8 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
 | OQ-025 | Odoo Online: does SmartFuture's plan include external API access? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
 | OQ-028 | Confirm non-functional targets: business hours for availability, RPO/RTO, support hours and incident response times, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). Who will provide support: in-house or a supplier? | NFR | | Open |
+| OQ-029 | iPhone app scope: which tasks beyond those in the iPhone app spec §3 (e.g. invoicing, reconciliation review, reports)? Are iPad and Android needed, now or later? Is offline working needed for service and warehouse staff? | iPhone app | | Open |
+| OQ-030 | iPhone app distribution and devices: company-owned or personal iPhones? Is a device management (MDM) service used? Distribute privately (e.g. Apple Business Manager custom app) or via TestFlight during pilot? Who holds the Apple Developer account? | iPhone app, Security | | Open |
 
 ## Answered
 | ID | Question | Answer | Date | Applied in |
