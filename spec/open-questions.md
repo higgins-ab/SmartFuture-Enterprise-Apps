@@ -20,9 +20,8 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-016 | Should purchasing be in scope (purchase orders to suppliers, receiving against a PO, supplier invoices), or only recording goods receipts? | Inventory | | Open |
 | OQ-018 | How many warehouses/stock locations today? Do service engineers carry van stock? Is barcode/QR scanning wanted? | Inventory | | Open |
 | OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
-| OQ-026 | Which client attributes should be controlled by the originating entity (e.g. legal name, tax registration, payment terms, key contacts)? Can other entities propose changes (CLI-022)? | Clients, Platform | | Open |
-| OQ-027 | What discount limits per role are needed, and are invoice-level discounts allowed? Is a client-specific price (CAT-009) still wanted, or are discounts enough? | Catalogue, Invoicing | | Open |
-| OQ-025 | Odoo 20 Enterprise, hosted: is it Odoo Online, Odoo.sh or partner-hosted? Does the plan include external API access? Confirm the asset register and API version. | Accounting connector | | Open |
+| OQ-027 | What discount limits per role are needed? Is a client-specific price (CAT-009) still wanted, or are discounts enough? (Invoice-level discounts: answered.) | Catalogue, Invoicing | | Open |
+| OQ-025 | Odoo Online: does SmartFuture's plan include external API access? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
 | OQ-022 | Is a group reporting currency and consolidated view needed (proposed: JPY)? Which entities are expected next, and in which countries? | Platform, Invoicing | | Open |
 
 ## Answered
@@ -34,7 +33,9 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-017 | How should stock be valued, and are rental units depreciated here? | **Average cost** (moving weighted average per product per legal entity). **Rental fleet depreciation only in the accounting system.** | 2026-12-06 | STK-014, STK-040–049; data model; ADR-0003 |
 | OQ-021 | Shared clients and catalogue across entities? | **Clients shared**, recording which company introduced them. **Catalogue and core pricing shared**; countries can have their own prices; companies can give discounts when selling. | 2026-12-07 | CLI-016–019, CAT-013, CAT-015–021, INV-003, INV-024–025, ADR-0004, data model |
 | OQ-024 | Does the originating entity affect anything beyond reporting? | **It may control permission to change certain client attributes.** Which attributes: OQ-026. | 2026-12-07 | CLI-021–022, PLT-023, ADR-0004 |
-| OQ-025 (part) | Odoo edition and version? | **Odoo 20, Enterprise edition, hosted.** | 2026-12-07 | INT-026, integrations/accounting.md §4 |
+| OQ-025 (part) | Odoo edition, version and hosting? | **Odoo 20, Enterprise edition, on Odoo Online.** | 2026-12-07 | INT-026, INT-029–030, integrations/accounting.md §4 |
+| OQ-026 | Which client attributes are controlled by the originating entity, and can other entities propose changes? | **Yes to both:** legal name, tax registration, payment terms and key contacts are controlled; other entities can propose changes for approval. | 2026-12-07 | CLI-022–024 |
+| OQ-027 (part) | Are invoice-level discounts allowed? | **Yes.** | 2026-12-07 | CAT-018 |
 | OQ-007 | Which accounting system? | **Odoo**, but it must be replaceable by another package later. | 2026-12-07 | ADR-0005, integrations/accounting.md (INT-009–028), INV-014 |
 | OQ-023 | Should parts of this system use Odoo's own apps? | **No.** All business functions are built in this system; Odoo only keeps the books, through a replaceable connector. | 2026-12-07 | ADR-0005, architecture.md §2, integrations/accounting.md, REC-034 |
 | OQ-009 (part) | Mizuho: API or file import? | **API route.** File import kept only as fallback. | 2026-12-07 | integrations/mizuho-bank.md, REC-001, REC-002, INT-003 |

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft — see [ADR-0005](../decisions/ADR-0005-accounting-connector.md); Odoo details depend on OQ-025 |
+| **Status** | Draft — see [ADR-0005](../decisions/ADR-0005-accounting-connector.md); Odoo plan details depend on OQ-025 |
 | **Prefix** | INT |
 
 ## 1. Goal
@@ -66,14 +66,17 @@ only in the connector's configuration.
 ### 3.2 Odoo connector (first connector)
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| INT-026 | The Odoo connector shall target **Odoo 20, Enterprise edition, hosted**, using the external API that version supports (newer Odoo versions introduce a JSON-2 API and phase out the older XML-RPC/JSON-RPC endpoints: confirm which to use), with a dedicated integration user and API key per Odoo database, stored in a secrets manager. | Must | Draft |
+| INT-026 | The Odoo connector shall target **Odoo 20, Enterprise edition, on Odoo Online** (Odoo's own cloud service), using the external API that version supports (newer Odoo versions introduce a JSON-2 API and phase out the older XML-RPC/JSON-RPC endpoints: confirm which to use), with a dedicated integration user and API key per Odoo database, stored in a secrets manager. | Must | Draft |
 | INT-027 | The connector shall map each legal entity to one Odoo company, posted invoices/credit notes to Odoo customer invoices/credit notes, payments to Odoo payments reconciled to those invoices, bank lines to the Odoo bank journal, stock value entries to journal entries, and fixed asset records to Odoo's asset register where the edition includes it (otherwise via file export). | Must | Draft |
+| INT-029 | The Odoo connector shall run entirely outside Odoo (Odoo Online does not allow installing custom code modules); no custom Odoo module shall be required. | Must | Draft |
+| INT-030 | Because Odoo Online upgrades its databases on Odoo's schedule, the connector shall be tested against each new Odoo version in a test database before the production upgrade, and shall alert administrators on unexpected API errors. | Must | Draft |
 | INT-028 | The connector shall create or update Odoo partners from client data in documents, as needed for posting only; client master data stays in this system. | Must | Draft |
 
 ## 4. Points to confirm
-- **Odoo set-up (OQ-025):** Odoo 20 Enterprise, hosted. Still to confirm: Odoo Online or
-  Odoo.sh (or partner-hosted), that the subscription plan allows external API access, that
-  the asset register is available for rental units, and the API version to use. This system
-  does not depend on any Odoo app beyond accounting.
+- **Odoo set-up (OQ-025):** Odoo 20 Enterprise on Odoo Online. Still to confirm with Odoo:
+  that SmartFuture's subscription plan includes external API access (on Odoo Online this may
+  need a specific plan), that the asset register is available for rental units, any API
+  rate limits, how test databases are provided before upgrades, and which API version to use.
+  This system does not depend on any Odoo app beyond accounting.
 - **Japanese chart of accounts and consumption tax set-up** in Odoo, with SmartFuture's
   accountant.
