@@ -54,6 +54,7 @@ AI suggestion** before it affects an invoice.
 | REC-030 | Only the data needed to match (amounts, dates, reference text, payer name, client names, invoice numbers) shall be sent to the AI provider; no full contact details or bank account numbers. | Must | Draft |
 | REC-031 | The AI provider shall be used under terms that do not allow training on SmartFuture data. | Must | Draft |
 | REC-032 | If the AI service is unavailable, reconciliation shall continue with rules and manual matching. | Must | Draft |
+| REC-034 | The AI provider shall be reached through a connector interface defined by this system, so it can be replaced without changing reconciliation logic. | Must | Draft |
 | REC-033 | Prompts, model version and responses for each suggestion shall be logged for audit and quality review. | Should | Draft |
 
 ## 4. UI

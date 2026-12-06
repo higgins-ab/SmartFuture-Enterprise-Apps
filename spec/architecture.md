@@ -30,7 +30,8 @@ flowchart LR
   DB[(Database)]
   AI["AI matching<br/>(LLM provider)"]
   BANK["Mizuho Bank API<br/>(file import fallback)"]
-  ODOO["Odoo<br/>(accounting)"]
+  ACC["Accounting package<br/>(Odoo at launch)"]
+  ACON[Accounting connector]
   MAIL[Email]
 
   UC --> CLI
@@ -53,9 +54,10 @@ flowchart LR
   REC --> AI
   REC --> BANK
   PLT --> MAIL
-  INV --> ODOO
-  REC --> ODOO
-  STK --> ODOO
+  INV --> ACON
+  REC --> ACON
+  STK --> ACON
+  ACON --> ACC
 
   CLI & CAT & AST & STK & INV & REC & PLT --> DB
 ```
@@ -69,7 +71,7 @@ flowchart LR
 | Invoicing service | Invoices, credit notes, recurring rental invoices, expected payments | [invoicing](components/04-invoicing.md) |
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
-| Odoo integration | Posts invoices, payments, bank lines, stock values and rental assets to Odoo | [odoo](integrations/odoo.md) |
+| Accounting connector | Sends accounting documents (invoices, payments, bank lines, stock values, rental assets) to the accounting package; one connector per package, Odoo first | [accounting](integrations/accounting.md) |
 
 ## 2. Dependency rules
 - Dependencies point one way: Reconciliation → Invoicing → Assets → Inventory → Clients/Catalogue.
@@ -77,6 +79,12 @@ flowchart LR
 - Each service owns its data. Other services read it through that service's API, not
   directly from its tables.
 - All UI calls go through the backend APIs; the UI holds no business rules.
+- **No dependency on any external product.** Every outside system (accounting package, bank,
+  AI provider, email, identity provider) sits behind an interface defined by this system,
+  with a connector per product. Business components use only that interface and this
+  system's own codes, and never store a product-specific identifier outside the connector.
+  Replacing a product means writing a new connector and its configuration. See
+  [ADR-0005](decisions/ADR-0005-accounting-connector.md).
 
 ## 3. Key flows
 

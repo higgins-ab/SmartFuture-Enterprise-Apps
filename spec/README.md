@@ -26,8 +26,10 @@ locations** (countries, offices, warehouses) without redesign; see
 [ADR-0003](decisions/ADR-0003-multi-currency-multi-location.md). It is also a
 **multi-entity** system: several legal companies can share one system, each with its own
 invoices, bank accounts, stock and tax registration, while sharing clients and the catalogue;
-see [ADR-0004](decisions/ADR-0004-multi-entity.md). Accounting is done in **Odoo**
-([ADR-0005](decisions/ADR-0005-odoo-accounting.md)). Everything (screens, documents, emails
+see [ADR-0004](decisions/ADR-0004-multi-entity.md). The books are kept in an
+accounting package, **Odoo at launch**, connected through a replaceable connector so the
+package can be changed later ([ADR-0005](decisions/ADR-0005-accounting-connector.md)). All
+business functions are built in this system, not in Odoo. Everything (screens, documents, emails
 and reference data) is available in **English and Japanese**. Japan-specific rules apply
 at launch: consumption tax, the qualified invoice system (インボイス制度), APPI for personal
 data, and Japanese bank formats.
@@ -64,7 +66,7 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 | [`data-model.md`](data-model.md) | Core entities and relationships |
 | [`components/`](components/) | One file per functional area with its requirements |
 | [`integrations/mizuho-bank.md`](integrations/mizuho-bank.md) | Bank data integration (Mizuho API) |
-| [`integrations/odoo.md`](integrations/odoo.md) | Accounting integration (Odoo) |
+| [`integrations/accounting.md`](integrations/accounting.md) | Accounting integration: package-neutral connector, Odoo first |
 | [`non-functional.md`](non-functional.md) | Security, availability, performance, data retention |
 | [`decisions/`](decisions/) | Architecture Decision Records (ADRs) |
 | [`open-questions.md`](open-questions.md) | Unresolved items blocking requirements |

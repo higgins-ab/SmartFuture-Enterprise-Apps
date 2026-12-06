@@ -21,9 +21,8 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-018 | How many warehouses/stock locations today? Do service engineers carry van stock? Is barcode/QR scanning wanted? | Inventory | | Open |
 | OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
 | OQ-021 | Confirm the **catalogue** is shared across entities, with prices per entity (proposed in ADR-0004). (Clients: answered.) | Catalogue | | Open |
-| OQ-023 | Odoo boundary: should any parts of this system use Odoo's own apps instead (Invoicing, Inventory, Rental, Field Service, CRM)? Needs a short build-vs-Odoo assessment per component. | Architecture, all components | | Open |
 | OQ-024 | Does the originating entity of a client affect anything beyond reporting (e.g. commission, intercompany fees, who manages the client)? | Clients | | Open |
-| OQ-025 | Which Odoo edition and hosting (Odoo Online, Odoo.sh or self-hosted; Community or Enterprise), and which version? Is an Odoo implementation partner involved? | Odoo integration, Hosting | | Open |
+| OQ-025 | Which Odoo edition and hosting (Odoo Online, Odoo.sh or self-hosted; Community or Enterprise), and which version? Affects only the Odoo connector (API access, asset register). | Accounting connector | | Open |
 | OQ-022 | Is a group reporting currency and consolidated view needed (proposed: JPY)? Which entities are expected next, and in which countries? | Platform, Invoicing | | Open |
 
 ## Answered
@@ -34,7 +33,8 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-019 | Could future locations be separate legal entities? | **Yes: the system must be multi-entity.** | 2026-12-06 | ADR-0004; PLT-012, PLT-016–019, CLI-014–015, CAT-013, AST-014, STK-003, STK-035, INV-005, INV-021–022, REC-004, REC-025, NFR-016; data model, architecture |
 | OQ-017 | How should stock be valued, and are rental units depreciated here? | **Average cost** (moving weighted average per product per legal entity). **Rental fleet depreciation only in the accounting system.** | 2026-12-06 | STK-014, STK-040–049; data model; ADR-0003 |
 | OQ-021 (part) | Shared clients across entities? | **Yes, shared**, and the client must record which company originally introduced it. | 2026-12-07 | CLI-016–019, ADR-0004, data model |
-| OQ-007 | Which accounting system? | **Odoo.** | 2026-12-07 | ADR-0005, integrations/odoo.md (INT-009–021), INV-014 |
+| OQ-007 | Which accounting system? | **Odoo**, but it must be replaceable by another package later. | 2026-12-07 | ADR-0005, integrations/accounting.md (INT-009–028), INV-014 |
+| OQ-023 | Should parts of this system use Odoo's own apps? | **No.** All business functions are built in this system; Odoo only keeps the books, through a replaceable connector. | 2026-12-07 | ADR-0005, architecture.md §2, integrations/accounting.md, REC-034 |
 | OQ-009 (part) | Mizuho: API or file import? | **API route.** File import kept only as fallback. | 2026-12-07 | integrations/mizuho-bank.md, REC-001, REC-002, INT-003 |
 | OQ-005 | Which languages? | **English and Japanese for everything** (screens, documents, emails, reference data). | 2026-12-07 | PLT-011, PLT-020–022, CLI-020, CAT-014, INV-006, INV-007, INV-023, REC-013, NFR-017 |
 | OQ-005 (part) | Which currencies and tax regimes? | **JPY only today, all clients in Japan; system must be multi-currency and multi-location capable.** Japan consumption tax and qualified invoice system apply. UI languages still open (see OQ-005 above). | 2026-12-06 | ADR-0003, PLT-012–015, CAT-003/005, INV-004/018–020, REC-004/022 |

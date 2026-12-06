@@ -8,7 +8,7 @@
 ## 1. Purpose
 Creates, issues and tracks invoices and credit notes for sales, rentals and service work,
 and turns each issued invoice into an **expected payment** for Reconciliation. It is not a
-general ledger: accounting is done in Odoo ([ADR-0005](../decisions/ADR-0005-odoo-accounting.md)).
+general ledger: the books are kept in the accounting package (Odoo at launch), reached only through the accounting connector ([ADR-0005](../decisions/ADR-0005-accounting-connector.md)).
 
 ## 2. Users and use cases
 | Role | Can do |
@@ -38,7 +38,7 @@ general ledger: accounting is done in Odoo ([ADR-0005](../decisions/ADR-0005-odo
 | INV-011 | The system shall run rental billing in batch for a chosen period, producing draft invoices for review before issue. | Must | Draft |
 | INV-012 | The system shall show an aged debtors view (current, 1–30, 31–60, 61–90, 90+ days overdue), per entity and currency, with a group total in the group reporting currency. | Should | Draft |
 | INV-013 | The system shall produce payment reminder emails for overdue invoices, triggered manually or on a schedule. | Could | Draft |
-| INV-014 | The system shall post issued invoices, credit notes and payments to Odoo (see [Odoo integration](../integrations/odoo.md)). | Must | Draft |
+| INV-014 | The system shall produce an accounting document for every issued invoice and credit note, for sending to the accounting package through the accounting connector (see [accounting integration](../integrations/accounting.md)). | Must | Draft |
 | INV-015 | The system shall support client statements listing invoices, credits and payments over a period. | Could | Draft |
 | INV-016 | The system shall support monthly consolidated invoicing per client (one invoice per closing date covering all items in the period), a common practice in Japan. | Should | Draft |
 | INV-017 | Issued invoices and credit notes shall be stored as electronic records meeting Japan's Electronic Books Maintenance Act (電子帳簿保存法) requirements for searchability and tamper-evidence. | Must | Draft |
@@ -59,4 +59,4 @@ general ledger: accounting is done in Odoo ([ADR-0005](../decisions/ADR-0005-odo
 Invoice, Invoice line, Credit note, Expected payment. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-023 (Odoo boundary), OQ-008 (confirm invoice and retention rules with tax adviser), OQ-014 (approval threshold), OQ-015 (payment terms).
+OQ-008 (confirm invoice and retention rules with tax adviser), OQ-014 (approval threshold), OQ-015 (payment terms).

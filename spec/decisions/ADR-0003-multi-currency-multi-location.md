@@ -45,7 +45,7 @@ or opens locations (offices, warehouses) elsewhere.
 ## Alternatives considered
 - **JPY-only, add currencies later:** simplest now, but retrofitting currency onto every
   amount, invoice and bank transaction is expensive and risky.
-- **Full multi-currency general ledger now:** more than SmartFuture needs; accounting stays in Odoo (ADR-0005).
+- **Full multi-currency general ledger now:** more than SmartFuture needs; the books stay in the accounting package (ADR-0005).
 
 ## Consequences
 - Slightly more complex data model and UI (currency shown on amounts) from day one.

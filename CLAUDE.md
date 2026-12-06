@@ -31,8 +31,10 @@ application code yet. All spec content lives under `spec/`.
 - Multi-entity: every new transactional record or requirement must say which legal entity
   owns it, or that it is group-wide: see `spec/decisions/ADR-0004-multi-entity.md`.
 - Bilingual: anything users or clients read must be available in English and Japanese.
-- Accounting lives in Odoo (`spec/decisions/ADR-0005-odoo-accounting.md`); do not add
-  general-ledger features here.
+- The books are kept in the accounting package (Odoo at launch); do not add general-ledger
+  features here. Never write a requirement that depends on Odoo-specific features: external
+  products (accounting, bank, AI, email, identity) are reached only through connectors
+  defined by this system (`spec/decisions/ADR-0005-accounting-connector.md`, `spec/architecture.md` §2).
 
 ## Style
 - Markdown only; diagrams in Mermaid fenced blocks so GitHub renders them.
