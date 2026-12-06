@@ -42,6 +42,7 @@ data, and Japanese bank formats.
 | Warehouse staff | Receive, move, dispatch and count stock; process rental returns. |
 | Finance staff | Raise invoices, run reconciliation, chase overdue payments. |
 | Administrator | Manage users, roles, reference data and integrations. |
+| Configuration administrator | Use the separate Configuration console to set up companies, countries and locations, and change policies and feature switches at run time. |
 
 Only SmartFuture employees use the system. There is no customer-facing portal in scope (see OQ-001).
 
@@ -64,7 +65,7 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 |---|---|
 | [`architecture.md`](architecture.md) | Components, how they interact, key flows |
 | [`data-model.md`](data-model.md) | Core entities and relationships |
-| [`components/`](components/) | One file per functional area with its requirements |
+| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) |
 | [`integrations/mizuho-bank.md`](integrations/mizuho-bank.md) | Bank data integration (Mizuho API) |
 | [`integrations/accounting.md`](integrations/accounting.md) | Accounting integration: package-neutral connector, Odoo first |
 | [`non-functional.md`](non-functional.md) | Security, availability, performance, data retention |

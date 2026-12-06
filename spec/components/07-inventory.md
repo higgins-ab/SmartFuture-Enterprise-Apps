@@ -29,7 +29,7 @@ stock arriving is recorded as a goods receipt.
 ### 3.1 Locations
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| STK-001 | The system shall support multiple stock locations, each with a type (warehouse, office, service van, repair centre), an address and a country. | Must | Draft |
+| STK-001 | The system shall support any number of stock locations per entity, each with a type (warehouse, office, service van, repair centre), an address and a country, added and deactivated at run time in the Configuration console (CFG-023). | Must | Draft |
 | STK-002 | Locations may optionally be divided into bins/shelves for picking. | Could | Draft |
 | STK-003 | Each stock location shall belong to one legal entity, which owns the stock held there. | Must | Draft |
 
@@ -102,4 +102,4 @@ Stock location, Stock unit (serialised), Stock balance (derived), Stock movement
 Reservation, Stocktake. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-016 (purchasing), OQ-018 (van stock and barcode scanning).
+OQ-016 (purchasing). Van stock, bins, barcode scanning and thresholds are run-time settings (CFG registry).

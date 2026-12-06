@@ -15,14 +15,11 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-011 | Preferred tech stack, or any in-house skills/constraints to respect? Will SmartFuture build in-house or with a supplier? | Architecture | | Open |
 | OQ-012 | Which AI provider (e.g. Anthropic Claude via API)? Where is data processed, and does that meet APPI cross-border transfer rules (NFR-015)? | Reconciliation | | Open |
 | OQ-013 | Which identity provider does SmartFuture use for staff accounts (e.g. Microsoft 365 / Entra ID, Google Workspace)? | Platform | | Open |
-| OQ-014 | Do invoices need approval by a second person before issue above a certain amount? | Invoicing | | Open |
 | OQ-015 | Which payment terms do clients use (e.g. 月末締め翌月末払い, net 30)? Who usually pays bank transfer fees? | Clients, Invoicing, Reconciliation | | Open |
 | OQ-016 | Should purchasing be in scope (purchase orders to suppliers, receiving against a PO, supplier invoices), or only recording goods receipts? | Inventory | | Open |
-| OQ-018 | How many warehouses/stock locations today? Do service engineers carry van stock? Is barcode/QR scanning wanted? | Inventory | | Open |
+| OQ-018 | For initial set-up only: which warehouses/stock locations exist today? (Number of locations, van stock and scanning are run-time settings.) | Inventory (data set-up) | | Open |
 | OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
-| OQ-027 | What discount limits per role are needed? Is a client-specific price (CAT-009) still wanted, or are discounts enough? (Invoice-level discounts: answered.) | Catalogue, Invoicing | | Open |
 | OQ-025 | Odoo Online: does SmartFuture's plan include external API access? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
-| OQ-022 | Is a group reporting currency and consolidated view needed (proposed: JPY)? Which entities are expected next, and in which countries? | Platform, Invoicing | | Open |
 
 ## Answered
 | ID | Question | Answer | Date | Applied in |
@@ -35,7 +32,9 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-024 | Does the originating entity affect anything beyond reporting? | **It may control permission to change certain client attributes.** Which attributes: OQ-026. | 2026-12-07 | CLI-021–022, PLT-023, ADR-0004 |
 | OQ-025 (part) | Odoo edition, version and hosting? | **Odoo 20, Enterprise edition, on Odoo Online.** | 2026-12-07 | INT-026, INT-029–030, integrations/accounting.md §4 |
 | OQ-026 | Which client attributes are controlled by the originating entity, and can other entities propose changes? | **Yes to both:** legal name, tax registration, payment terms and key contacts are controlled; other entities can propose changes for approval. | 2026-12-07 | CLI-022–024 |
-| OQ-027 (part) | Are invoice-level discounts allowed? | **Yes.** | 2026-12-07 | CAT-018 |
+| OQ-027 | Discount limits per role? Client-specific prices? Invoice-level discounts? | **Invoice-level discounts allowed. Discount limits per role and client-specific prices are run-time settings** (on/off and values per entity). | 2026-12-07 | CAT-009, CAT-018, CAT-019, CFG registry |
+| OQ-014 | Invoice approval above an amount? | **Run-time setting** per entity (on/off and threshold), default off. | 2026-12-07 | INV-026, CFG registry |
+| OQ-022 | Group reporting currency; how many entities? | **Number of companies and locations is configurable at run time with no limit**; reporting currency is a group setting (default JPY). | 2026-12-07 | CFG-020–024, PLT-019, NFR-018, ADR-0006 |
 | OQ-007 | Which accounting system? | **Odoo**, but it must be replaceable by another package later. | 2026-12-07 | ADR-0005, integrations/accounting.md (INT-009–028), INV-014 |
 | OQ-023 | Should parts of this system use Odoo's own apps? | **No.** All business functions are built in this system; Odoo only keeps the books, through a replaceable connector. | 2026-12-07 | ADR-0005, architecture.md §2, integrations/accounting.md, REC-034 |
 | OQ-009 (part) | Mizuho: API or file import? | **API route.** File import kept only as fallback. | 2026-12-07 | integrations/mizuho-bank.md, REC-001, REC-002, INT-003 |

@@ -13,7 +13,7 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | PLT-001 | Users shall sign in with SmartFuture's existing identity provider (single sign-on) where available, with multi-factor authentication. | Must | Draft |
-| PLT-002 | Access shall be role-based; initial roles: Sales/Account, Service, Warehouse, Finance, Administrator, Read-only. Roles are granted per legal entity (PLT-016) and may be further limited to specific stock locations. | Must | Draft |
+| PLT-002 | Access shall be role-based; initial roles: Sales/Account, Service, Warehouse, Finance, Administrator, Read-only, plus the Configuration administrator roles ([Configuration](08-configuration.md)). Roles themselves are maintained at run time. Roles are granted per legal entity (PLT-016) and may be further limited to specific stock locations. | Must | Draft |
 | PLT-003 | Finance functions (issue/credit invoices, approve matches, bank configuration) shall require the Finance or Administrator role. | Must | Draft |
 | PLT-004 | Every create, update, delete, issue, approve and reverse action shall be written to an audit log with user, time, before and after values. | Must | Draft |
 | PLT-005 | Administrators shall be able to view and filter the audit log. | Should | Draft |
@@ -29,7 +29,7 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-016 | Users shall be granted roles **per legal entity**; a user only sees and changes data of entities where they have a role. | Must | Draft |
 | PLT-017 | Users with roles in several entities shall be able to switch the active entity, and see combined lists where their roles allow. The entity selector may be hidden while only one entity exists. | Must | Draft |
 | PLT-018 | Every transactional record (asset, rental, stock, invoice, expected payment, bank transaction, match) shall carry the ID of the legal entity it belongs to, set on creation and never changed. | Must | Draft |
-| PLT-019 | Administrators shall be able to add a legal entity without code changes, provided its country's tax and invoice rules are already supported. | Should | Draft |
+| PLT-019 | Configuration administrators shall be able to add any number of legal entities at run time, without code changes, using the new entity wizard (CFG-021), provided the country's tax and invoice rules are already supported. | Must | Draft |
 | PLT-020 | Each user shall choose their language (English or Japanese), defaulting from their entity; they can switch at any time. | Must | Draft |
 | PLT-021 | Reference data shown to users (statuses, categories, roles, tax category names, email and document templates, error messages) shall be held in English and Japanese. | Must | Draft |
 | PLT-022 | Legal entity names and addresses shall be held in English and Japanese for use on documents. | Must | Draft |

@@ -28,7 +28,7 @@ quantities ([Inventory](07-inventory.md)).
 | CAT-006 | The system shall indicate whether a product is serial-numbered (tracked as individual assets). | Must | Draft |
 | CAT-007 | The system shall let items be deactivated so they can no longer be sold, while remaining visible on historical records. | Must | Draft |
 | CAT-008 | The system shall support service bundles / maintenance plans with a recurring charge. | Should | Draft |
-| CAT-009 | The system shall support client-specific prices or discounts. | Could | Draft |
+| CAT-009 | The system shall support client-specific prices, when the *client-specific prices* feature is switched on for the entity (CFG-030). | Could | Draft |
 | CAT-010 | The system shall support import of the existing product/service list from CSV/XLSX. | Must | Draft |
 | CAT-011 | The system shall flag whether a product is stock-tracked and its unit of measure (each, box, metre…). | Must | Draft |
 | CAT-013 | Catalogue items shall be shared across the group; each legal entity shall choose which items it offers. Prices follow the price lists in 3.1; tax categories are set per tax jurisdiction (CAT-005). | Must | Draft |
@@ -49,7 +49,7 @@ Prices are set in two layers, and discounts are applied by the selling company:
 | CAT-016 | The system shall hold **country price lists**: for a given country, an item may have its own price, in that country's currency, overriding the core price. Only users authorised for that country may maintain it. | Must | Draft |
 | CAT-017 | When pricing a sale, rental or service line, the system shall use the price valid on the supply date from: (1) the country price list of the selling entity's country, else (2) the core price list if its currency matches the invoice currency, else (3) require the user to enter a price, with the line flagged for review. | Must | Draft |
 | CAT-018 | Selling entities shall be able to give **discounts** on a line (percentage or amount) or on a whole invoice (percentage or amount, allowed), with a mandatory reason. A whole-invoice discount shall be split across the invoice's tax rates in proportion to their amounts, so tax per rate stays correct. | Must | Draft |
-| CAT-019 | Each legal entity shall set maximum discount limits per role (e.g. Sales up to 10%, Sales manager up to 20%); discounts above a user's limit require approval by a user with a higher limit before the invoice can be issued. | Must | Draft |
+| CAT-019 | When the *discount limits per role* setting is on for an entity (configurable at run time, see [Configuration](08-configuration.md)), each role has a maximum discount (e.g. Sales up to 10%, Sales manager up to 20%) and discounts above a user's limit require approval by a user with a higher limit before the invoice can be issued. When off, any user allowed to give discounts may give any discount, with a reason. | Must | Draft |
 | CAT-020 | The list price, discount and net price shall each be recorded on the invoice line, so discount reports can be produced per entity, user, client and item. | Must | Draft |
 | CAT-021 | Changes to core and country price lists shall take effect from a future or current date only, and be audited. | Must | Draft |
 

@@ -17,7 +17,7 @@ application code yet. All spec content lives under `spec/`.
 - Requirement IDs are `<PREFIX>-<NNN>` and are **never reused or renumbered**. Retired
   requirements stay in the table with status `Withdrawn`.
 - Prefixes: `CLI` clients, `CAT` catalogue, `AST` customer assets, `STK` warehouse stock/inventory, `INV` invoicing,
-  `REC` reconciliation, `PLT` platform/cross-cutting, `NFR` non-functional, `INT` integrations.
+  `REC` reconciliation, `PLT` platform/cross-cutting, `CFG` configuration, `NFR` non-functional, `INT` integrations.
 - Each requirement row has: ID, requirement (one testable "shall" statement), priority
   (MoSCoW: Must / Should / Could / Won't), status.
 - Status values: `Draft` → `Proposed` → `Agreed`. Use `Withdrawn` for removed items.
@@ -35,6 +35,12 @@ application code yet. All spec content lives under `spec/`.
   features here. Never write a requirement that depends on Odoo-specific features: external
   products (accounting, bank, AI, email, identity) are reached only through connectors
   defined by this system (`spec/decisions/ADR-0005-accounting-connector.md`, `spec/architecture.md` §2).
+
+## Configuration
+- Before adding a limit, threshold, approval rule, default or optional feature, add it to the
+  settings registry in `spec/components/08-configuration.md` (scope, type, default) and refer
+  to it from the requirement. Legal requirements are never settings.
+- When the user says something "should be configurable", treat it as a registry entry.
 
 ## Style
 - Markdown only; diagrams in Mermaid fenced blocks so GitHub renders them.

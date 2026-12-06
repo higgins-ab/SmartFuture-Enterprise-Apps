@@ -16,6 +16,7 @@ Status: Draft. Figures are initial proposals for a small-scale internal system.
 | NFR-015 | Data residency | Data hosted in Japan by default (OQ-010); any transfer abroad, including to the AI provider (OQ-012), must meet APPI cross-border transfer rules. | Should | Draft |
 | NFR-016 | Data segregation | Access control shall enforce legal-entity boundaries in the backend, not only in the UI; automated tests shall prove a user cannot read or change another entity's data without a role there. | Must | Draft |
 | NFR-017 | Localisation | All user-facing text is externalised for translation; a release shall not contain untranslated English or Japanese text; layouts shall be tested in both languages. | Must | Draft |
+| NFR-018 | Configurability | No release or restart shall be needed to add a legal entity, country (with supported rules), stock location, bank account or user, or to change any setting in the registry. | Must | Draft |
 | NFR-010 | Retention | Invoices, credit notes, bank transactions, matches and stock records retained for at least the period required by Japanese tax law (generally 7 years, longer in some cases; to confirm in OQ-008). | Must | Draft |
 | NFR-011 | Audit | Audit log is append-only and retained at least as long as financial records. | Must | Draft |
 | NFR-012 | Usability | Works in current Chrome, Edge and Safari on desktop; usable on tablet/phone for service and warehouse staff. | Should | Draft |

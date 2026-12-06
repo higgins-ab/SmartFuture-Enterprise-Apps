@@ -15,6 +15,7 @@ flowchart LR
     UI2[Invoicing UI]
     UR[Reconciliation UI]
     UAdm[Admin UI]
+    UCfg[Configuration console]
   end
 
   subgraph Backend
@@ -24,6 +25,7 @@ flowchart LR
     STK[Inventory service]
     INV[Invoicing service]
     REC[Reconciliation service]
+    CFG[Configuration service]
     PLT["Platform: identity, audit,<br/>documents, notifications"]
   end
 
@@ -41,6 +43,7 @@ flowchart LR
   UI2 --> INV
   UR --> REC
   UAdm --> PLT
+  UCfg --> CFG
 
   AST --> CLI
   AST --> CAT
@@ -59,7 +62,7 @@ flowchart LR
   STK --> ACON
   ACON --> ACC
 
-  CLI & CAT & AST & STK & INV & REC & PLT --> DB
+  CLI & CAT & AST & STK & INV & REC & PLT & CFG --> DB
 ```
 
 | Component | Responsibility | Spec |
@@ -71,6 +74,7 @@ flowchart LR
 | Invoicing service | Invoices, credit notes, recurring rental invoices, expected payments | [invoicing](components/04-invoicing.md) |
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
+| Configuration | Run-time settings, feature switches, companies, countries and locations; separate console | [configuration](components/08-configuration.md) |
 | Accounting connector | Sends accounting documents (invoices, payments, bank lines, stock values, rental assets) to the accounting package; one connector per package, Odoo first | [accounting](integrations/accounting.md) |
 
 ## 2. Dependency rules
@@ -79,6 +83,9 @@ flowchart LR
 - Each service owns its data. Other services read it through that service's API, not
   directly from its tables.
 - All UI calls go through the backend APIs; the UI holds no business rules.
+- **Policies are configuration.** Limits, thresholds, approvals, optional features and the
+  number of companies, countries and locations are read from the Configuration service at
+  run time, never hard-coded ([ADR-0006](decisions/ADR-0006-runtime-configuration.md)).
 - **No dependency on any external product.** Every outside system (accounting package, bank,
   AI provider, email, identity provider) sits behind an interface defined by this system,
   with a connector per product. Business components use only that interface and this

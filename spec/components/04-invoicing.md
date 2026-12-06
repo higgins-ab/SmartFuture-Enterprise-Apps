@@ -23,6 +23,7 @@ general ledger: the books are kept in the accounting package (Odoo at launch), r
 | INV-002 | The system shall let finance staff create manual invoices with free-text or catalogue lines. | Must | Draft |
 | INV-003 | Invoice lines shall take list prices from the catalogue price lists as at the supply date (CAT-017); changes are made as discounts (CAT-018) or, by authorised users, as a price override with a reason, which is audited. | Must | Draft |
 | INV-024 | Invoices shall show list price, discount and net amount per line where a discount applies, and invoice-level discounts as separate lines; consumption tax shall be calculated on the amounts after discount. | Must | Draft |
+| INV-026 | When *invoice approval before issue* is switched on for an entity (CFG registry), invoices above the configured amount shall need approval by a second authorised user before issue. | Should | Draft |
 | INV-025 | An invoice containing a discount above the issuing user's limit (CAT-019) shall not be issued until approved; the approver and time are recorded. | Must | Draft |
 | INV-004 | The system shall calculate tax from each line's tax category and the client's tax status. For Japan, consumption tax shall be calculated on the total per tax rate per invoice, with rounding applied once per rate (rounding method configurable: round down / half up / up). | Must | Draft |
 | INV-018 | Japanese invoices shall meet the qualified invoice (適格請求書) requirements: SmartFuture's registration number (T + 13 digits), transaction dates, line descriptions with reduced-rate items marked, subtotal per tax rate, applicable tax rates, consumption tax amount per rate, and the recipient's name. | Must | Draft |
@@ -61,4 +62,4 @@ general ledger: the books are kept in the accounting package (Odoo at launch), r
 Invoice, Invoice line, Credit note, Expected payment. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-008 (confirm invoice and retention rules with tax adviser), OQ-014 (approval threshold), OQ-015 (payment terms).
+OQ-008 (confirm invoice and retention rules with tax adviser), OQ-015 (payment terms).
