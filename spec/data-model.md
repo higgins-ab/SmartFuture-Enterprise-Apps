@@ -10,7 +10,8 @@ erDiagram
   LEGAL_ENTITY ||--o{ INVOICE : issues
   LEGAL_ENTITY ||--o{ BANK_ACCOUNT : holds
   LEGAL_ENTITY ||--o{ CUSTOMER_ASSET : "sold / rents"
-  LEGAL_ENTITY ||--o{ PRICE : sets
+  PRICE_LIST ||--o{ PRICE : contains
+  LEGAL_ENTITY ||--o{ DISCOUNT_LIMIT : sets
   CLIENT ||--o{ CONTACT : has
   CLIENT ||--o{ ADDRESS : has
   CLIENT ||--o{ CUSTOMER_ASSET : holds
@@ -42,7 +43,9 @@ erDiagram
 | Contact | Client service | name, role, email, phone, preferred contact method, primary flag |
 | Address | Client service | type (billing/site/delivery), country, postcode, prefecture/region, city, lines |
 | Catalogue item | Catalogue service | SKU/code, name and description (EN/JA), type (product/service/rental plan), tax category, active flag |
-| Price | Catalogue service | item, price type (sale/rental per period/service rate), amount, currency, valid from/to |
+| Price list | Catalogue service | type (core / country), country (for country lists), currency |
+| Price | Catalogue service | price list, item, price type (sale/rental per period/service rate), amount, currency, valid from/to |
+| Discount limit | Catalogue service | legal entity, role, maximum % / amount |
 | Stock location | Inventory service | code, name, type (warehouse/office/van/repair), address, legal entity |
 | Stock unit | Inventory service | item, serial number, current location, status, condition, unit cost + currency |
 | Stock movement | Inventory service | type, item, quantity, serial number(s), from/to location, unit cost and value (functional currency), reason, user, timestamp |
@@ -51,6 +54,7 @@ erDiagram
 | Customer asset | Asset service | item, serial number, client, acquisition type (bought/rented), start date, site address, status |
 | Rental agreement | Asset service | asset(s), period, rate, billing frequency, start/end, auto-renew |
 | Service record | Asset service | asset, date, engineer, work done, parts, billable flag |
+| Invoice line | Invoicing service | item, quantity, list price, price source (country/core/manual), discount, net amount, tax category |
 | Invoice | Invoicing service | number, client, issue date, due date, currency, subtotal and tax per tax rate, total, status |
 | Expected payment | Invoicing service | invoice, amount outstanding, due date, payment reference |
 | Bank account | Reconciliation service | bank, branch, account type, account number (masked in UI), currency |
@@ -64,7 +68,7 @@ erDiagram
 - Each legal entity has a functional currency (JPY for SmartFuture Japan); group totals use the group reporting currency (JPY proposed). Conversion uses the dated exchange rate table and is only for reporting and valuation.
 
 ## Entity scoping
-Records owned by a legal entity: client account, price, stock location and stock, customer asset, rental agreement, service record, invoice, expected payment, bank account, bank transaction, match. Shared across the group: client, contact, address, catalogue item, users. See [ADR-0004](decisions/ADR-0004-multi-entity.md).
+Records owned by a legal entity: client account, discount limits, stock location and stock, customer asset, rental agreement, service record, invoice, expected payment, bank account, bank transaction, match. Shared across the group: client, contact, address, catalogue item, core price list, users. Country price lists are per country. See [ADR-0004](decisions/ADR-0004-multi-entity.md).
 
 ## Stock vs customer assets
 A serial-numbered unit is a **stock unit** while SmartFuture holds it and a **customer

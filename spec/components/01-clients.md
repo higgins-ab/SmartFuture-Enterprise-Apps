@@ -38,6 +38,8 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 | CLI-018 | The system shall also record the date the client was introduced and the staff member who introduced them. | Should | Draft |
 | CLI-019 | Client lists and reports shall be filterable by originating entity, and show which entities the client trades with. | Should | Draft |
 | CLI-020 | Client names shall be stored in Japanese (with kana reading) and in English / romanised form; documents use the form matching their language. | Must | Draft |
+| CLI-021 | Administrators shall be able to mark client attributes as **controlled by the originating entity**. Only users with an editing role in the originating entity (or administrators) may change those attributes; users of other entities can view them and propose changes. | Must | Draft |
+| CLI-022 | Proposed changes to controlled attributes shall be sent to the originating entity for approval, and applied only when approved; all proposals and decisions are audited. | Should | Draft |
 | CLI-013 | The system shall record a client's qualified invoice issuer registration number (T + 13 digits) where they have one, for information. | Could | Draft |
 
 ## 4. UI

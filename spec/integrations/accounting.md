@@ -66,12 +66,14 @@ only in the connector's configuration.
 ### 3.2 Odoo connector (first connector)
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| INT-026 | The Odoo connector shall use Odoo's external API with a dedicated integration user and API key per Odoo database, stored in a secrets manager. | Must | Draft |
+| INT-026 | The Odoo connector shall target **Odoo 20, Enterprise edition, hosted**, using the external API that version supports (newer Odoo versions introduce a JSON-2 API and phase out the older XML-RPC/JSON-RPC endpoints: confirm which to use), with a dedicated integration user and API key per Odoo database, stored in a secrets manager. | Must | Draft |
 | INT-027 | The connector shall map each legal entity to one Odoo company, posted invoices/credit notes to Odoo customer invoices/credit notes, payments to Odoo payments reconciled to those invoices, bank lines to the Odoo bank journal, stock value entries to journal entries, and fixed asset records to Odoo's asset register where the edition includes it (otherwise via file export). | Must | Draft |
 | INT-028 | The connector shall create or update Odoo partners from client data in documents, as needed for posting only; client master data stays in this system. | Must | Draft |
 
 ## 4. Points to confirm
-- **Odoo edition and hosting (OQ-025):** affects API access and whether an asset register is
-  available. This system does not depend on any Odoo app beyond accounting.
+- **Odoo set-up (OQ-025):** Odoo 20 Enterprise, hosted. Still to confirm: Odoo Online or
+  Odoo.sh (or partner-hosted), that the subscription plan allows external API access, that
+  the asset register is available for rental units, and the API version to use. This system
+  does not depend on any Odoo app beyond accounting.
 - **Japanese chart of accounts and consumption tax set-up** in Odoo, with SmartFuture's
   accountant.

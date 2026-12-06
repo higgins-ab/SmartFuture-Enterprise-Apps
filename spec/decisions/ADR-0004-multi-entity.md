@@ -29,10 +29,13 @@ Entities sit under one **group** (the SmartFuture group), which is the tenant of
 | Data | Scope | Notes |
 |---|---|---|
 | Users and roles | Group | Each user is granted roles **per entity** |
-| Clients and contacts | Group | One client record across the group, to avoid duplicates; each client records its **originating entity**, the company that introduced it (CLI-016) |
+| Clients and contacts | Group | One client record across the group, to avoid duplicates; each client records its **originating entity**, the company that introduced it (CLI-016), which controls selected attributes (CLI-021) |
 | Client account (billing currency, payment terms, credit limit, invoice recipients) | Per entity | A client may trade with one or several entities |
 | Catalogue items | Group | Shared product/service definitions |
-| Item availability, prices, tax categories | Per entity | An entity chooses which items it sells and at what price |
+| Core price list | Group | One shared price list in JPY |
+| Country price lists | Per country | Override the core price in that country's currency |
+| Item availability, discount limits, discounts given | Per entity | An entity chooses which items it sells and what discounts it allows |
+| Tax categories | Per tax jurisdiction | |
 | Stock locations and stock | Per entity | Stock is owned by the entity whose location holds it |
 | Customer assets and rental agreements | Per entity | Owned by the entity that sold or rents them |
 | Invoices, credit notes, expected payments | Per entity | Issued by exactly one entity |

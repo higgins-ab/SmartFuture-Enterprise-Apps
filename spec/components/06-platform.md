@@ -33,6 +33,7 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-020 | Each user shall choose their language (English or Japanese), defaulting from their entity; they can switch at any time. | Must | Draft |
 | PLT-021 | Reference data shown to users (statuses, categories, roles, tax category names, email and document templates, error messages) shall be held in English and Japanese. | Must | Draft |
 | PLT-022 | Legal entity names and addresses shall be held in English and Japanese for use on documents. | Must | Draft |
+| PLT-023 | The permission model shall support field-level rules that depend on the record's owning or originating entity (needed for CLI-021), not only per-screen or per-record rules. | Must | Draft |
 | PLT-015 | Text input and search shall handle Japanese (kanji, hiragana, katakana, full-/half-width characters) correctly. | Must | Draft |
 
 ## 3. Open questions
