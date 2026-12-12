@@ -11,7 +11,7 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-006 | Is service scheduling / engineer dispatch in scope, or only recording completed service work? | Assets | | Open |
 | OQ-008 | Confirm with SmartFuture's tax adviser: qualified invoice content, consumption tax rounding method, invoice numbering, and record retention periods. Is SmartFuture a registered qualified invoice issuer (registration number)? | Invoicing, NFR | | Open |
 | OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
-| OQ-010 | Hosting preference (cloud provider and Japan region, on-premise) and running-cost target? | Architecture, NFR | | Open |
+| OQ-010 | Accept ADR-0008 (Macs for development and test, cloud in Japan for production)? If so, which cloud provider (e.g. AWS, Google Cloud, Microsoft Azure or a Japanese provider such as Sakura Internet), and what monthly running-cost target? | Architecture, NFR | | Open |
 | OQ-011 | Preferred tech stack, or any in-house skills/constraints to respect? Will SmartFuture build in-house or with a supplier? | Architecture | | Open |
 | OQ-012 | Which AI provider (e.g. Anthropic Claude via API)? Where is data processed, and does that meet APPI cross-border transfer rules (NFR-015)? | Reconciliation | | Open |
 | OQ-013 | Which identity provider does SmartFuture use for staff accounts (e.g. Microsoft 365 / Entra ID, Google Workspace)? | Platform | | Open |
@@ -27,6 +27,7 @@ affected spec files. Reference the OQ number in the PR description.
 ## Answered
 | ID | Question | Answer | Date | Applied in |
 |---|---|---|---|---|
+| OQ-031 | Which front end first? | **Web app first (phase 1); iPhone app in phase 2.** | 2026-12-12 | README §3.1, ADR-0007, mobile apps spec |
 | OQ-030 (part) | Who holds the Apple Developer account? | **The SmartFuture project owner holds it.** Recommended: enrol as an organisation (in SmartFuture's legal name) rather than as an individual, so the app is published under the company's name, and add other team members to the account so access does not depend on one person. | 2026-12-07 | MOB-070 |
 | OQ-029 (part) | iPad and Android? Native or cross-platform? | **iPad and Android later; native apps preferred** (Swift/SwiftUI for Apple, Kotlin/Jetpack Compose for Android). | 2026-12-07 | ADR-0007, MOB-010–012, NFR-054 |
 | OQ-002 | Does "stock" include SmartFuture's own warehouse inventory? | **Yes.** Warehouse stock is tracked as well as products at clients. | 2026-12-06 | New [Inventory](components/07-inventory.md) component; architecture, data model, assets |

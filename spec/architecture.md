@@ -164,6 +164,15 @@ transactional record belongs to one legal entity; clients, contacts, the catalog
 users are shared across the group. Every service API takes the entity into account, and
 permission checks are made per entity in the backend.
 
-## 6. Technology
-Not yet decided. See OQ-010 (hosting) and OQ-011 (tech stack). For a small-scale internal
-system the default proposal is one web app, one backend deployment, one relational database.
+## 6. Technology and hosting
+Tech stack not yet decided (OQ-011). For a small-scale internal system the default proposal
+is one web app, one backend deployment and one relational database, packaged as containers.
+
+Proposed environments ([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)):
+
+```mermaid
+flowchart LR
+  DEV["Development<br/>Mac mini M4"] --> TEST["Test / staging<br/>Mac Studio M1<br/>(private network only)"]
+  TEST --> PROD["Production<br/>Cloud, Japan region"]
+  PROD --> BK[("Backups<br/>second Japan region/zone")]
+```

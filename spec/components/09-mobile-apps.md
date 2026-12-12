@@ -14,7 +14,7 @@ of their own.
 
 | Release | Platform |
 |---|---|
-| First | **iPhone** (native, Swift/SwiftUI) |
+| Phase 2 (after the web app) | **iPhone** (native, Swift/SwiftUI) |
 | Later | **iPad** (same Apple app, iPad layouts) |
 | Later | **Android** phones and tablets (native, Kotlin/Jetpack Compose) |
 

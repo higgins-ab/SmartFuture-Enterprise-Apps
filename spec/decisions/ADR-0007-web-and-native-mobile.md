@@ -17,7 +17,8 @@ will follow later**, and SmartFuture prefers **native** apps over a cross-platfo
 
   | App | When | Technology |
   |---|---|---|
-  | iPhone | First release | Swift / SwiftUI |
+  | Web app | **Phase 1** (first) | Web technologies (stack in OQ-011) |
+  | iPhone | **Phase 2** | Swift / SwiftUI |
   | iPad | Later | The same Apple app extended with iPad layouts (one app for iPhone and iPad) |
   | Android phone and tablet | Later | Kotlin / Jetpack Compose |
 

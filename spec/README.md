@@ -57,6 +57,19 @@ payment matching.
 supplier invoices (stock receipts *are* in scope; see OQ-016), customer self-service portal,
 payment collection (card/direct debit), intercompany transactions between group entities (OQ-020).
 
+## 3.1 Delivery phases
+| Phase | Delivers |
+|---|---|
+| **1** | Backend and **web app** for all six functional areas, Configuration console, Mizuho and Odoo connectors |
+| **2** | Native **iPhone app** ([mobile apps](components/09-mobile-apps.md)) |
+| Later | iPad layouts in the Apple app; native Android app |
+
+Because every function is a backend API from phase 1 (ADR-0007), the iPhone app needs no
+backend redesign.
+
+Where it runs: development and test on SmartFuture's Macs, production in a cloud region in
+Japan (proposed, [ADR-0008](decisions/ADR-0008-hosting-and-environments.md)).
+
 ## 4. Scale
 Small scale initially: a single company, tens of users, thousands (not millions) of clients,
 invoices and bank transactions per year. See [`non-functional.md`](non-functional.md).

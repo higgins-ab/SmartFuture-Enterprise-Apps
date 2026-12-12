@@ -94,7 +94,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-013 | Every "Must" requirement is covered by automated tests; tests run on every change. | Must | Draft |
-| NFR-045 | Changes are built, tested and deployed through an automated pipeline, with separate test and production environments. | Must | Draft |
+| NFR-045 | Changes are built, tested and deployed through an automated pipeline, with separate development, test and production environments (ADR-0008). | Must | Draft |
 | NFR-046 | Module boundaries (ADR-0002) and the no-direct-dependency rule for external products (architecture §2) are enforced by automated checks. | Should | Draft |
 | NFR-047 | Every component API is documented (e.g. OpenAPI) and versioned; breaking changes need a new version. | Should | Draft |
 | NFR-056 | The backend supports the current and previous release of each mobile app at the same time; administrators can require a minimum app version, and older versions are asked to update. | Must | Draft |
