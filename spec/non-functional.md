@@ -31,7 +31,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 ## 3. Availability and resilience
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| NFR-004 | 99.5% monthly availability during business hours (08:00–20:00 in each entity's time zone, working days) *(confirm)*. Planned maintenance outside those hours, announced 3 working days ahead. | Should | Draft |
+| NFR-004 | 99% monthly availability during business hours (08:00–20:00 in each entity's time zone, working days), reflecting a single home site *(confirm)*. Planned maintenance outside those hours, announced 3 working days ahead. | Should | Draft |
 | NFR-024 | **Graceful degradation:** if an external system is unavailable (Mizuho API, accounting package, AI provider, email), core work continues. Bank import falls back to file upload; accounting documents and emails are queued and sent later; reconciliation continues with rules and manual matching. | Must | Draft |
 | NFR-025 | Scheduled jobs and integrations are safe to re-run: a failure or retry never creates duplicate invoices, payments, stock movements or accounting postings. | Must | Draft |
 | NFR-026 | Events between components are delivered at least once and never lost, even if a component restarts; consumers ignore duplicates. | Must | Draft |
@@ -41,8 +41,21 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-005 | Database backed up continuously with point-in-time recovery, and daily full backups. **RPO ≤ 1 hour**, **RTO ≤ 1 business day** *(confirm)*. Restore tested quarterly. | Must | Draft |
-| NFR-028 | Backups are encrypted, kept in a second location within Japan, and retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
-| NFR-029 | A documented disaster recovery plan exists, and a full recovery into a separate environment is rehearsed at least once a year. | Should | Draft |
+| NFR-028 | Backups are encrypted, sent continuously to an **off-site** location in Japan (not the house where production runs), and retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
+| NFR-029 | A documented disaster recovery plan exists, covering loss of the production Mac and loss of the home site; a full recovery onto the other Mac from off-site backups is rehearsed at least once a year. | Must | Draft |
+
+## 4a. Home hosting safeguards (ADR-0008)
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-057 | The production Mac, router and fibre terminal are on a UPS that keeps them running for at least 30 minutes and triggers a clean shutdown before the battery runs out; the Mac restarts automatically when power returns. | Must | Draft |
+| NFR-058 | The internet connection is a fibre line with a fixed IPv4 address; a backup mobile (4G/5G) connection is recommended so staff can keep working if the line fails. | Must | Draft |
+| NFR-059 | Only HTTPS (port 443) is reachable from the internet, through a firewall and reverse proxy with a trusted TLS certificate and rate limiting; all other access, including administration and the test environment, is only over a private VPN. | Must | Draft |
+| NFR-060 | The production server is on a separate network segment (VLAN or separate router network) from other home devices. | Must | Draft |
+| NFR-061 | If the production Mac fails, the system can be restored onto the other Mac from off-site backups within the recovery time target (NFR-005); the steps are documented. | Must | Draft |
+| NFR-062 | An external monitoring service checks the system every few minutes and alerts the owner's phone when it is unreachable or slow. | Must | Draft |
+| NFR-063 | macOS, container runtime and application security updates are applied at least monthly, and critical security updates within 7 days, at planned times outside business hours. | Must | Draft |
+| NFR-064 | Production runs from encrypted disks; the procedure for restarting after an unplanned power loss with encryption enabled is documented (OQ-033). | Must | Draft |
+| NFR-065 | The production Mac is used only as a server: no personal use, browsing or unrelated software. | Should | Draft |
 
 ## 5. Security
 | ID | Requirement | Priority | Status |
@@ -110,7 +123,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 ## 12. Portability and cost
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| NFR-051 | The system runs on standard, widely supported technology (e.g. containers and a mainstream relational database) and avoids cloud services that cannot be replaced, so hosting can be moved if needed. | Should | Draft |
+| NFR-051 | The system runs on standard, widely supported technology (e.g. containers and a mainstream relational database) and avoids cloud services that cannot be replaced, so hosting can be moved (e.g. from the home Mac to another Mac, or to a cloud provider) without application changes. | Must | Draft |
 | NFR-014 | Running cost is appropriate for a small business; a monthly target is set in OQ-010. | Should | Draft |
 
 ## 13. Data migration and go-live

@@ -168,11 +168,21 @@ permission checks are made per entity in the backend.
 Tech stack not yet decided (OQ-011). For a small-scale internal system the default proposal
 is one web app, one backend deployment and one relational database, packaged as containers.
 
-Proposed environments ([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)):
+Hosting: **at home, on SmartFuture's Apple hardware, with a fixed IP address**
+([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)).
 
 ```mermaid
 flowchart LR
-  DEV["Development<br/>Mac mini M4"] --> TEST["Test / staging<br/>Mac Studio M1<br/>(private network only)"]
-  TEST --> PROD["Production<br/>Cloud, Japan region"]
-  PROD --> BK[("Backups<br/>second Japan region/zone")]
+  subgraph Home["Home site"]
+    DEV["Mac mini M4<br/>development + test copy"]
+    PROD["Mac Studio M1<br/>production server<br/>(separate network, UPS)"]
+    FW["Firewall / reverse proxy<br/>HTTPS only"]
+  end
+  NET(("Internet<br/>fixed IP"))
+  USERS["Staff: web app,<br/>later iPhone app"] --> NET --> FW --> PROD
+  ADMIN["Administration"] -. private VPN .-> PROD
+  PROD --> MIZ["Mizuho API"]
+  PROD --> ODOO["Odoo Online"]
+  PROD --> BK[("Encrypted off-site<br/>backups in Japan")]
+  DEV -. releases .-> PROD
 ```
