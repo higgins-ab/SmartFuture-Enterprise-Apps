@@ -1,0 +1,50 @@
+# Open questions
+
+Answer a question by opening a PR that moves it to the **Answered** table and updates the
+affected spec files. Reference the OQ number in the PR description.
+
+## Open
+| ID | Question | Affects | Owner | Status |
+|---|---|---|---|---|
+| OQ-001 | Will clients ever need self-service access (view invoices, pay, log service requests)? If so, is it a later phase? | Scope, Platform | | Open |
+| OQ-003 | Where are clients, products, assets and current stock held today (spreadsheets, another system)? Approximate volumes? | Clients, Catalogue, Assets, Inventory (migration) | | Open |
+| OQ-006 | Is service scheduling / engineer dispatch in scope, or only recording completed service work? | Assets | | Open |
+| OQ-008 | Confirm with SmartFuture's tax adviser: qualified invoice content, consumption tax rounding method, invoice numbering, and record retention periods. Is SmartFuture a registered qualified invoice issuer (registration number)? | Invoicing, NFR | | Open |
+| OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
+| OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Which ISP and fixed-IP service? UPS model? Backup mobile line? Where do off-site backups go (e.g. encrypted cloud storage in Japan, or a device at another site)? | Hosting | | Open |
+| OQ-033 | With disk encryption on, how should the production Mac restart after an unplanned power loss (manual unlock by the owner vs. other arrangements)? Who unlocks it if the owner is away? | Hosting, Security | | Open |
+| OQ-011 | Preferred tech stack, or any in-house skills/constraints to respect? Will SmartFuture build in-house or with a supplier? | Architecture | | Open |
+| OQ-012 | Which AI provider (e.g. Anthropic Claude via API)? Where is data processed, and does that meet APPI cross-border transfer rules (NFR-015)? | Reconciliation | | Open |
+| OQ-013 | Which identity provider does SmartFuture use for staff accounts (e.g. Microsoft 365 / Entra ID, Google Workspace)? | Platform | | Open |
+| OQ-015 | Which payment terms do clients use (e.g. 月末締め翌月末払い, net 30)? Who usually pays bank transfer fees? | Clients, Invoicing, Reconciliation | | Open |
+| OQ-016 | Should purchasing be in scope (purchase orders to suppliers, receiving against a PO, supplier invoices), or only recording goods receipts? | Inventory | | Open |
+| OQ-018 | For initial set-up only: which warehouses/stock locations exist today? (Number of locations, van stock and scanning are run-time settings.) | Inventory (data set-up) | | Open |
+| OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
+| OQ-025 | Odoo Online: does SmartFuture's plan include external API access? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
+| OQ-028 | Confirm non-functional targets: business hours for availability, RPO/RTO, support hours and incident response times, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). Who will provide support: in-house or a supplier? | NFR | | Open |
+| OQ-029 | Mobile app scope: which tasks beyond those in the mobile apps spec §3 (e.g. invoicing, reconciliation review, reports)? Is offline working needed for service and warehouse staff? Rough timing for iPad and Android? | Mobile apps | | Open |
+| OQ-030 | Mobile app distribution and devices: company-owned or personal phones? Is a device management (MDM) service used? Distribute privately (e.g. Apple Business Manager custom app) or via TestFlight during pilot? Later: who holds the Google Play developer account (Android private distribution via managed Google Play)? (Apple Developer account: answered.) | Mobile apps, Security | | Open |
+
+## Answered
+| ID | Question | Answer | Date | Applied in |
+|---|---|---|---|---|
+| OQ-010 | Where does production run? | **At home on SmartFuture's Apple hardware, with a paid fixed IP address** (cloud hosting declined). | 2026-12-12 | ADR-0008, NFR-004, NFR-028, NFR-029, NFR-057–065, architecture §6 |
+| OQ-031 | Which front end first? | **Web app first (phase 1); iPhone app in phase 2.** | 2026-12-12 | README §3.1, ADR-0007, mobile apps spec |
+| OQ-030 (part) | Who holds the Apple Developer account? | **The SmartFuture project owner holds it.** Recommended: enrol as an organisation (in SmartFuture's legal name) rather than as an individual, so the app is published under the company's name, and add other team members to the account so access does not depend on one person. | 2026-12-07 | MOB-070 |
+| OQ-029 (part) | iPad and Android? Native or cross-platform? | **iPad and Android later; native apps preferred** (Swift/SwiftUI for Apple, Kotlin/Jetpack Compose for Android). | 2026-12-07 | ADR-0007, MOB-010–012, NFR-054 |
+| OQ-002 | Does "stock" include SmartFuture's own warehouse inventory? | **Yes.** Warehouse stock is tracked as well as products at clients. | 2026-12-06 | New [Inventory](components/07-inventory.md) component; architecture, data model, assets |
+| OQ-004 | Which country and privacy law? | **Japan only today; APPI applies.** Must be able to add other countries later. | 2026-12-06 | README, NFR-009, NFR-015, CLI-012, ADR-0003 |
+| OQ-019 | Could future locations be separate legal entities? | **Yes: the system must be multi-entity.** | 2026-12-06 | ADR-0004; PLT-012, PLT-016–019, CLI-014–015, CAT-013, AST-014, STK-003, STK-035, INV-005, INV-021–022, REC-004, REC-025, NFR-016; data model, architecture |
+| OQ-017 | How should stock be valued, and are rental units depreciated here? | **Average cost** (moving weighted average per product per legal entity). **Rental fleet depreciation only in the accounting system.** | 2026-12-06 | STK-014, STK-040–049; data model; ADR-0003 |
+| OQ-021 | Shared clients and catalogue across entities? | **Clients shared**, recording which company introduced them. **Catalogue and core pricing shared**; countries can have their own prices; companies can give discounts when selling. | 2026-12-07 | CLI-016–019, CAT-013, CAT-015–021, INV-003, INV-024–025, ADR-0004, data model |
+| OQ-024 | Does the originating entity affect anything beyond reporting? | **It may control permission to change certain client attributes.** Which attributes: OQ-026. | 2026-12-07 | CLI-021–022, PLT-023, ADR-0004 |
+| OQ-025 (part) | Odoo edition, version and hosting? | **Odoo 20, Enterprise edition, on Odoo Online.** | 2026-12-07 | INT-026, INT-029–030, integrations/accounting.md §4 |
+| OQ-026 | Which client attributes are controlled by the originating entity, and can other entities propose changes? | **Yes to both:** legal name, tax registration, payment terms and key contacts are controlled; other entities can propose changes for approval. | 2026-12-07 | CLI-022–024 |
+| OQ-027 | Discount limits per role? Client-specific prices? Invoice-level discounts? | **Invoice-level discounts allowed. Discount limits per role and client-specific prices are run-time settings** (on/off and values per entity). | 2026-12-07 | CAT-009, CAT-018, CAT-019, CFG registry |
+| OQ-014 | Invoice approval above an amount? | **Run-time setting** per entity (on/off and threshold), default off. | 2026-12-07 | INV-026, CFG registry |
+| OQ-022 | Group reporting currency; how many entities? | **Number of companies and locations is configurable at run time with no limit**; reporting currency is a group setting (default JPY). | 2026-12-07 | CFG-020–024, PLT-019, NFR-018, ADR-0006 |
+| OQ-007 | Which accounting system? | **Odoo**, but it must be replaceable by another package later. | 2026-12-07 | ADR-0005, integrations/accounting.md (INT-009–028), INV-014 |
+| OQ-023 | Should parts of this system use Odoo's own apps? | **No.** All business functions are built in this system; Odoo only keeps the books, through a replaceable connector. | 2026-12-07 | ADR-0005, architecture.md §2, integrations/accounting.md, REC-034 |
+| OQ-009 (part) | Mizuho: API or file import? | **API route.** File import kept only as fallback. | 2026-12-07 | integrations/mizuho-bank.md, REC-001, REC-002, INT-003 |
+| OQ-005 | Which languages? | **English and Japanese for everything** (screens, documents, emails, reference data). | 2026-12-07 | PLT-011, PLT-020–022, CLI-020, CAT-014, INV-006, INV-007, INV-023, REC-013, NFR-017 |
+| OQ-005 (part) | Which currencies and tax regimes? | **JPY only today, all clients in Japan; system must be multi-currency and multi-location capable.** Japan consumption tax and qualified invoice system apply. UI languages still open (see OQ-005 above). | 2026-12-06 | ADR-0003, PLT-012–015, CAT-003/005, INV-004/018–020, REC-004/022 |
