@@ -18,6 +18,7 @@ SmartFuture Enterprise Apps is a system used by SmartFuture employees, with a se
 5. Produce and manage **invoices**.
 6. **Reconcile** expected customer payments against **bank statements**, with AI-assisted
    matching and an integration with Mizuho Bank where possible.
+7. Plan **scheduled work** in a calendar that also shows national and staff holidays.
 
 ### 1.1 Operating context
 SmartFuture operates in **Japan** only today. All clients are in Japan and all business is
@@ -48,7 +49,7 @@ data, and Japanese bank formats.
 All other roles are SmartFuture employees.
 
 ## 3. Scope
-**In scope:** the six functional areas above, each with backend service(s) and screens in
+**In scope:** the seven functional areas above, each with backend service(s) and screens in
 the **web app**, plus **native mobile apps** (iPhone first; iPad and Android later) for field service, warehouse, sales and
 approvals; a self-service **client portal** (invoices and own details); a shared platform for sign-in, permissions, audit and document generation;
 bank statement import (Mizuho API, with file import as fallback); AI-suggested
@@ -61,7 +62,7 @@ payment collection (card/direct debit), intercompany transactions between group 
 ## 3.1 Delivery phases
 | Phase | Delivers |
 |---|---|
-| **1** | Backend and **web app** for all six functional areas, Configuration console, Mizuho and Odoo connectors |
+| **1** | Backend and **web app** for all seven functional areas, Configuration console, Mizuho and Odoo connectors |
 | **2** | Native **iPhone app** ([mobile apps](components/09-mobile-apps.md)) |
 | After phase 1 | **Client portal** ([spec](components/10-client-portal.md)) |
 | Later | iPad layouts in the Apple app; native Android app |
@@ -82,7 +83,7 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 |---|---|
 | [`architecture.md`](architecture.md) | Components, how they interact, key flows |
 | [`data-model.md`](data-model.md) | Core entities and relationships |
-| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) and [`09-mobile-apps.md`](components/09-mobile-apps.md) (native mobile apps) and [`10-client-portal.md`](components/10-client-portal.md) (client self-service) |
+| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) and [`09-mobile-apps.md`](components/09-mobile-apps.md) (native mobile apps) and [`10-client-portal.md`](components/10-client-portal.md) (client self-service) and [`11-scheduling.md`](components/11-scheduling.md) (work calendar) |
 | [`integrations/mizuho-bank.md`](integrations/mizuho-bank.md) | Bank data integration (Mizuho API) |
 | [`integrations/accounting.md`](integrations/accounting.md) | Accounting integration: package-neutral connector, Odoo first |
 | [`non-functional.md`](non-functional.md) | Security, availability, performance, data retention |

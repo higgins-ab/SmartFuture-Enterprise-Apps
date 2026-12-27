@@ -38,7 +38,8 @@ provider to SmartFuture. The new requirements NFR-057 to NFR-065 cover:
 2. **Internet:** a business fibre line with a fixed IP address; optionally a backup mobile
    (4G/5G) connection. During a failover the IP address changes, so the bank and Odoo
    connections may pause, but staff can still work through the backup route.
-3. **Backups off the premises:** continuous encrypted database backups to an off-site
+3. **Backups off the premises:** encrypted daily backups, plus hourly copies of database
+   changes (NFR-005, NFR-069), to an off-site
    location in Japan (for example encrypted cloud storage in a Japan region, or a device at
    another site), so a fire, theft or flood at home does not lose the data.
 4. **Recovery:** if the production Mac fails, the system can be restored onto the other Mac

@@ -50,4 +50,4 @@ It is the source of billable events for rentals and service work.
 Customer asset, Rental agreement, Service record. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-006 (service scheduling / engineer dispatch in scope?).
+None. Planning of service work is in [Scheduling](11-scheduling.md).

@@ -14,6 +14,7 @@ flowchart LR
     US[Stock UI]
     UI2[Invoicing UI]
     UR[Reconciliation UI]
+    USch[Calendar UI]
     UAdm[Admin UI]
     UCfg[Configuration console]
   end
@@ -29,6 +30,7 @@ flowchart LR
     STK[Inventory service]
     INV[Invoicing service]
     REC[Reconciliation service]
+    SCH[Scheduling service]
     CFG[Configuration service]
     PLT["Platform: identity, audit,<br/>documents, notifications"]
   end
@@ -46,6 +48,7 @@ flowchart LR
   US --> STK
   UI2 --> INV
   UR --> REC
+  USch --> SCH
   UAdm --> PLT
   IOS -- "same APIs as web" --> Backend
   PORTAL -- "own client's data only" --> Backend
@@ -53,6 +56,8 @@ flowchart LR
   APNS -.-> IOS
   UCfg --> CFG
 
+  SCH --> CLI
+  SCH --> AST
   AST --> CLI
   AST --> CAT
   AST --> STK
@@ -70,7 +75,7 @@ flowchart LR
   STK --> ACON
   ACON --> ACC
 
-  CLI & CAT & AST & STK & INV & REC & PLT & CFG --> DB
+  CLI & CAT & AST & STK & INV & REC & SCH & PLT & CFG --> DB
 ```
 
 | Component | Responsibility | Spec |
@@ -83,12 +88,14 @@ flowchart LR
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
 | Mobile apps | Native apps (iPhone first; iPad and Android later) for field service, warehouse, sales and approvals; same backend APIs as the web app | [mobile apps](components/09-mobile-apps.md) |
+| Scheduling service | Calendar of scheduled work, national holidays and staff holidays | [scheduling](components/11-scheduling.md) |
 | Client portal | Self-service for clients: own invoices and details | [client portal](components/10-client-portal.md) |
 | Configuration | Run-time settings, feature switches, companies, countries and locations; separate console | [configuration](components/08-configuration.md) |
 | Accounting connector | Sends accounting documents (invoices, payments, bank lines, stock values, rental assets) to the accounting package; one connector per package, Odoo first | [accounting](integrations/accounting.md) |
 
 ## 2. Dependency rules
 - Dependencies point one way: Reconciliation → Invoicing → Assets → Inventory → Clients/Catalogue.
+  Scheduling → Assets → Clients in the same way.
   Lower components never call higher ones; they publish events instead.
 - Each service owns its data. Other services read it through that service's API, not
   directly from its tables.
@@ -152,6 +159,7 @@ currency); the stock becomes available to sell or rent.
 | CatalogueItemPriceChanged | Catalogue | Invoicing (future invoices only) |
 | AssetSold / RentalStarted / RentalEnded | Asset | Invoicing, Inventory |
 | ServiceRecorded | Asset | Invoicing (if billable), Inventory (parts used) |
+| JobScheduled / JobChanged / JobCompleted / JobCancelled | Scheduling | Platform (notifications) |
 | StockReceived / StockMoved / StockAdjusted | Inventory | (reporting) |
 | StockBelowReorderLevel | Inventory | Platform (notifications) |
 | InvoiceIssued / InvoiceCancelled / CreditNoteIssued | Invoicing | Reconciliation |

@@ -103,7 +103,7 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Inventory | Reorder alerts | Location | On/off; on | STK-030 |
 | Accounting | Connector and target per entity | Entity | Odoo / file export | INT-011 |
 | Accounting | Stock entry summarisation | Entity | Daily / monthly; daily | INT-016 |
-| Assets | Service scheduling | Entity | On/off; off (OQ-006) | AST-010 |
+| Scheduling | Work scheduling and calendar | Entity | On/off; on | SCH-001 |
 | Client portal | Client portal enabled | Entity | On/off; off until launched | POR-001 |
 | Client portal | Details clients can change | Group | List; phone numbers, site and delivery addresses, non-key contacts | POR-011 |
 | Security | Staff identity provider | Group | Sign in with Apple (sensitive) | PLT-001 |
