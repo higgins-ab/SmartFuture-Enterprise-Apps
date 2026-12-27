@@ -7,20 +7,23 @@ affected spec files. Reference the OQ number in the PR description.
 | ID | Question | Affects | Owner | Status |
 |---|---|---|---|---|
 | OQ-008 | Confirm with SmartFuture's tax adviser: qualified invoice content, consumption tax rounding method, invoice numbering, and record retention periods. Is SmartFuture a registered qualified invoice issuer (registration number)? | Invoicing, NFR | | Open |
-| OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
-| OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Does the NURO line offer a fixed IPv4 address, or is another line needed? Are the house batteries enough, or is a small UPS also needed? Backup mobile line? Where do off-site backups go (e.g. encrypted cloud storage in Japan, or a device at another site)? | Hosting | | Open |
+| OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, whether calls must come from a registered fixed IP address, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
+| OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Is a small UPS needed as well as the house batteries (proposed: yes)? Backup mobile line? When to move to a fixed IP address, and on which plan? | Hosting | | Open |
 | OQ-011 | Confirm the rest of the tech stack: TypeScript for the web screens, PostgreSQL, and which Swift web framework (Vapor or Hummingbird, chosen by a prototype)? (Backend language and who builds it: answered.) | Architecture | | Open |
 | OQ-012 | Which local AI model and runtime? To be chosen by a trial on sample transactions (ADR-0009). Is a hosted fallback processed in Japan acceptable if the local model is not accurate enough? (Local hosting: answered.) | Reconciliation | | Open |
 | OQ-025 | Odoo Online: is SmartFuture on a **Custom** plan (Odoo's version 18 documentation limits external API access to it; confirm for version 20)? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
-| OQ-028 | Confirm non-functional targets: hours the system must be available, who provides support and when, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). (Backups and longest outage: answered.) | NFR | | Open |
+| OQ-028 | Confirm non-functional targets: hours the system must be available, support hours, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). (Backups, longest outage and who provides support: answered.) | NFR | | Open |
 | OQ-037 | Client portal: how do clients sign in, and is it delivered before or after the iPhone app? (Editable details: answered.) | Client portal | | Open |
-| OQ-035 | Odoo in Singapore, with backups in Europe and Canada: confirm with an adviser what APPI requires (e.g. client notice or consent, checks on Odoo) before client data is sent. | Accounting connector, Privacy | | Open |
+| OQ-035 | Client data outside Japan: Odoo in Singapore with backups in Europe and Canada, and encrypted backups in iCloud. Confirm with an adviser what APPI requires (e.g. client notice or consent, checks on the providers) before client data is sent. | Accounting connector, Hosting, Privacy | | Open |
+| OQ-039 | Which tunnel service? Can it read the traffic, where is traffic processed, and what does it cost? | Hosting, Security, Privacy | | Open |
 | OQ-029 | Mobile app scope: which tasks beyond those in the mobile apps spec §3 (e.g. invoicing, reconciliation review, reports)? Is offline working needed for service and warehouse staff? Rough timing for iPad and Android? | Mobile apps | | Open |
 | OQ-030 | Mobile app distribution and devices: company-owned or personal phones? Is a device management (MDM) service used? Distribute privately (e.g. Apple Business Manager custom app) or via TestFlight during pilot? Later: who holds the Google Play developer account (Android private distribution via managed Google Play)? (Apple Developer account: answered.) | Mobile apps, Security | | Open |
 
 ## Answered
 | ID | Question | Answer | Date | Applied in |
 |---|---|---|---|---|
+| OQ-028 (part) | Who repairs the system if a Mac fails while the owner is away? | **The owner, remotely.** | 2026-12-27 | NFR-050, NFR-074, ADR-0008 |
+| OQ-032 (part) | Fixed IP address or tunnel? Where do backups go? | **A secure tunnel to start with, a fixed IP address later. Backups go to the owner's Mac (taken to be the Mac mini) and then to iCloud for now;** other options when data grows. | 2026-12-27 | ADR-0008, NFR-015, NFR-028, NFR-058, NFR-059, NFR-061, NFR-071–073, architecture §6, README §3.1 |
 | OQ-028 (part) | How long an outage is acceptable? | **No more than 24 hours.** | 2026-12-27 | NFR-005, NFR-061 |
 | OQ-032 (part) | Internet provider and backup power? | **NURO; two Powerwall 3 house batteries.** Suitability still to confirm. | 2026-12-27 | ADR-0008 |
 | OQ-033 | Who can unlock the production Mac if the owner is away? | **A second trusted person at home.** | 2026-12-27 | NFR-070, ADR-0008 |
@@ -43,7 +46,7 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-015 (part) | Who pays bank transfer fees? | **The client.** | 2026-12-27 | INV-027, REC-023, CFG registry |
 | OQ-018 | Which stock locations exist today? | **One: the owner's home.** | 2026-12-27 | CFG registry |
 | OQ-025 (part) | Which Odoo hosting region? | **Singapore.** | 2026-12-27 | INT-031, NFR-015 |
-| OQ-010 | Where does production run? | **At home on SmartFuture's Apple hardware, with a paid fixed IP address** (cloud hosting declined). Reconfirmed for now on 2026-12-27. | 2026-12-12 | ADR-0008, NFR-004, NFR-028, NFR-029, NFR-057–065, architecture §6 |
+| OQ-010 | Where does production run? | **At home on SmartFuture's Apple hardware, with a paid fixed IP address** (cloud hosting declined). Reconfirmed for now on 2026-12-27, but starting with a tunnel: see OQ-032. | 2026-12-12 | ADR-0008, NFR-004, NFR-028, NFR-029, NFR-057–065, architecture §6 |
 | OQ-031 | Which front end first? | **Web app first (phase 1); iPhone app in phase 2.** | 2026-12-12 | README §3.1, ADR-0007, mobile apps spec |
 | OQ-030 (part) | Who holds the Apple Developer account? | **The SmartFuture project owner holds it.** Recommended: enrol as an organisation (in SmartFuture's legal name) rather than as an individual, so the app is published under the company's name, and add other team members to the account so access does not depend on one person. | 2026-12-07 | MOB-070 |
 | OQ-029 (part) | iPad and Android? Native or cross-platform? | **iPad and Android later; native apps preferred** (Swift/SwiftUI for Apple, Kotlin/Jetpack Compose for Android). | 2026-12-07 | ADR-0007, MOB-010–012, NFR-054 |

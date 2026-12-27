@@ -70,7 +70,8 @@ payment collection (card/direct debit), intercompany transactions between group 
 Because every function is a backend API from phase 1 (ADR-0007), the iPhone app needs no
 backend redesign.
 
-Where it runs: **at home on SmartFuture's Apple hardware with a fixed IP address**: production
+Where it runs: **at home on SmartFuture's Apple hardware**, through a secure tunnel at first and a fixed
+IP address later: production
 on a dedicated Mac, development, test and the AI model on the other, with off-site backups
 ([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)).
 

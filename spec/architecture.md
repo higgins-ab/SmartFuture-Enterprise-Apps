@@ -182,7 +182,8 @@ The backend is written in **Swift**, developed in Xcode with Claude Code
 and database are proposed there and still to confirm (OQ-011). For a small-scale internal system the default proposal
 is one web app, one backend deployment and one relational database, packaged as containers.
 
-Hosting: **at home, on SmartFuture's Apple hardware, with a fixed IP address**
+Hosting: **at home, on SmartFuture's Apple hardware, through a secure tunnel at first and a
+fixed IP address later**
 ([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)). The AI matching model runs on the
 Mac mini ([ADR-0009](decisions/ADR-0009-local-ai.md)).
 
@@ -192,15 +193,16 @@ flowchart LR
     DEV["Mac mini M4, 64 GB<br/>development + test copy"]
     LLM["AI matching model<br/>(on the Mac mini, isolated)"]
     PROD["Mac Studio M1<br/>production server<br/>(separate network, UPS)"]
-    FW["Firewall / reverse proxy<br/>HTTPS only"]
+    FW["Tunnel connection<br/>(later: firewall, HTTPS only)"]
   end
-  NET(("Internet<br/>fixed IP"))
+  NET(("Internet<br/>secure tunnel;<br/>fixed IP later"))
   USERS["Staff: web app,<br/>later iPhone app"] --> NET --> FW --> PROD
   ADMIN["Administration"] -. private VPN .-> PROD
   CLIENTS["Clients: portal"] --> NET
   PROD -- "private network" --> LLM
   PROD --> MIZ["Mizuho API"]
   PROD --> ODOO["Odoo Online<br/>(Singapore region)"]
-  PROD --> BK[("Encrypted off-site<br/>backups in Japan")]
+  PROD -- "encrypted backups" --> DEV
+  DEV --> BK[("iCloud<br/>off-site backups")]
   DEV -. releases .-> PROD
 ```

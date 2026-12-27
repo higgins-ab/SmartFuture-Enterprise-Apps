@@ -42,17 +42,21 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 |---|---|---|---|
 | NFR-005 | All business data (database and stored documents) is backed up in full at least **daily**; hourly copies of changes are added by NFR-069. The system is never out of service for more than 24 hours, including weekends and holidays (**RTO ≤ 24 hours**). Restore tested quarterly. | Must | Draft |
 | NFR-069 | Between daily backups, database changes are also copied off-site at least hourly, so that issued invoices and their numbers are not lost (**RPO ≤ 1 hour**). | Must | Draft |
-| NFR-028 | Backups are encrypted, sent after each backup to an **off-site** location in Japan (not the house where production runs), and retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
+| NFR-028 | Each backup is copied to a second Mac and then to an **off-site** location (not the house where production runs): **iCloud** for now, reviewed as data grows. Backups are retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
+| NFR-071 | Backups are encrypted before they leave the production Mac, so neither the storage provider nor anyone with access to the storage account can read them. The decryption key is kept separately from the backups, with a copy outside the home. | Must | Proposed |
+| NFR-072 | Each backup is a separate dated copy that later backups never overwrite. Deleting files on the Mac mini, or losing it, does not remove every off-site copy. | Must | Proposed |
+| NFR-073 | The owner is alerted if a daily backup or hourly copy has not reached the off-site location within 2 hours of its due time. | Must | Proposed |
 | NFR-029 | A documented disaster recovery plan exists, covering loss of the production Mac and loss of the home site; a full recovery onto the other Mac from off-site backups is rehearsed at least once a year. | Must | Draft |
 
 ## 4a. Home hosting safeguards (ADR-0008)
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-057 | The production Mac, router and fibre terminal are on a UPS that keeps them running for at least 30 minutes and triggers a clean shutdown before the battery runs out; the Mac restarts automatically when power returns. | Must | Draft |
-| NFR-058 | The internet connection is a fibre line with a fixed IPv4 address; a backup mobile (4G/5G) connection is recommended so staff can keep working if the line fails. | Must | Draft |
-| NFR-059 | Only HTTPS (port 443) is reachable from the internet, through a firewall and reverse proxy with a trusted TLS certificate and rate limiting; all other access, including administration and the test environment, is only over a private VPN. | Must | Draft |
+| NFR-058 | The system is reached on SmartFuture's own web address, through a secure tunnel at first and a fixed IPv4 address later; changing between them needs no application change. A backup mobile (4G/5G) connection is recommended so staff can keep working if the line fails. | Must | Draft |
+| NFR-059 | Only the application's HTTPS address is reachable from the internet, with a trusted TLS certificate and rate limiting. With the tunnel, no inbound port is open on the home network; with a fixed IP address, only port 443 is, through a firewall and reverse proxy; all other access, including administration and the test environment, is only over a private VPN. | Must | Draft |
 | NFR-060 | The production server is on a separate network segment (VLAN or separate router network) from other home devices. | Must | Draft |
-| NFR-061 | If the production Mac fails, the system can be restored onto the other Mac from off-site backups within the recovery time target (NFR-005); the steps are documented. | Must | Draft |
+| NFR-061 | If the production Mac fails, the system can be restored onto the other Mac from the Mac mini's copy or the off-site backups within the recovery time target (NFR-005); the steps are documented. | Must | Draft |
+| NFR-074 | The owner can move the system from a failed production Mac to the Mac mini entirely remotely, over the private VPN, following written steps and within the recovery time target (NFR-005). This is rehearsed remotely as part of the yearly recovery test (NFR-029). | Must | Draft |
 | NFR-062 | An external monitoring service checks the system every few minutes and alerts the owner's phone when it is unreachable or slow. | Must | Draft |
 | NFR-063 | macOS, container runtime and application security updates are applied at least monthly, and critical security updates within 7 days, at planned times outside business hours. | Must | Draft |
 | NFR-064 | Production runs from encrypted disks; after a power loss the Mac restarts automatically, then waits for an authorised person to log in and unlock the disk before the system starts. The procedure is documented, and the external monitoring (NFR-062) alerts the owner that a login is needed. | Must | Draft |
@@ -80,7 +84,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-009 | Personal data is handled per APPI (Japan): stated purposes of use, security measures, and handling of disclosure, correction and deletion requests where financial record retention does not override them. Other countries' laws are assessed before an entity in that country is activated. | Must | Draft |
-| NFR-015 | Data is hosted in Japan by default (ADR-0008), including AI matching (ADR-0009). The exception is accounting data in Odoo Online, hosted in Singapore with backups in other countries (INT-031). Any transfer abroad meets APPI cross-border transfer rules (OQ-035). | Must | Draft |
+| NFR-015 | Data is hosted in Japan by default (ADR-0008), including AI matching (ADR-0009). The exceptions are accounting data in Odoo Online, hosted in Singapore with backups in other countries (INT-031), and encrypted backups in iCloud, whose storage country is not confirmed (NFR-028). Any transfer abroad meets APPI cross-border transfer rules (OQ-035). | Must | Draft |
 | NFR-037 | A record of personal data held (what, where, why, retention) is kept up to date as part of the system documentation. | Should | Draft |
 | NFR-038 | In a suspected data breach, the system can identify which clients, contacts and records were affected, to support reporting to the authorities and the people affected. | Should | Draft |
 
@@ -123,7 +127,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-049 | Health, errors, response times, queue lengths and integration failures are monitored, with alerts to the support team; logs are structured, carry a correlation ID across components, and are kept for 12 months. | Must | Draft |
-| NFR-050 | Support hours and incident targets are agreed before go-live, e.g. critical (system down or invoices cannot be issued): response within 1 business hour *(confirm)*. | Should | Draft |
+| NFR-050 | The owner provides support, remotely when away. Support hours and incident targets are agreed before go-live, e.g. critical (system down or invoices cannot be issued): response within 1 business hour *(confirm)*. | Should | Draft |
 
 ## 12. Portability and cost
 | ID | Requirement | Priority | Status |
