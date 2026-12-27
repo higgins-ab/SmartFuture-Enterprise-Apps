@@ -35,7 +35,8 @@ quantities ([Inventory](07-inventory.md)).
 | CAT-012 | Prices shall be stated as tax-exclusive, with a per-item option to enter tax-inclusive prices (税込) that the system converts consistently. | Should | Draft |
 
 ### 3.1 Price lists and discounts
-Prices are set in two layers, and discounts are applied by the selling company:
+Prices are set in two layers, optionally overridden by client-specific prices (CAT-009), and
+discounts are applied by the selling company:
 
 1. **Core price list (group):** one shared list for the whole group, in the group pricing
    currency (JPY).
@@ -47,9 +48,9 @@ Prices are set in two layers, and discounts are applied by the selling company:
 |---|---|---|---|
 | CAT-015 | The system shall hold one **core price list** for the group, maintained by catalogue administrators, in the group pricing currency (JPY). | Must | Draft |
 | CAT-016 | The system shall hold **country price lists**: for a given country, an item may have its own price, in that country's currency, overriding the core price. Only users authorised for that country may maintain it. | Must | Draft |
-| CAT-017 | When pricing a sale, rental or service line, the system shall use the price valid on the supply date from: (1) the country price list of the selling entity's country, else (2) the core price list if its currency matches the invoice currency, else (3) require the user to enter a price, with the line flagged for review. | Must | Draft |
+| CAT-017 | When pricing a sale, rental or service line, the system shall use the price valid on the supply date from: (1) the client-specific price for that client and selling entity in the invoice currency, when that feature is on (CAT-009), else (2) the country price list of the selling entity's country, else (3) the core price list if its currency matches the invoice currency, else (4) require the user to enter a price, with the line flagged for review. | Must | Draft |
 | CAT-018 | Selling entities shall be able to give **discounts** on a line (percentage or amount) or on a whole invoice (percentage or amount, allowed), with a mandatory reason. A whole-invoice discount shall be split across the invoice's tax rates in proportion to their amounts, so tax per rate stays correct. | Must | Draft |
-| CAT-019 | When the *discount limits per role* setting is on for an entity (configurable at run time, see [Configuration](08-configuration.md)), each role has a maximum discount (e.g. Sales up to 10%, Sales manager up to 20%) and discounts above a user's limit require approval by a user with a higher limit before the invoice can be issued. When off, any user allowed to give discounts may give any discount, with a reason. | Must | Draft |
+| CAT-019 | When the *discount limits per role* setting is on for an entity (configurable at run time, see [Configuration](08-configuration.md)), each role has a maximum discount (e.g. Sales up to 10%, Sales manager up to 20%) and discounts above a user's limit require approval by a user with a higher limit before the invoice can be issued. If limits are on but the *discount approval above limit* setting is off, a discount above the user's limit is blocked. When limits are off, any user allowed to give discounts may give any discount, with a reason. | Must | Draft |
 | CAT-020 | The list price, discount and net price shall each be recorded on the invoice line, so discount reports can be produced per entity, user, client and item. | Must | Draft |
 | CAT-021 | Changes to core and country price lists shall take effect from a future or current date only, and be audited. | Must | Draft |
 
@@ -60,7 +61,7 @@ Prices are set in two layers, and discounts are applied by the selling company:
 - **Discount limits:** per entity and role.
 
 ## 5. Interfaces
-**Provides:** item lookup/search API; price lookup for (item, price type, date, selling entity, invoice currency) returning the list price and its source (country or core).
+**Provides:** item lookup/search API; price lookup for (item, client, price type, date, selling entity, invoice currency) returning the list price and its source (client-specific, country or core).
 **Publishes:** CatalogueItemCreated, CatalogueItemPriceChanged, CatalogueItemDeactivated.
 **Depends on:** Platform.
 
@@ -68,4 +69,4 @@ Prices are set in two layers, and discounts are applied by the selling company:
 Catalogue item, Price list (core / country), Price, Tax category, Discount limit. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-021 (confirm catalogue shared across entities).
+None.

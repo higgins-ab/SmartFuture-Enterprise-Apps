@@ -124,7 +124,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-051 | The system runs on standard, widely supported technology (e.g. containers and a mainstream relational database) and avoids cloud services that cannot be replaced, so hosting can be moved (e.g. from the home Mac to another Mac, or to a cloud provider) without application changes. | Must | Draft |
-| NFR-014 | Running cost is appropriate for a small business; a monthly target is set in OQ-010. | Should | Draft |
+| NFR-014 | Running cost is appropriate for a small business; a monthly target is to be set (OQ-036). | Should | Draft |
 
 ## 13. Data migration and go-live
 | ID | Requirement | Priority | Status |

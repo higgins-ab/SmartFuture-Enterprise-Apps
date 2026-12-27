@@ -77,14 +77,14 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Pricing | Discounts allowed | Entity | On/off; on | CAT-018 |
 | Pricing | Whole-invoice discounts allowed | Entity | On/off; on | CAT-018 |
 | Pricing | **Discount limits per role** | Entity | On/off; off. When on: max % and amount per role | CAT-019 |
-| Pricing | Discount approval above limit | Entity | On/off; on when limits are on | CAT-019, INV-025 |
+| Pricing | Discount approval above limit | Entity | On/off; on when limits are on. Off: discounts above the limit are blocked | CAT-019, INV-025 |
 | Pricing | Client-specific prices | Entity | On/off; off | CAT-009 |
 | Pricing | Manual price override allowed (roles) | Entity | Role list; Finance | INV-003 |
 | Clients | Controlled attributes (originating entity) | Group | List; legal name, tax registration, default payment terms, key contacts | CLI-023 |
 | Clients | Change proposals by other entities | Group | On/off; on | CLI-022 |
 | Clients | Duplicate check strictness | Group | Warn / block; warn | CLI-006 |
 | Invoicing | Invoice number series format | Entity | Pattern; e.g. `SFJ-{YYYY}-{00000}` | INV-005 |
-| Invoicing | Invoice approval before issue | Entity | On/off; off. When on: amount threshold | OQ-014 |
+| Invoicing | Invoice approval before issue | Entity | On/off; off. When on: amount threshold | INV-026 |
 | Invoicing | Consumption tax rounding | Entity (Japan) | Down / half up / up; down (confirm OQ-008) | INV-004 |
 | Invoicing | Payment terms list and default | Entity | List; to be entered (OQ-015) | CLI-004 |
 | Invoicing | Monthly consolidated invoicing | Entity | On/off; off | INV-016 |

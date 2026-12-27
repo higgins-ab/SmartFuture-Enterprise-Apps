@@ -38,4 +38,4 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-015 | Text input and search shall handle Japanese (kanji, hiragana, katakana, full-/half-width characters) correctly. | Must | Draft |
 
 ## 3. Open questions
-OQ-010 (hosting), OQ-013 (identity provider), OQ-020 (intercompany), OQ-022 (group reporting).
+OQ-013 (identity provider), OQ-020 (intercompany).
