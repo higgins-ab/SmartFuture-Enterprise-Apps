@@ -8,12 +8,11 @@ affected spec files. Reference the OQ number in the PR description.
 |---|---|---|---|---|
 | OQ-008 | Confirm with SmartFuture's tax adviser: qualified invoice content, consumption tax rounding method, invoice numbering, and record retention periods. Is SmartFuture a registered qualified invoice issuer (registration number)? | Invoicing, NFR | | Open |
 | OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
-| OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Which ISP and fixed-IP service? UPS model? Backup mobile line? Where do off-site backups go (e.g. encrypted cloud storage in Japan, or a device at another site)? | Hosting | | Open |
-| OQ-033 | Who can unlock the production Mac after a power cut if the owner is away or unreachable? (Restart method: answered.) | Hosting, Security | | Open |
+| OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Does the NURO line offer a fixed IPv4 address, or is another line needed? Are the house batteries enough, or is a small UPS also needed? Backup mobile line? Where do off-site backups go (e.g. encrypted cloud storage in Japan, or a device at another site)? | Hosting | | Open |
 | OQ-011 | Confirm the rest of the tech stack: TypeScript for the web screens, PostgreSQL, and which Swift web framework (Vapor or Hummingbird, chosen by a prototype)? (Backend language and who builds it: answered.) | Architecture | | Open |
 | OQ-012 | Which local AI model and runtime? To be chosen by a trial on sample transactions (ADR-0009). Is a hosted fallback processed in Japan acceptable if the local model is not accurate enough? (Local hosting: answered.) | Reconciliation | | Open |
 | OQ-025 | Odoo Online: is SmartFuture on a **Custom** plan (Odoo's version 18 documentation limits external API access to it; confirm for version 20)? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
-| OQ-028 | Confirm non-functional targets: hours the system must be available, how long an outage is acceptable, who provides support and when, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). (Backups: answered.) | NFR | | Open |
+| OQ-028 | Confirm non-functional targets: hours the system must be available, who provides support and when, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). (Backups and longest outage: answered.) | NFR | | Open |
 | OQ-037 | Client portal: how do clients sign in, and is it delivered before or after the iPhone app? (Editable details: answered.) | Client portal | | Open |
 | OQ-035 | Odoo in Singapore, with backups in Europe and Canada: confirm with an adviser what APPI requires (e.g. client notice or consent, checks on Odoo) before client data is sent. | Accounting connector, Privacy | | Open |
 | OQ-029 | Mobile app scope: which tasks beyond those in the mobile apps spec §3 (e.g. invoicing, reconciliation review, reports)? Is offline working needed for service and warehouse staff? Rough timing for iPad and Android? | Mobile apps | | Open |
@@ -22,6 +21,9 @@ affected spec files. Reference the OQ number in the PR description.
 ## Answered
 | ID | Question | Answer | Date | Applied in |
 |---|---|---|---|---|
+| OQ-028 (part) | How long an outage is acceptable? | **No more than 24 hours.** | 2026-12-27 | NFR-005, NFR-061 |
+| OQ-032 (part) | Internet provider and backup power? | **NURO; two Powerwall 3 house batteries.** Suitability still to confirm. | 2026-12-27 | ADR-0008 |
+| OQ-033 | Who can unlock the production Mac if the owner is away? | **A second trusted person at home.** | 2026-12-27 | NFR-070, ADR-0008 |
 | OQ-038 | Who enters staff holidays, and do they need approval? | **Staff enter their own.** Approval was not specified: assumed not needed, and can be switched on as a setting. | 2026-12-27 | SCH-011, SCH-012, CFG registry |
 | OQ-006 | Is service scheduling in scope? | **Yes: a calendar of scheduled work, national holidays and staff holidays.** | 2026-12-27 | New [Scheduling](components/11-scheduling.md) component; README, architecture, data model, CFG registry |
 | OQ-028 (part) | How often is data backed up? | **Daily, plus hourly copies of changes.** | 2026-12-27 | NFR-005, NFR-028, NFR-069, ADR-0008 |

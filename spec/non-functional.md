@@ -40,7 +40,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 ## 4. Backup and disaster recovery
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| NFR-005 | All business data (database and stored documents) is backed up in full at least **daily**; hourly copies of changes are added by NFR-069. **RTO ≤ 1 business day** *(confirm)*. Restore tested quarterly. | Must | Draft |
+| NFR-005 | All business data (database and stored documents) is backed up in full at least **daily**; hourly copies of changes are added by NFR-069. The system is never out of service for more than 24 hours, including weekends and holidays (**RTO ≤ 24 hours**). Restore tested quarterly. | Must | Draft |
 | NFR-069 | Between daily backups, database changes are also copied off-site at least hourly, so that issued invoices and their numbers are not lost (**RPO ≤ 1 hour**). | Must | Draft |
 | NFR-028 | Backups are encrypted, sent after each backup to an **off-site** location in Japan (not the house where production runs), and retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
 | NFR-029 | A documented disaster recovery plan exists, covering loss of the production Mac and loss of the home site; a full recovery onto the other Mac from off-site backups is rehearsed at least once a year. | Must | Draft |
@@ -58,6 +58,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | NFR-064 | Production runs from encrypted disks; after a power loss the Mac restarts automatically, then waits for an authorised person to log in and unlock the disk before the system starts. The procedure is documented, and the external monitoring (NFR-062) alerts the owner that a login is needed. | Must | Draft |
 | NFR-066 | The AI model service on the Mac mini accepts requests only from the production server over the private network, is kept separate from development and test, and keeps no prompts or business data after answering; the log required by REC-033 is held in production. | Must | Draft |
 | NFR-068 | An authorised person can unlock the production Mac's disk remotely after a restart, over the private VPN only. The VPN therefore runs on the router or another device that does not depend on the locked Mac. | Should | Draft |
+| NFR-070 | A second trusted person at home can restart and unlock the production Mac when the owner is unavailable, using their own login and a short written procedure (English and Japanese). Their login gives no access to business data in the application. | Must | Draft |
 | NFR-065 | The production Mac is used only as a server: no personal use, browsing or unrelated software. | Should | Draft |
 
 ## 5. Security

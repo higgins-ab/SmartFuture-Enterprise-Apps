@@ -32,10 +32,12 @@ apply to whichever machine is production.
 Running production at home moves the reliability and security responsibilities from a cloud
 provider to SmartFuture. The new requirements NFR-057 to NFR-065 cover:
 
-1. **Power:** a UPS (battery backup) for the production Mac, router and fibre terminal, with
+1. **Power:** the house has two Powerwall 3 batteries. Whether they switch over fast enough to
+   replace a UPS is being checked (OQ-032). Until confirmed: a UPS (battery backup) for the production Mac, router and fibre terminal, with
    automatic clean shutdown when the battery runs low, and automatic restart when power
    returns.
-2. **Internet:** a business fibre line with a fixed IP address; optionally a backup mobile
+2. **Internet:** the current provider is NURO; its fixed IP address options are being checked
+   (OQ-032). A fibre line with a fixed IP address; optionally a backup mobile
    (4G/5G) connection. During a failover the IP address changes, so the bank and Odoo
    connections may pause, but staff can still work through the backup route.
 3. **Backups off the premises:** encrypted daily backups, plus hourly copies of database
@@ -52,8 +54,8 @@ provider to SmartFuture. The new requirements NFR-057 to NFR-065 cover:
    restarts after an unplanned power loss waits for someone to unlock it, so the UPS
    and clean shutdown matter. The Mac restarts automatically and
    then needs a login (NFR-064). With macOS 26 or later on Apple silicon, that unlock can be
-   done remotely over SSH, so the VPN must not run on the locked Mac itself (NFR-068). Who does
-   it when the owner is away is open (OQ-033).
+   done remotely over SSH, so the VPN must not run on the locked Mac itself (NFR-068). When
+   the owner is unavailable, a second trusted person at home does it (NFR-070).
 7. **Monitoring from outside:** an external check alerts the owner's phone if the system
    becomes unreachable.
 8. **Keeping up to date:** macOS, container and application security updates applied on a
