@@ -168,7 +168,9 @@ users are shared across the group. Every service API takes the entity into accou
 permission checks are made per entity in the backend.
 
 ## 6. Technology and hosting
-Tech stack not yet decided (OQ-011). The system is built with Claude Code, and Apple apps in Xcode. For a small-scale internal system the default proposal
+The backend is written in **Swift**, developed in Xcode with Claude Code
+([ADR-0010](decisions/ADR-0010-swift-backend.md)). The web framework, web front-end technology
+and database are proposed there and still to confirm (OQ-011). For a small-scale internal system the default proposal
 is one web app, one backend deployment and one relational database, packaged as containers.
 
 Hosting: **at home, on SmartFuture's Apple hardware, with a fixed IP address**

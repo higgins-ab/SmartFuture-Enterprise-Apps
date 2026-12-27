@@ -11,7 +11,7 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
 | OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Which ISP and fixed-IP service? UPS model? Backup mobile line? Where do off-site backups go (e.g. encrypted cloud storage in Japan, or a device at another site)? | Hosting | | Open |
 | OQ-033 | With disk encryption on, how should the production Mac restart after an unplanned power loss (manual unlock by the owner vs. other arrangements)? Who unlocks it if the owner is away? | Hosting, Security | | Open |
-| OQ-011 | Which tech stack for the backend and web app? Proposed: TypeScript with PostgreSQL, and Swift in Xcode for the Apple apps. (Who builds it: answered.) | Architecture | | Open |
+| OQ-011 | Confirm the rest of the tech stack: TypeScript for the web screens, PostgreSQL, and which Swift web framework (Vapor or Hummingbird, chosen by a prototype)? (Backend language and who builds it: answered.) | Architecture | | Open |
 | OQ-012 | Which local AI model and runtime? To be chosen by a trial on sample transactions (ADR-0009). Is a hosted fallback processed in Japan acceptable if the local model is not accurate enough? (Local hosting: answered.) | Reconciliation | | Open |
 | OQ-013 | Which identity provider does SmartFuture use for staff accounts (e.g. Microsoft 365 / Entra ID, Google Workspace)? | Platform | | Open |
 | OQ-015 | Which payment terms do clients use (e.g. 月末締め翌月末払い, net 30)? (Transfer fees: answered.) | Clients, Invoicing | | Open |
@@ -30,6 +30,7 @@ affected spec files. Reference the OQ number in the PR description.
 |---|---|---|---|---|
 | OQ-001 | Will clients need self-service access? | **Yes.** Tasks and phase: OQ-034. | 2026-12-27 | New [Client portal](components/10-client-portal.md) component; README, architecture, data model, AST-015, PLT-025, NFR-067 |
 | OQ-003 | Where is data held today, and how much? | **Limited data; it will be entered by hand.** Import tools are no longer needed for launch. | 2026-12-27 | CLI-011, CAT-010, STK-034, NFR-052, NFR-053 |
+| OQ-011 (part) | Which language for the backend? | **Swift for the backend and iPhone app.** | 2026-12-27 | ADR-0010, ADR-0007, architecture §6 |
 | OQ-011 (part) | Who builds the system, and with what tools? | **Built with Claude Code, using Xcode where possible.** | 2026-12-27 | Architecture §6 |
 | OQ-012 (part) | Which AI provider? | **Prefer a model hosted on SmartFuture's own 64 GB Mac mini.** | 2026-12-27 | ADR-0009, REC-030, REC-031, REC-034, REC-035, NFR-015, NFR-066 |
 | OQ-015 (part) | Who pays bank transfer fees? | **The client.** | 2026-12-27 | INV-027, REC-023, CFG registry |
