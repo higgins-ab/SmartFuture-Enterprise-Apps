@@ -1,7 +1,8 @@
 # Architecture
 
-Status: Draft. The deployment style (separate services vs. a modular monolith) is proposed
-in [ADR-0002](decisions/ADR-0002-modular-backend.md) and not yet agreed.
+Status: Draft. The backend is **one application made of separate modules**, sharing one
+database, not microservices ([ADR-0002](decisions/ADR-0002-modular-backend.md), accepted).
+"Service" below means a module of that application.
 
 ## 1. Component overview
 
