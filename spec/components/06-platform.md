@@ -12,7 +12,9 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 ## 2. Functional requirements
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| PLT-001 | Staff shall sign in with SmartFuture's existing identity provider (single sign-on) where available, with multi-factor authentication. | Must | Draft |
+| PLT-001 | Staff shall sign in through an external identity provider with multi-factor authentication, reached through an identity connector so it can be replaced. **Sign in with Apple** is the provider at launch. | Must | Draft |
+| PLT-026 | Only staff invited by an administrator shall be able to sign in; an Apple Account without an invitation is refused. Access shall be tied to the provider's permanent user identifier, not the email address, which may be a private relay address. | Must | Draft |
+| PLT-027 | Because staff may use personal Apple Accounts that SmartFuture does not control, administrators shall be able to remove a person's access and end all their sessions in this system at once. | Must | Draft |
 | PLT-002 | Access shall be role-based; initial roles: Sales/Account, Service, Warehouse, Finance, Administrator, Read-only, plus the Configuration administrator roles ([Configuration](08-configuration.md)). Roles themselves are maintained at run time. Roles are granted per legal entity (PLT-016) and may be further limited to specific stock locations. | Must | Draft |
 | PLT-003 | Finance functions (issue/credit invoices, approve matches, bank configuration) shall require the Finance or Administrator role. | Must | Draft |
 | PLT-004 | Every create, update, delete, issue, approve and reverse action shall be written to an audit log with user, time, before and after values. | Must | Draft |
@@ -39,4 +41,4 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-015 | Text input and search shall handle Japanese (kanji, hiragana, katakana, full-/half-width characters) correctly. | Must | Draft |
 
 ## 3. Open questions
-OQ-013 (identity provider), OQ-020 (intercompany).
+OQ-020 (intercompany, deferred).

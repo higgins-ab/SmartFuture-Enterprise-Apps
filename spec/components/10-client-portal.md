@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft. Delivered after the staff web app (OQ-001, OQ-034); editable details and sign-in method to confirm in OQ-037 |
+| **Status** | Draft. Delivered after the staff web app (OQ-001, OQ-034); sign-in method to confirm in OQ-037 |
 | **Prefix** | POR |
 
 ## 1. Purpose
@@ -30,7 +30,7 @@ its own. Staff functions are never available in it.
 | POR-007 | Portal users shall be able to log a service request against one of their products and follow its status; staff are notified of new requests. Each request belongs to the legal entity that sold, rents or services the product. Not wanted (OQ-034). | Should | Withdrawn |
 | POR-011 | Portal users shall be able to change the client details that the *details clients can change* setting allows (CFG registry). Shared details apply across the group; details on a client account apply to that legal entity only. | Must | Draft |
 | POR-012 | Portal users shall be able to propose, but not directly make, changes to attributes controlled by the originating entity (CLI-023), such as legal name. Proposals follow the existing approval process (CLI-022). | Must | Draft |
-| POR-013 | Payment terms, credit limit, prices, discounts and tax status shall never be changeable or open to proposals in the portal. | Must | Draft |
+| POR-013 | Payment terms, credit limit, billing address, prices, discounts and tax status shall never be changeable or open to proposals in the portal. | Must | Draft |
 | POR-014 | When a detail is changed in the portal, the system shall notify staff and email the client's primary contact. If an email address was changed, the notice shall also go to the previous address. | Must | Draft |
 | POR-008 | The portal, its emails and its error messages shall be available in English and Japanese, defaulting to the client account's document language (INV-023). | Must | Draft |
 | POR-009 | Internal information (costs, margins, internal notes, discount approvals, other clients) shall never be returned to the portal. | Must | Draft |
@@ -50,4 +50,4 @@ Not included: online payment, viewing products and logging service requests (OQ-
 Portal user, Client, Contact, Address, Change proposal. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-037 (which details clients can change, sign-in, timing against the iPhone app).
+OQ-037 (sign-in, timing against the iPhone app).

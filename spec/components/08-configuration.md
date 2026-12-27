@@ -41,7 +41,7 @@ to the Configuration console.
 | CFG-004 | Settings shall be inherited: group → country → legal entity → stock location (and per role where relevant). The console shall show where each effective value comes from and allow overriding at a lower level where permitted. | Must | Draft |
 | CFG-005 | Policy changes shall support an effective date (now or future). Documents already created keep the rules in force when they were created. | Must | Draft |
 | CFG-006 | Every change shall be audited (who, when, old value, new value, reason) and the history viewable; a previous value can be restored as a new change. | Must | Draft |
-| CFG-007 | Settings marked as **sensitive** (e.g. tax rounding, invoice number series, connector targets, AI model used, enabling/disabling approvals) shall need approval by a second configuration administrator before taking effect. Which settings are sensitive is itself a group setting. | Must | Draft |
+| CFG-007 | Settings marked as **sensitive** (e.g. tax rounding, invoice number series, connector targets, AI model used, staff identity provider, enabling/disabling approvals) shall need approval by a second configuration administrator before taking effect. Which settings are sensitive is itself a group setting. | Must | Draft |
 | CFG-008 | The console shall validate dependencies before saving (e.g. enabling discount approvals requires at least one role with a higher limit; activating an entity requires a number series, currency and tax jurisdiction). | Must | Draft |
 | CFG-009 | The console shall show the **effective configuration** for any entity or location as a read-only summary, exportable to PDF/CSV. | Should | Draft |
 | CFG-010 | Configuration shall be exportable and importable between environments (e.g. test → production), excluding secrets, with a preview of differences before import. | Should | Draft |
@@ -86,7 +86,7 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Invoicing | Invoice number series format | Entity | Pattern; e.g. `SFJ-{YYYY}-{00000}` | INV-005 |
 | Invoicing | Invoice approval before issue | Entity | On/off; off. When on: amount threshold | INV-026 |
 | Invoicing | Consumption tax rounding | Entity (Japan) | Down / half up / up; down (confirm OQ-008) | INV-004 |
-| Invoicing | Payment terms list and default | Entity | List; to be entered (OQ-015) | CLI-004 |
+| Invoicing | Payment terms list and default | Entity | List; end of the month following the invoice (翌月末払い) | CLI-004 |
 | Invoicing | Bank transfer fee paid by | Entity | Client / SmartFuture; client | INV-027 |
 | Invoicing | Monthly consolidated invoicing | Entity | On/off; off | INV-016 |
 | Invoicing | Overdue reminders | Entity | On/off + schedule; off | INV-013 |
@@ -105,7 +105,9 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Accounting | Stock entry summarisation | Entity | Daily / monthly; daily | INT-016 |
 | Assets | Service scheduling | Entity | On/off; off (OQ-006) | AST-010 |
 | Client portal | Client portal enabled | Entity | On/off; off until launched | POR-001 |
-| Client portal | Details clients can change | Group | List; phone numbers, site and delivery addresses, non-key contacts (to confirm, OQ-037) | POR-011 |
+| Client portal | Details clients can change | Group | List; phone numbers, site and delivery addresses, non-key contacts | POR-011 |
+| Security | Staff identity provider | Group | Sign in with Apple (sensitive) | PLT-001 |
+| Operations | Monthly running cost target | Group | Amount and currency; not set | NFR-014 |
 | Security | Sensitive settings list | Group | List; see CFG-007 | CFG-007 |
 | Mobile apps | Mobile apps enabled for entity (per platform) | Entity | On/off; on | MOB-001, MOB-011 |
 | Mobile apps | Biometric unlock period | Group | Hours; 8 | MOB-003 |

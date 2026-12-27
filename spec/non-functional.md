@@ -54,8 +54,9 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | NFR-061 | If the production Mac fails, the system can be restored onto the other Mac from off-site backups within the recovery time target (NFR-005); the steps are documented. | Must | Draft |
 | NFR-062 | An external monitoring service checks the system every few minutes and alerts the owner's phone when it is unreachable or slow. | Must | Draft |
 | NFR-063 | macOS, container runtime and application security updates are applied at least monthly, and critical security updates within 7 days, at planned times outside business hours. | Must | Draft |
-| NFR-064 | Production runs from encrypted disks; the procedure for restarting after an unplanned power loss with encryption enabled is documented (OQ-033). | Must | Draft |
+| NFR-064 | Production runs from encrypted disks; after a power loss the Mac restarts automatically, then waits for an authorised person to log in and unlock the disk before the system starts. The procedure is documented, and the external monitoring (NFR-062) alerts the owner that a login is needed. | Must | Draft |
 | NFR-066 | The AI model service on the Mac mini accepts requests only from the production server over the private network, is kept separate from development and test, and keeps no prompts or business data after answering; the log required by REC-033 is held in production. | Must | Draft |
+| NFR-068 | An authorised person can unlock the production Mac's disk remotely after a restart, over the private VPN only. The VPN therefore runs on the router or another device that does not depend on the locked Mac. | Should | Draft |
 | NFR-065 | The production Mac is used only as a server: no personal use, browsing or unrelated software. | Should | Draft |
 
 ## 5. Security
@@ -64,7 +65,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | NFR-006 | All traffic encrypted in transit (TLS 1.2 or later); all data encrypted at rest, including backups and file storage. | Must | Draft |
 | NFR-007 | Least privilege for users and services; no shared accounts; service accounts have only the permissions they need. | Must | Draft |
 | NFR-067 | The client portal is rate limited, locks out repeated failed sign-ins, and is covered by the penetration test (NFR-032) before it is opened to clients. | Must | Draft |
-| NFR-030 | Staff sign in through the company identity provider with multi-factor authentication (PLT-001). Idle sessions time out after a configurable period (default 30 minutes). | Must | Draft |
+| NFR-030 | Staff sign in through the staff identity provider with multi-factor authentication (PLT-001). Idle sessions time out after a configurable period (default 30 minutes). | Must | Draft |
 | NFR-031 | The application meets **OWASP ASVS Level 2**, verified before go-live. | Must | Draft |
 | NFR-032 | An independent penetration test is carried out before go-live and then yearly, and after major changes; high and critical findings are fixed before go-live. | Must | Draft |
 | NFR-008 | Dependencies and container images are scanned for known vulnerabilities on every build; critical issues are fixed within 7 days and high within 30 days. | Must | Draft |
@@ -126,7 +127,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-051 | The system runs on standard, widely supported technology (e.g. containers and a mainstream relational database) and avoids cloud services that cannot be replaced, so hosting can be moved (e.g. from the home Mac to another Mac, or to a cloud provider) without application changes. | Must | Draft |
-| NFR-014 | Running cost is appropriate for a small business; a monthly target is to be set (OQ-036). | Should | Draft |
+| NFR-014 | Running cost is appropriate for a small business; the monthly target is a run-time setting (CFG registry), not fixed in the system. | Should | Draft |
 
 ## 13. Data migration and go-live
 | ID | Requirement | Priority | Status |

@@ -55,8 +55,8 @@ bank statement import (Mizuho API, with file import as fallback); AI-suggested
 payment matching, using a model on SmartFuture's own hardware ([ADR-0009](decisions/ADR-0009-local-ai.md)).
 
 **Out of scope (for now):** general ledger / full accounting, payroll, purchase orders and
-supplier invoices (stock receipts *are* in scope; see OQ-016),
-payment collection (card/direct debit), intercompany transactions between group entities (OQ-020).
+supplier invoices (stock receipts *are* in scope; OQ-016),
+payment collection (card/direct debit), intercompany transactions between group entities (deferred while there is one company, OQ-020).
 
 ## 3.1 Delivery phases
 | Phase | Delivers |

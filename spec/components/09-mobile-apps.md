@@ -41,7 +41,7 @@ Configuration console is web only.
 | MOB-011 | A native Android app (phones and tablets) shall later provide the same tasks as the iPhone app, supporting Android versions covering at least 90% of active devices at the time of release. | Should | Draft |
 | MOB-012 | Requirements, API contracts, acceptance tests and English/Japanese texts shall be shared between the mobile apps, so each platform implements the same behaviour. | Must | Draft |
 | MOB-002 | The app shall use only the same backend APIs as the web app; all validation, pricing, tax, permission and workflow rules are applied by the backend. | Must | Draft |
-| MOB-003 | Sign-in shall use the company identity provider with multi-factor authentication (PLT-001); after sign-in, the app may be unlocked with the device's biometrics (Face ID / Touch ID on Apple; fingerprint or face unlock on Android) or passcode for a configurable period. | Must | Draft |
+| MOB-003 | Sign-in shall use the staff identity provider (Sign in with Apple at launch) with multi-factor authentication (PLT-001); after sign-in, the app may be unlocked with the device's biometrics (Face ID / Touch ID on Apple; fingerprint or face unlock on Android) or passcode for a configurable period. | Must | Draft |
 | MOB-004 | The app shall respect the same per-entity roles and permissions as the web app (PLT-016) and offer the same entity switch (PLT-017). | Must | Draft |
 | MOB-005 | The app shall be available in English and Japanese, following the user's language setting (PLT-020). | Must | Draft |
 | MOB-006 | Features switched off in the Configuration console shall be hidden in the app as in the web app (CFG-031). | Must | Draft |

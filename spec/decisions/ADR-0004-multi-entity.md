@@ -48,7 +48,7 @@ Entities sit under one **group** (the SmartFuture group), which is the tenant of
   several entities can switch entity or view combined lists where permitted.
 - Cross-entity actions (e.g. moving stock from one entity's warehouse to another's) are
   **intercompany transactions**. They are not supported at launch; the data model must not
-  prevent adding them (OQ-020).
+  prevent adding them (deferred while there is one company, OQ-020).
 - Group reporting (e.g. total receivables across entities) converts amounts to a
   **group reporting currency** (JPY proposed) using the dated exchange rate table.
 

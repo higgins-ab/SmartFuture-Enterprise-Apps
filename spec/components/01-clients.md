@@ -59,4 +59,4 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 Client, Contact, Address, known payer names. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-015 (payment terms conventions).
+None.

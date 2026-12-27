@@ -44,12 +44,15 @@ provider to SmartFuture. The new requirements NFR-057 to NFR-065 cover:
 4. **Recovery:** if the production Mac fails, the system can be restored onto the other Mac
    from the off-site backups within the recovery target.
 5. **Security of the home network:** only HTTPS (port 443) is open to the internet, through
-   a firewall and reverse proxy; all administration happens over a private VPN (e.g.
-   Tailscale), never directly from the internet; the server sits on a separate network
+   a firewall and reverse proxy; all administration happens over a private VPN (on the
+   router or another always-on device), never directly from the internet; the server sits on a separate network
    segment from home devices.
 6. **Encryption at rest:** disks are encrypted (FileVault). With FileVault on, a Mac that
    restarts after an unplanned power loss waits for someone to unlock it, so the UPS
-   and clean shutdown matter. How this is handled is a set-up decision (OQ-033).
+   and clean shutdown matter. The Mac restarts automatically and
+   then needs a login (NFR-064). With macOS 26 or later on Apple silicon, that unlock can be
+   done remotely over SSH, so the VPN must not run on the locked Mac itself (NFR-068). Who does
+   it when the owner is away is open (OQ-033).
 7. **Monitoring from outside:** an external check alerts the owner's phone if the system
    becomes unreachable.
 8. **Keeping up to date:** macOS, container and application security updates applied on a

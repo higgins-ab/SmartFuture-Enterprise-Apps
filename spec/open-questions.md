@@ -10,24 +10,26 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-008 | Confirm with SmartFuture's tax adviser: qualified invoice content, consumption tax rounding method, invoice numbering, and record retention periods. Is SmartFuture a registered qualified invoice issuer (registration number)? | Invoicing, NFR | | Open |
 | OQ-009 | Mizuho API: which account(s), contract and cost, onboarding and authentication, rate limits, history available, and any registration needed (see integrations/mizuho-bank.md §4)? | Reconciliation, Integration | | Open |
 | OQ-032 | Home hosting set-up: which Mac is production (proposed: Mac Studio M1)? Which ISP and fixed-IP service? UPS model? Backup mobile line? Where do off-site backups go (e.g. encrypted cloud storage in Japan, or a device at another site)? | Hosting | | Open |
-| OQ-033 | With disk encryption on, how should the production Mac restart after an unplanned power loss (manual unlock by the owner vs. other arrangements)? Who unlocks it if the owner is away? | Hosting, Security | | Open |
+| OQ-033 | Who can unlock the production Mac after a power cut if the owner is away or unreachable? (Restart method: answered.) | Hosting, Security | | Open |
 | OQ-011 | Confirm the rest of the tech stack: TypeScript for the web screens, PostgreSQL, and which Swift web framework (Vapor or Hummingbird, chosen by a prototype)? (Backend language and who builds it: answered.) | Architecture | | Open |
 | OQ-012 | Which local AI model and runtime? To be chosen by a trial on sample transactions (ADR-0009). Is a hosted fallback processed in Japan acceptable if the local model is not accurate enough? (Local hosting: answered.) | Reconciliation | | Open |
-| OQ-013 | Which identity provider does SmartFuture use for staff accounts (e.g. Microsoft 365 / Entra ID, Google Workspace)? | Platform | | Open |
-| OQ-015 | Which payment terms do clients use (e.g. 月末締め翌月末払い, net 30)? (Transfer fees: answered.) | Clients, Invoicing | | Open |
-| OQ-016 | Should purchasing be in scope (purchase orders to suppliers, receiving against a PO, supplier invoices), or only recording goods receipts? | Inventory | | Open |
-| OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
 | OQ-025 | Odoo Online: is SmartFuture on a **Custom** plan (Odoo's version 18 documentation limits external API access to it; confirm for version 20)? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
 | OQ-028 | Confirm non-functional targets: business hours for availability, RPO/RTO, support hours and incident response times, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). Who will provide support: in-house or a supplier? | NFR | | Open |
-| OQ-037 | Client portal: which details can clients change directly (proposed: phone numbers, site and delivery addresses, non-key contacts) and which need staff approval (proposed: legal name, tax registration, primary and billing contacts)? How do clients sign in? Is it delivered before or after the iPhone app? | Client portal | | Open |
+| OQ-037 | Client portal: how do clients sign in, and is it delivered before or after the iPhone app? (Editable details: answered.) | Client portal | | Open |
 | OQ-035 | Odoo in Singapore, with backups in Europe and Canada: confirm with an adviser what APPI requires (e.g. client notice or consent, checks on Odoo) before client data is sent. | Accounting connector, Privacy | | Open |
-| OQ-036 | What monthly running cost is acceptable (internet line and fixed IP, off-site backups, Odoo subscription, monitoring)? | NFR-014 | | Open |
 | OQ-029 | Mobile app scope: which tasks beyond those in the mobile apps spec §3 (e.g. invoicing, reconciliation review, reports)? Is offline working needed for service and warehouse staff? Rough timing for iPad and Android? | Mobile apps | | Open |
 | OQ-030 | Mobile app distribution and devices: company-owned or personal phones? Is a device management (MDM) service used? Distribute privately (e.g. Apple Business Manager custom app) or via TestFlight during pilot? Later: who holds the Google Play developer account (Android private distribution via managed Google Play)? (Apple Developer account: answered.) | Mobile apps, Security | | Open |
 
 ## Answered
 | ID | Question | Answer | Date | Applied in |
 |---|---|---|---|---|
+| OQ-013 | Which identity provider for staff? | **Apple (Sign in with Apple)**, behind a replaceable connector. The Apple Developer account (MOB-070) is therefore needed from phase 1. | 2026-12-27 | PLT-001, PLT-026, PLT-027, MOB-003, NFR-030, CFG registry |
+| OQ-015 | Which payment terms? | **Payment by the end of the month following the invoice** (翌月末払い), as the default. | 2026-12-27 | INV-009, CFG registry |
+| OQ-016 | Is purchasing in scope? | **No. For now only stock is tracked;** goods receipts are recorded by hand. | 2026-12-27 | README §3, Inventory §1 |
+| OQ-020 | Which intercompany transactions are needed? | **None for now: there is only one company.** Left for later design; the data model must not prevent it. | 2026-12-27 | ADR-0004, STK-035, INV-022, README §3 |
+| OQ-033 (part) | How does the encrypted production Mac restart after a power cut? | **It restarts automatically, then needs a login to unlock it.** | 2026-12-27 | NFR-064, NFR-068, ADR-0008 |
+| OQ-036 | What monthly running cost is acceptable? | **Not decided. It is a run-time setting, not hard-coded.** | 2026-12-27 | NFR-014, CFG registry |
+| OQ-037 (part) | Which details can clients change in the portal? | **Directly:** phone numbers, site and delivery addresses, non-key contacts. **With approval:** legal name, tax registration, primary and billing contacts. **Staff only:** everything else. | 2026-12-27 | POR-011–013, CFG registry |
 | OQ-034 | Client portal: which tasks and which phase? | **Clients see their invoices and change some of their details. Delivered after the staff web app.** Products, service requests and online payment are not included. | 2026-12-27 | POR-005–007, POR-011–014, CLI-025, AST-015 (withdrawn), CFG registry, README §3.1 |
 | OQ-001 | Will clients need self-service access? | **Yes.** Tasks and phase: see OQ-034. | 2026-12-27 | New [Client portal](components/10-client-portal.md) component; README, architecture, data model, PLT-025, NFR-067 |
 | OQ-003 | Where is data held today, and how much? | **Limited data; it will be entered by hand.** Import tools are no longer needed for launch. | 2026-12-27 | CLI-011, CAT-010, STK-034, NFR-052, NFR-053 |

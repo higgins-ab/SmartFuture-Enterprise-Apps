@@ -37,7 +37,7 @@ general ledger: the books are kept in the accounting package (Odoo at launch), r
 | INV-007 | The system shall email the invoice PDF to the client's invoice recipients, with the email text in the invoice's language, and record when it was sent. | Should | Draft |
 | INV-023 | Each client account shall have a document language (Japanese or English) used for invoices, credit notes, statements and reminders. | Must | Draft |
 | INV-008 | Issued invoices can only be corrected by a credit note (full or partial), never edited or deleted. | Must | Draft |
-| INV-009 | Issuing an invoice shall create an expected payment (amount, currency, due date from payment terms, payment reference). | Must | Draft |
+| INV-009 | Issuing an invoice shall create an expected payment (amount, currency, due date from payment terms, payment reference). With the default terms, the due date is the last day of the month after the invoice date's month (e.g. an invoice dated 10 January is due 28 or 29 February). | Must | Draft |
 | INV-010 | Invoice status shall follow: Draft → Issued → Part-paid → Paid, or Cancelled / Credited; updated from Reconciliation matches. | Must | Draft |
 | INV-011 | The system shall run rental billing in batch for a chosen period, producing draft invoices for review before issue. | Must | Draft |
 | INV-012 | The system shall show an aged debtors view (current, 1–30, 31–60, 61–90, 90+ days overdue), per entity and currency, with a group total in the group reporting currency. | Should | Draft |
@@ -63,4 +63,4 @@ general ledger: the books are kept in the accounting package (Odoo at launch), r
 Invoice, Invoice line, Credit note, Expected payment. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-008 (confirm invoice and retention rules with tax adviser), OQ-015 (payment terms).
+OQ-008 (confirm invoice and retention rules with tax adviser).

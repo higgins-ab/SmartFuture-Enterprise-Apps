@@ -12,7 +12,7 @@ a warehouse, and spare parts used in servicing. Once a unit is at a client, the
 [Customer assets](03-customer-assets.md) component tracks it; the two are linked by
 serial number.
 
-Purchasing from suppliers (purchase orders, supplier invoices) is not in scope yet (OQ-016);
+Purchasing from suppliers (purchase orders, supplier invoices) is not in scope: the system only tracks stock (OQ-016);
 stock arriving is recorded as a goods receipt.
 
 ## 2. Users and use cases
@@ -102,4 +102,4 @@ Stock location, Stock unit (serialised), Stock balance (derived), Stock movement
 Reservation, Stocktake. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-016 (purchasing). Van stock, bins, barcode scanning and thresholds are run-time settings (CFG registry).
+None. Van stock, bins, barcode scanning and thresholds are run-time settings (CFG registry).
