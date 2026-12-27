@@ -29,7 +29,7 @@ quantities ([Inventory](07-inventory.md)).
 | CAT-007 | The system shall let items be deactivated so they can no longer be sold, while remaining visible on historical records. | Must | Draft |
 | CAT-008 | The system shall support service bundles / maintenance plans with a recurring charge. | Should | Draft |
 | CAT-009 | The system shall support client-specific prices, when the *client-specific prices* feature is switched on for the entity (CFG-030). | Could | Draft |
-| CAT-010 | The system shall support import of the existing product/service list from CSV/XLSX. | Must | Draft |
+| CAT-010 | The system shall support import of the existing product/service list from CSV/XLSX. Not needed at launch: existing data will be entered by hand. | Could | Draft |
 | CAT-011 | The system shall flag whether a product is stock-tracked and its unit of measure (each, box, metre…). | Must | Draft |
 | CAT-013 | Catalogue items shall be shared across the group; each legal entity shall choose which items it offers. Prices follow the price lists in 3.1; tax categories are set per tax jurisdiction (CAT-005). | Must | Draft |
 | CAT-012 | Prices shall be stated as tax-exclusive, with a per-item option to enter tax-inclusive prices (税込) that the system converts consistently. | Should | Draft |

@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Status** | Draft |
-| **Version** | 0.2 |
-| **Last updated** | 2026-12-06 |
+| **Version** | 0.3 |
+| **Last updated** | 2026-12-27 |
 
 ## 1. Purpose
-SmartFuture Enterprise Apps is an internal system used by SmartFuture employees to:
+SmartFuture Enterprise Apps is a system used by SmartFuture employees, with a self-service portal for clients, to:
 
 1. Maintain the list of **clients** and their **contact details**.
 2. Maintain the **catalogue** of products and services SmartFuture sells, rents and services.
@@ -43,18 +43,19 @@ data, and Japanese bank formats.
 | Finance staff | Raise invoices, run reconciliation, chase overdue payments. |
 | Administrator | Manage users, roles, reference data and integrations. |
 | Configuration administrator | Use the separate Configuration console to set up companies, countries and locations, and change policies and feature switches at run time. |
+| Portal user | A contact at a client who uses the self-service [client portal](components/10-client-portal.md) to see that client's own information. |
 
-Only SmartFuture employees use the system. There is no customer-facing portal in scope (see OQ-001).
+All other roles are SmartFuture employees.
 
 ## 3. Scope
 **In scope:** the six functional areas above, each with backend service(s) and screens in
 the **web app**, plus **native mobile apps** (iPhone first; iPad and Android later) for field service, warehouse, sales and
-approvals; a shared platform for sign-in, permissions, audit and document generation;
+approvals; a self-service **client portal** (tasks and phase in OQ-034); a shared platform for sign-in, permissions, audit and document generation;
 bank statement import (Mizuho API, with file import as fallback); AI-suggested
-payment matching.
+payment matching, using a model on SmartFuture's own hardware ([ADR-0009](decisions/ADR-0009-local-ai.md)).
 
 **Out of scope (for now):** general ledger / full accounting, payroll, purchase orders and
-supplier invoices (stock receipts *are* in scope; see OQ-016), customer self-service portal,
+supplier invoices (stock receipts *are* in scope; see OQ-016),
 payment collection (card/direct debit), intercompany transactions between group entities (OQ-020).
 
 ## 3.1 Delivery phases
@@ -62,13 +63,14 @@ payment collection (card/direct debit), intercompany transactions between group 
 |---|---|
 | **1** | Backend and **web app** for all six functional areas, Configuration console, Mizuho and Odoo connectors |
 | **2** | Native **iPhone app** ([mobile apps](components/09-mobile-apps.md)) |
+| To confirm (OQ-034) | **Client portal** ([spec](components/10-client-portal.md)) |
 | Later | iPad layouts in the Apple app; native Android app |
 
 Because every function is a backend API from phase 1 (ADR-0007), the iPhone app needs no
 backend redesign.
 
 Where it runs: **at home on SmartFuture's Apple hardware with a fixed IP address**: production
-on a dedicated Mac, development and test on the other, with off-site backups
+on a dedicated Mac, development, test and the AI model on the other, with off-site backups
 ([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)).
 
 ## 4. Scale
@@ -80,7 +82,7 @@ invoices and bank transactions per year. See [`non-functional.md`](non-functiona
 |---|---|
 | [`architecture.md`](architecture.md) | Components, how they interact, key flows |
 | [`data-model.md`](data-model.md) | Core entities and relationships |
-| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) and [`09-mobile-apps.md`](components/09-mobile-apps.md) (native mobile apps) |
+| [`components/`](components/) | One file per functional area with its requirements, including [`08-configuration.md`](components/08-configuration.md) (run-time settings registry) and [`09-mobile-apps.md`](components/09-mobile-apps.md) (native mobile apps) and [`10-client-portal.md`](components/10-client-portal.md) (client self-service) |
 | [`integrations/mizuho-bank.md`](integrations/mizuho-bank.md) | Bank data integration (Mizuho API) |
 | [`integrations/accounting.md`](integrations/accounting.md) | Accounting integration: package-neutral connector, Odoo first |
 | [`non-functional.md`](non-functional.md) | Security, availability, performance, data retention |

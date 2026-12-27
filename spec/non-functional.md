@@ -55,6 +55,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | NFR-062 | An external monitoring service checks the system every few minutes and alerts the owner's phone when it is unreachable or slow. | Must | Draft |
 | NFR-063 | macOS, container runtime and application security updates are applied at least monthly, and critical security updates within 7 days, at planned times outside business hours. | Must | Draft |
 | NFR-064 | Production runs from encrypted disks; the procedure for restarting after an unplanned power loss with encryption enabled is documented (OQ-033). | Must | Draft |
+| NFR-066 | The AI model service on the Mac mini accepts requests only from the production server over the private network, is kept separate from development and test, and keeps no prompts or business data after answering; the log required by REC-033 is held in production. | Must | Draft |
 | NFR-065 | The production Mac is used only as a server: no personal use, browsing or unrelated software. | Should | Draft |
 
 ## 5. Security
@@ -62,6 +63,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 |---|---|---|---|
 | NFR-006 | All traffic encrypted in transit (TLS 1.2 or later); all data encrypted at rest, including backups and file storage. | Must | Draft |
 | NFR-007 | Least privilege for users and services; no shared accounts; service accounts have only the permissions they need. | Must | Draft |
+| NFR-067 | The client portal is rate limited, locks out repeated failed sign-ins, and is covered by the penetration test (NFR-032) before it is opened to clients. | Must | Draft |
 | NFR-030 | Staff sign in through the company identity provider with multi-factor authentication (PLT-001). Idle sessions time out after a configurable period (default 30 minutes). | Must | Draft |
 | NFR-031 | The application meets **OWASP ASVS Level 2**, verified before go-live. | Must | Draft |
 | NFR-032 | An independent penetration test is carried out before go-live and then yearly, and after major changes; high and critical findings are fixed before go-live. | Must | Draft |
@@ -75,7 +77,7 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
 | NFR-009 | Personal data is handled per APPI (Japan): stated purposes of use, security measures, and handling of disclosure, correction and deletion requests where financial record retention does not override them. Other countries' laws are assessed before an entity in that country is activated. | Must | Draft |
-| NFR-015 | Data is hosted in Japan by default (OQ-010). Any transfer abroad, including to the AI provider (OQ-012), meets APPI cross-border transfer rules. | Must | Draft |
+| NFR-015 | Data is hosted in Japan by default (ADR-0008), including AI matching (ADR-0009). The exception is accounting data in Odoo Online, hosted in Singapore with backups in other countries (INT-031). Any transfer abroad meets APPI cross-border transfer rules (OQ-035). | Must | Draft |
 | NFR-037 | A record of personal data held (what, where, why, retention) is kept up to date as part of the system documentation. | Should | Draft |
 | NFR-038 | In a suspected data breach, the system can identify which clients, contacts and records were affected, to support reporting to the authorities and the people affected. | Should | Draft |
 
@@ -129,5 +131,5 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 ## 13. Data migration and go-live
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| NFR-052 | Import tools for clients, catalogue, prices, stock, customer assets, rentals and open invoices validate every row and report errors before anything is loaded. | Must | Draft |
-| NFR-053 | At least one full trial migration is carried out before go-live, with record counts and totals (clients, stock quantities and value, open receivables) agreed against the old records. | Must | Draft |
+| NFR-052 | Where import tools are provided (CLI-011, CAT-010, STK-034), they validate every row and report errors before anything is loaded. | Could | Draft |
+| NFR-053 | Opening data is entered by hand. Before go-live, record counts and totals (clients, stock quantities and value, open receivables) are checked and agreed against the old records. | Must | Draft |

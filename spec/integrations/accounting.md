@@ -70,13 +70,17 @@ only in the connector's configuration.
 | INT-027 | The connector shall map each legal entity to one Odoo company, posted invoices/credit notes to Odoo customer invoices/credit notes, payments to Odoo payments reconciled to those invoices, bank lines to the Odoo bank journal, stock value entries to journal entries, and fixed asset records to Odoo's asset register where the edition includes it (otherwise via file export). | Must | Draft |
 | INT-029 | The Odoo connector shall run entirely outside Odoo (Odoo Online does not allow installing custom code modules); no custom Odoo module shall be required. | Must | Draft |
 | INT-030 | Because Odoo Online upgrades its databases on Odoo's schedule, the connector shall be tested against each new Odoo version in a test database before the production upgrade, and shall alert administrators on unexpected API errors. | Must | Draft |
+| INT-031 | The Odoo database shall be hosted in Odoo's **Singapore** region. Personal data sent to it shall be limited to what posting needs (INT-028), and transfer outside Japan shall meet APPI rules (NFR-015, OQ-035). | Must | Draft |
 | INT-028 | The connector shall create or update Odoo partners from client data in documents, as needed for posting only; client master data stays in this system. | Must | Draft |
 
 ## 4. Points to confirm
 - **Odoo set-up (OQ-025):** Odoo 20 Enterprise on Odoo Online. Still to confirm with Odoo:
-  that SmartFuture's subscription plan includes external API access (on Odoo Online this may
-  need a specific plan), that the asset register is available for rental units, any API
+  that SmartFuture's subscription plan includes external API access (Odoo's version 18
+  documentation limits it to **Custom** plans; confirm for version 20), that the asset register is available for rental units, any API
   rate limits, how test databases are provided before upgrades, and which API version to use.
   This system does not depend on any Odoo app beyond accounting.
+- **Data location (OQ-035):** Odoo Online has no Japan region. The Singapore region is chosen.
+  Odoo's privacy policy (read 2026-12-27) lists backups in France, the Netherlands and Canada
+  for that region, and says backup locations cannot be chosen.
 - **Japanese chart of accounts and consumption tax set-up** in Odoo, with SmartFuture's
   accountant.

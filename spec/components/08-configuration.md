@@ -41,7 +41,7 @@ to the Configuration console.
 | CFG-004 | Settings shall be inherited: group → country → legal entity → stock location (and per role where relevant). The console shall show where each effective value comes from and allow overriding at a lower level where permitted. | Must | Draft |
 | CFG-005 | Policy changes shall support an effective date (now or future). Documents already created keep the rules in force when they were created. | Must | Draft |
 | CFG-006 | Every change shall be audited (who, when, old value, new value, reason) and the history viewable; a previous value can be restored as a new change. | Must | Draft |
-| CFG-007 | Settings marked as **sensitive** (e.g. tax rounding, invoice number series, connector targets, enabling/disabling approvals) shall need approval by a second configuration administrator before taking effect. Which settings are sensitive is itself a group setting. | Must | Draft |
+| CFG-007 | Settings marked as **sensitive** (e.g. tax rounding, invoice number series, connector targets, AI model used, enabling/disabling approvals) shall need approval by a second configuration administrator before taking effect. Which settings are sensitive is itself a group setting. | Must | Draft |
 | CFG-008 | The console shall validate dependencies before saving (e.g. enabling discount approvals requires at least one role with a higher limit; activating an entity requires a number series, currency and tax jurisdiction). | Must | Draft |
 | CFG-009 | The console shall show the **effective configuration** for any entity or location as a read-only summary, exportable to PDF/CSV. | Should | Draft |
 | CFG-010 | Configuration shall be exportable and importable between environments (e.g. test → production), excluding secrets, with a preview of differences before import. | Should | Draft |
@@ -70,7 +70,7 @@ Defaults are starting values to confirm; all can be changed at run time.
 |---|---|---|---|---|
 | Structure | Legal entities | Group | List; SmartFuture Japan | CFG-021, PLT-012 |
 | Structure | Countries enabled | Group | List; Japan | CFG-022 |
-| Structure | Stock locations | Entity | List; to be entered (OQ-018) | CFG-023, STK-001 |
+| Structure | Stock locations | Entity | List; one location at launch, the owner's home | CFG-023, STK-001 |
 | Structure | Group reporting currency | Group | Currency; JPY | ADR-0004 |
 | Structure | Languages enabled / default language | Group, entity | EN + JA; JA | PLT-011, PLT-020 |
 | Pricing | Country price lists enabled | Country | On/off; off for Japan (core list used) | CAT-016 |
@@ -87,11 +87,13 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Invoicing | Invoice approval before issue | Entity | On/off; off. When on: amount threshold | INV-026 |
 | Invoicing | Consumption tax rounding | Entity (Japan) | Down / half up / up; down (confirm OQ-008) | INV-004 |
 | Invoicing | Payment terms list and default | Entity | List; to be entered (OQ-015) | CLI-004 |
+| Invoicing | Bank transfer fee paid by | Entity | Client / SmartFuture; client | INV-027 |
 | Invoicing | Monthly consolidated invoicing | Entity | On/off; off | INV-016 |
 | Invoicing | Overdue reminders | Entity | On/off + schedule; off | INV-013 |
 | Reconciliation | AI suggestions | Entity | On/off; on | REC-012 |
 | Reconciliation | Bulk-approve minimum confidence | Entity | Level; high | REC-013 |
-| Reconciliation | Bank-fee write-off limit | Entity | Amount; to set | REC-023 |
+| Reconciliation | AI model used | Group | Local / hosted provider; local (sensitive) | REC-035 |
+| Reconciliation | Bank-fee write-off limit | Entity | Amount; 0 (client pays the fee) | REC-023 |
 | Reconciliation | Bank fetch frequency | Bank account | Interval; hourly in business hours | INT-003 |
 | Inventory | Adjustment approval threshold | Entity | Amount; to set | STK-025 |
 | Inventory | Van stock | Entity | On/off; off | STK-024 |
@@ -102,6 +104,7 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Accounting | Connector and target per entity | Entity | Odoo / file export | INT-011 |
 | Accounting | Stock entry summarisation | Entity | Daily / monthly; daily | INT-016 |
 | Assets | Service scheduling | Entity | On/off; off (OQ-006) | AST-010 |
+| Client portal | Client portal enabled | Entity | On/off; off until launched | POR-001 |
 | Security | Sensitive settings list | Group | List; see CFG-007 | CFG-007 |
 | Mobile apps | Mobile apps enabled for entity (per platform) | Entity | On/off; on | MOB-001, MOB-011 |
 | Mobile apps | Biometric unlock period | Group | Hours; 8 | MOB-003 |

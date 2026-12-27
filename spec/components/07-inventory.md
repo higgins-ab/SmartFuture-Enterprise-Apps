@@ -82,7 +82,7 @@ Every change to stock is a **movement** with a type, quantity, from/to location,
 | STK-032 | The system shall report rental fleet utilisation: units rented vs in stock vs in repair, per product. | Could | Draft |
 | STK-033 | The system shall support barcode/QR scanning of product codes and serial numbers on a mobile device or tablet. | Could | Draft |
 | STK-035 | Transfers between locations of **different** legal entities shall be blocked until intercompany transactions are supported (OQ-020). | Must | Draft |
-| STK-034 | The system shall support initial stock import from CSV/XLSX (quantities per location, serial numbers). | Must | Draft |
+| STK-034 | The system shall support initial stock import from CSV/XLSX (quantities per location, serial numbers). Not needed at launch: opening stock will be entered by hand. | Could | Draft |
 
 ## 4. UI
 - **Stock overview:** products with on hand / reserved / available per location; low-stock filter.

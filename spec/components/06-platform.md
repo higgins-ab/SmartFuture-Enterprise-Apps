@@ -12,7 +12,7 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 ## 2. Functional requirements
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| PLT-001 | Users shall sign in with SmartFuture's existing identity provider (single sign-on) where available, with multi-factor authentication. | Must | Draft |
+| PLT-001 | Staff shall sign in with SmartFuture's existing identity provider (single sign-on) where available, with multi-factor authentication. | Must | Draft |
 | PLT-002 | Access shall be role-based; initial roles: Sales/Account, Service, Warehouse, Finance, Administrator, Read-only, plus the Configuration administrator roles ([Configuration](08-configuration.md)). Roles themselves are maintained at run time. Roles are granted per legal entity (PLT-016) and may be further limited to specific stock locations. | Must | Draft |
 | PLT-003 | Finance functions (issue/credit invoices, approve matches, bank configuration) shall require the Finance or Administrator role. | Must | Draft |
 | PLT-004 | Every create, update, delete, issue, approve and reverse action shall be written to an audit log with user, time, before and after values. | Must | Draft |
@@ -22,6 +22,7 @@ document (PDF) generation, email, scheduled jobs, and the common web UI shell.
 | PLT-008 | The platform shall run scheduled jobs (bank fetch, rental billing reminders, overdue reminders) with a visible job history. | Should | Draft |
 | PLT-009 | The web app shall be a single application with navigation across all areas and a global search (clients, invoices, serial numbers). The native mobile apps ([spec](09-mobile-apps.md)), iPhone first and iPad and Android later, provide the mobile tasks using the same backend APIs. | Must | Draft |
 | PLT-024 | The platform shall send push notifications to the mobile apps through a notification connector (Apple Push Notification service first; Android's push service when the Android app is added), honouring each user's notification preferences. | Should | Draft |
+| PLT-025 | The platform shall hold portal user accounts for clients separately from staff accounts; a portal account can never be granted a staff role (POR-002 to POR-004). | Must | Draft |
 | PLT-010 | All lists shall support export to CSV. | Should | Draft |
 | PLT-011 | The whole UI shall be available in **English and Japanese** at launch, and be able to add languages later. Dates, numbers and currency amounts shall be formatted for the user's locale (Japan: YYYY/MM/DD, ¥ with no decimals; Japanese era (和暦) display optional). | Must | Draft |
 | PLT-012 | The platform shall hold **legal entities** (see [ADR-0004](../decisions/ADR-0004-multi-entity.md)): legal name(s), registered address, country, functional currency, tax jurisdiction and registration numbers, time zone, locale, invoice number series, letterhead/logo and sender email. SmartFuture Japan (Asia/Tokyo, JPY) is the only entity at launch; adding another must be configuration plus country-specific rules, not a redesign. | Must | Draft |

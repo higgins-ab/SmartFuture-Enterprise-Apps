@@ -29,7 +29,7 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 | CLI-008 | The system shall let clients be archived (not deleted) when they have assets or invoices; archived clients are hidden from default searches. | Must | Draft |
 | CLI-009 | The client page shall show a summary: contacts, assets held, open invoices and outstanding balance (read from other services). | Should | Draft |
 | CLI-010 | The system shall record known bank account names / payer names used by the client, to help payment matching. | Should | Draft |
-| CLI-011 | The system shall support import of the existing client list from a spreadsheet (CSV/XLSX) during setup. | Must | Draft |
+| CLI-011 | The system shall support import of the existing client list from a spreadsheet (CSV/XLSX) during setup. Not needed at launch: existing data is limited and will be entered by hand. | Could | Draft |
 | CLI-012 | The system shall record the purpose of use and consent / marketing preference per contact as required by APPI (Japan's Act on the Protection of Personal Information), and by other privacy laws if other countries are added. | Should | Draft |
 | CLI-014 | Clients and contacts shall be shared across the group. Each client shall have a **client account** per legal entity it trades with, holding that entity's billing currency, payment terms, credit limit and invoice recipients. | Must | Draft |
 | CLI-015 | Staff shall only see a client's financial data (invoices, balances, payments) for entities where they have a role. | Must | Draft |
@@ -58,4 +58,4 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 Client, Contact, Address, known payer names. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-003 (source and size of existing client data), OQ-015 (payment terms conventions).
+OQ-015 (payment terms conventions).

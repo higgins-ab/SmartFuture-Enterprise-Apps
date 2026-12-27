@@ -13,6 +13,8 @@ will follow later**, and SmartFuture prefers **native** apps over a cross-platfo
   rules (pricing, tax, permissions, approvals, validation) live in the backend, so every
   front end behaves the same.
 - **Web app:** the complete front end, including the Configuration console.
+- **Client portal:** a separate web front end for clients on the same APIs, limited to their
+  own data ([spec](../components/10-client-portal.md)).
 - **Native mobile apps**, each built with the platform's own tools:
 
   | App | When | Technology |

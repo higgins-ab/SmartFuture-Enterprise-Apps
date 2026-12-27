@@ -4,7 +4,7 @@
 - **Date:** 2026-12-12
 
 ## Context
-SmartFuture has a **Mac mini (M4)** and a **Mac Studio (M1)**. There is also a PC, which is
+SmartFuture has a **Mac mini (M4, 64 GB)** and a **Mac Studio (M1)**. There is also a PC, which is
 not to be used because it is too noisy. The web app is built first and the iPhone app later.
 
 A cloud-hosted production environment was proposed and **declined**: SmartFuture prefers
@@ -21,7 +21,8 @@ address.** Development and test also run on the Macs.
 | Environment | Machine | Notes |
 |---|---|---|
 | **Production** | **Mac Studio M1**, dedicated as a server | Not used for day-to-day work, so updates, restarts and experiments on a desktop machine can't take the live system down. An M1 Mac Studio is far more powerful than 50 users need |
-| **Development** and **test / staging** | **Mac mini M4** (daily computer) | Development, plus a separate test copy of the system in containers, with test data only. Later, building the iPhone app in Xcode |
+| **Development** and **test / staging** | **Mac mini M4** (daily computer) | Development, plus a separate test copy of the system in containers, with test data only. Later, building the iPhone app in Xcode. |
+| **AI matching model** | **Mac mini M4** (64 GB) | Kept separate from development and test: see [ADR-0009](ADR-0009-local-ai.md) |
 | **Backups** | Off the premises (see below) | Never only in the same house as production |
 
 If preferred, the roles can be swapped (Mac mini as production); the requirements below

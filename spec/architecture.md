@@ -18,6 +18,7 @@ flowchart LR
     UCfg[Configuration console]
   end
 
+  PORTAL["Client portal<br/>(self-service, clients only)"]
   IOS["Native mobile apps<br/>iPhone first; iPad, Android later"]
   APNS["Push services<br/>(Apple; Google later)"]
 
@@ -33,7 +34,7 @@ flowchart LR
   end
 
   DB[(Database)]
-  AI["AI matching<br/>(LLM provider)"]
+  AI["AI matching model<br/>(local, on the Mac mini)"]
   BANK["Mizuho Bank API<br/>(file import fallback)"]
   ACC["Accounting package<br/>(Odoo at launch)"]
   ACON[Accounting connector]
@@ -47,6 +48,7 @@ flowchart LR
   UR --> REC
   UAdm --> PLT
   IOS -- "same APIs as web" --> Backend
+  PORTAL -- "own client's data only" --> Backend
   PLT --> APNS
   APNS -.-> IOS
   UCfg --> CFG
@@ -81,6 +83,7 @@ flowchart LR
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
 | Mobile apps | Native apps (iPhone first; iPad and Android later) for field service, warehouse, sales and approvals; same backend APIs as the web app | [mobile apps](components/09-mobile-apps.md) |
+| Client portal | Self-service for clients: own invoices, products and service requests | [client portal](components/10-client-portal.md) |
 | Configuration | Run-time settings, feature switches, companies, countries and locations; separate console | [configuration](components/08-configuration.md) |
 | Accounting connector | Sends accounting documents (invoices, payments, bank lines, stock values, rental assets) to the accounting package; one connector per package, Odoo first | [accounting](integrations/accounting.md) |
 
@@ -89,8 +92,8 @@ flowchart LR
   Lower components never call higher ones; they publish events instead.
 - Each service owns its data. Other services read it through that service's API, not
   directly from its tables.
-- **Several front ends, one backend:** the web app and the native mobile apps (iPhone first,
-  iPad and Android later) call the same versioned backend APIs; none holds business rules
+- **Several front ends, one backend:** the web app, the client portal and the native mobile apps (iPhone
+  first, iPad and Android later) call the same versioned backend APIs; none holds business rules
   ([ADR-0007](decisions/ADR-0007-web-and-native-mobile.md)).
 - **Policies are configuration.** Limits, thresholds, approvals, optional features and the
   number of companies, countries and locations are read from the Configuration service at
@@ -165,24 +168,28 @@ users are shared across the group. Every service API takes the entity into accou
 permission checks are made per entity in the backend.
 
 ## 6. Technology and hosting
-Tech stack not yet decided (OQ-011). For a small-scale internal system the default proposal
+Tech stack not yet decided (OQ-011). The system is built with Claude Code, and Apple apps in Xcode. For a small-scale internal system the default proposal
 is one web app, one backend deployment and one relational database, packaged as containers.
 
 Hosting: **at home, on SmartFuture's Apple hardware, with a fixed IP address**
-([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)).
+([ADR-0008](decisions/ADR-0008-hosting-and-environments.md)). The AI matching model runs on the
+Mac mini ([ADR-0009](decisions/ADR-0009-local-ai.md)).
 
 ```mermaid
 flowchart LR
   subgraph Home["Home site"]
-    DEV["Mac mini M4<br/>development + test copy"]
+    DEV["Mac mini M4, 64 GB<br/>development + test copy"]
+    LLM["AI matching model<br/>(on the Mac mini, isolated)"]
     PROD["Mac Studio M1<br/>production server<br/>(separate network, UPS)"]
     FW["Firewall / reverse proxy<br/>HTTPS only"]
   end
   NET(("Internet<br/>fixed IP"))
   USERS["Staff: web app,<br/>later iPhone app"] --> NET --> FW --> PROD
   ADMIN["Administration"] -. private VPN .-> PROD
+  CLIENTS["Clients: portal"] --> NET
+  PROD -- "private network" --> LLM
   PROD --> MIZ["Mizuho API"]
-  PROD --> ODOO["Odoo Online"]
+  PROD --> ODOO["Odoo Online<br/>(Singapore region)"]
   PROD --> BK[("Encrypted off-site<br/>backups in Japan")]
   DEV -. releases .-> PROD
 ```
