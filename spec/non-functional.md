@@ -40,8 +40,8 @@ Measured at launch volumes, from a user in Japan on a normal office connection.
 ## 4. Backup and disaster recovery
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| NFR-005 | All business data (database and stored documents) is backed up in full at least **daily**, so at most one day of work can be lost. **RTO ≤ 1 business day** *(confirm)*. Restore tested quarterly. | Must | Draft |
-| NFR-069 | Between daily backups, database changes are also copied off-site at least hourly, so that issued invoices and their numbers are not lost (**RPO ≤ 1 hour**) *(confirm)*. | Should | Draft |
+| NFR-005 | All business data (database and stored documents) is backed up in full at least **daily**; hourly copies of changes are added by NFR-069. **RTO ≤ 1 business day** *(confirm)*. Restore tested quarterly. | Must | Draft |
+| NFR-069 | Between daily backups, database changes are also copied off-site at least hourly, so that issued invoices and their numbers are not lost (**RPO ≤ 1 hour**). | Must | Draft |
 | NFR-028 | Backups are encrypted, sent after each backup to an **off-site** location in Japan (not the house where production runs), and retained for 35 days (daily) and 12 months (monthly). | Must | Draft |
 | NFR-029 | A documented disaster recovery plan exists, covering loss of the production Mac and loss of the home site; a full recovery onto the other Mac from off-site backups is rehearsed at least once a year. | Must | Draft |
 

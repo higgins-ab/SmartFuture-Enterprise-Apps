@@ -104,6 +104,7 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Accounting | Connector and target per entity | Entity | Odoo / file export | INT-011 |
 | Accounting | Stock entry summarisation | Entity | Daily / monthly; daily | INT-016 |
 | Scheduling | Work scheduling and calendar | Entity | On/off; on | SCH-001 |
+| Scheduling | Staff holiday approval | Group | On/off; off | SCH-012 |
 | Client portal | Client portal enabled | Entity | On/off; off until launched | POR-001 |
 | Client portal | Details clients can change | Group | List; phone numbers, site and delivery addresses, non-key contacts | POR-011 |
 | Security | Staff identity provider | Group | Sign in with Apple (sensitive) | PLT-001 |

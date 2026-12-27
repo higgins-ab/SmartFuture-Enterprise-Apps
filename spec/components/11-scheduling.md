@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft. In scope (OQ-006); how staff holidays are entered depends on OQ-038 |
+| **Status** | Draft. In scope (OQ-006) |
 | **Prefix** | SCH |
 
 ## 1. Purpose
@@ -14,9 +14,10 @@ in [Customer assets](03-customer-assets.md). It is not a payroll or leave-balanc
 ## 2. Users and use cases
 | Role | Can do |
 |---|---|
-| Service staff | See the calendar and their own jobs; mark jobs done |
-| Sales / account staff | See the calendar; schedule work for clients |
-| Administrator | Maintain national holidays and staff holidays |
+| All staff | See the calendar; enter, change and cancel their own holidays |
+| Service staff | See their own jobs; mark jobs done |
+| Sales / account staff | Schedule work for clients |
+| Administrator | Maintain national holidays; correct staff holidays |
 
 ## 3. Functional requirements
 | ID | Requirement | Priority | Status |
@@ -25,6 +26,8 @@ in [Customer assets](03-customer-assets.md). It is not a payroll or leave-balanc
 | SCH-002 | The system shall show scheduled jobs, national holidays and staff holidays together in a calendar with month, week and list views, filterable by person and type. | Must | Draft |
 | SCH-003 | The system shall hold national holidays per country, loaded from an official published list or entered by hand, with names in English and Japanese. Japan is loaded at launch. | Must | Draft |
 | SCH-004 | The system shall hold staff holidays per person as whole or half days. Other staff shall see only that the person is away, not the reason. | Must | Draft |
+| SCH-011 | Staff shall be able to enter, change and cancel their own holidays. Only administrators can change another person's. | Must | Draft |
+| SCH-012 | When the *staff holiday approval* setting is on (CFG registry), a holiday entered by staff shall be shown as requested until an administrator approves it. When off (the default, assumed), it takes effect at once. | Could | Draft |
 | SCH-005 | The system shall warn when a job is scheduled on a national holiday of the entity's country, on an assigned person's holiday, or overlapping another of their timed jobs. Staff may continue after the warning. | Must | Draft |
 | SCH-006 | When a staff holiday is added on a day when that person already has jobs, the system shall list those jobs so they can be moved or reassigned. | Should | Draft |
 | SCH-007 | Marking a job for a customer asset as done shall let staff create its service record (AST-007) with the client, asset, date and person filled in. | Should | Draft |
@@ -48,4 +51,4 @@ Automatic assignment and route planning are not included.
 Scheduled job, National holiday, Staff holiday. See [data model](../data-model.md).
 
 ## 7. Open questions
-OQ-038 (who enters staff holidays, and whether they need approval).
+None.

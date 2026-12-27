@@ -64,7 +64,7 @@ erDiagram
 | Change proposal | Client service | client, attribute, current and proposed value, proposed by (staff or portal user), date, status, decided by |
 | Scheduled job | Scheduling service | legal entity, client, asset (optional), type, date, start/end time, site address, assigned people, status, repeat rule, resulting service record |
 | National holiday | Scheduling service | country, date, name (EN/JA) |
-| Staff holiday | Scheduling service | person, date(s), whole or half day |
+| Staff holiday | Scheduling service | person, date(s), whole or half day, status (requested / confirmed) |
 | Invoice line | Invoicing service | item, quantity, list price, price source (client-specific/country/core/manual), line discount and reason, share of any invoice discount, net amount, tax category |
 | Invoice | Invoicing service | number, client, issue date, due date, currency, invoice-level discount (percentage or amount, reason, approver), subtotal and tax per tax rate, total, status |
 | Expected payment | Invoicing service | invoice, amount outstanding, due date, payment reference |
