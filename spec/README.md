@@ -43,14 +43,14 @@ data, and Japanese bank formats.
 | Finance staff | Raise invoices, run reconciliation, chase overdue payments. |
 | Administrator | Manage users, roles, reference data and integrations. |
 | Configuration administrator | Use the separate Configuration console to set up companies, countries and locations, and change policies and feature switches at run time. |
-| Portal user | A contact at a client who uses the self-service [client portal](components/10-client-portal.md) to see that client's own information. |
+| Portal user | A contact at a client who uses the self-service [client portal](components/10-client-portal.md) to see that client's invoices and change some of its details. |
 
 All other roles are SmartFuture employees.
 
 ## 3. Scope
 **In scope:** the six functional areas above, each with backend service(s) and screens in
 the **web app**, plus **native mobile apps** (iPhone first; iPad and Android later) for field service, warehouse, sales and
-approvals; a self-service **client portal** (tasks and phase in OQ-034); a shared platform for sign-in, permissions, audit and document generation;
+approvals; a self-service **client portal** (invoices and own details); a shared platform for sign-in, permissions, audit and document generation;
 bank statement import (Mizuho API, with file import as fallback); AI-suggested
 payment matching, using a model on SmartFuture's own hardware ([ADR-0009](decisions/ADR-0009-local-ai.md)).
 
@@ -63,7 +63,7 @@ payment collection (card/direct debit), intercompany transactions between group 
 |---|---|
 | **1** | Backend and **web app** for all six functional areas, Configuration console, Mizuho and Odoo connectors |
 | **2** | Native **iPhone app** ([mobile apps](components/09-mobile-apps.md)) |
-| To confirm (OQ-034) | **Client portal** ([spec](components/10-client-portal.md)) |
+| After phase 1 | **Client portal** ([spec](components/10-client-portal.md)) |
 | Later | iPad layouts in the Apple app; native Android app |
 
 Because every function is a backend API from phase 1 (ADR-0007), the iPhone app needs no

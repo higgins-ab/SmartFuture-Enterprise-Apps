@@ -105,6 +105,7 @@ Defaults are starting values to confirm; all can be changed at run time.
 | Accounting | Stock entry summarisation | Entity | Daily / monthly; daily | INT-016 |
 | Assets | Service scheduling | Entity | On/off; off (OQ-006) | AST-010 |
 | Client portal | Client portal enabled | Entity | On/off; off until launched | POR-001 |
+| Client portal | Details clients can change | Group | List; phone numbers, site and delivery addresses, non-key contacts (to confirm, OQ-037) | POR-011 |
 | Security | Sensitive settings list | Group | List; see CFG-007 | CFG-007 |
 | Mobile apps | Mobile apps enabled for entity (per platform) | Entity | On/off; on | MOB-001, MOB-011 |
 | Mobile apps | Biometric unlock period | Group | Hours; 8 | MOB-003 |

@@ -33,7 +33,7 @@ It is the source of billable events for rentals and service work.
 | AST-010 | The system shall show upcoming events: rentals ending, warranties expiring, scheduled services due. | Should | Draft |
 | AST-011 | The system shall allow an asset to be transferred between clients or sites, keeping history. | Could | Draft |
 | AST-014 | Each customer asset, rental agreement and service record shall belong to the legal entity that sold, rents or services it, and billing shall go to that entity's invoicing. | Must | Draft |
-| AST-015 | The system shall hold service requests raised by clients in the client portal (POR-007) against an asset, with a status, and let staff link each to the service record that resolves it. | Should | Draft |
+| AST-015 | The system shall hold service requests raised by clients in the client portal (POR-007) against an asset, with a status, and let staff link each to the service record that resolves it. Not wanted (OQ-034). | Should | Withdrawn |
 | AST-012 | The system shall keep a full status history per asset (active, under service, returned, retired). | Should | Draft |
 
 ## 4. UI
@@ -47,7 +47,7 @@ It is the source of billable events for rentals and service work.
 **Depends on:** Client service, Catalogue service, Inventory service, Platform.
 
 ## 6. Data
-Customer asset, Rental agreement, Service record, Service request. See [data model](../data-model.md).
+Customer asset, Rental agreement, Service record. See [data model](../data-model.md).
 
 ## 7. Open questions
 OQ-006 (service scheduling / engineer dispatch in scope?).

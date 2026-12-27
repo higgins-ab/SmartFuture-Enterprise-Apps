@@ -19,7 +19,7 @@ affected spec files. Reference the OQ number in the PR description.
 | OQ-020 | Which intercompany transactions will be needed, and when (stock transfers/sales between entities, shared service work, recharges)? | Inventory, Invoicing | | Open |
 | OQ-025 | Odoo Online: is SmartFuture on a **Custom** plan (Odoo's version 18 documentation limits external API access to it; confirm for version 20)? Confirm the asset register, API rate limits, test databases before upgrades, and API version. | Accounting connector | | Open |
 | OQ-028 | Confirm non-functional targets: business hours for availability, RPO/RTO, support hours and incident response times, and growth assumptions (NFR-004, NFR-005, NFR-019, NFR-050). Who will provide support: in-house or a supplier? | NFR | | Open |
-| OQ-034 | Client portal: which tasks (proposed: view invoices and payment status, view products, log service requests)? Is online payment wanted? Which phase (proposed: after the staff web app)? How do clients sign in? | Client portal | | Open |
+| OQ-037 | Client portal: which details can clients change directly (proposed: phone numbers, site and delivery addresses, non-key contacts) and which need staff approval (proposed: legal name, tax registration, primary and billing contacts)? How do clients sign in? Is it delivered before or after the iPhone app? | Client portal | | Open |
 | OQ-035 | Odoo in Singapore, with backups in Europe and Canada: confirm with an adviser what APPI requires (e.g. client notice or consent, checks on Odoo) before client data is sent. | Accounting connector, Privacy | | Open |
 | OQ-036 | What monthly running cost is acceptable (internet line and fixed IP, off-site backups, Odoo subscription, monitoring)? | NFR-014 | | Open |
 | OQ-029 | Mobile app scope: which tasks beyond those in the mobile apps spec §3 (e.g. invoicing, reconciliation review, reports)? Is offline working needed for service and warehouse staff? Rough timing for iPad and Android? | Mobile apps | | Open |
@@ -28,7 +28,8 @@ affected spec files. Reference the OQ number in the PR description.
 ## Answered
 | ID | Question | Answer | Date | Applied in |
 |---|---|---|---|---|
-| OQ-001 | Will clients need self-service access? | **Yes.** Tasks and phase: OQ-034. | 2026-12-27 | New [Client portal](components/10-client-portal.md) component; README, architecture, data model, AST-015, PLT-025, NFR-067 |
+| OQ-034 | Client portal: which tasks and which phase? | **Clients see their invoices and change some of their details. Delivered after the staff web app.** Products, service requests and online payment are not included. | 2026-12-27 | POR-005–007, POR-011–014, CLI-025, AST-015 (withdrawn), CFG registry, README §3.1 |
+| OQ-001 | Will clients need self-service access? | **Yes.** Tasks and phase: see OQ-034. | 2026-12-27 | New [Client portal](components/10-client-portal.md) component; README, architecture, data model, PLT-025, NFR-067 |
 | OQ-003 | Where is data held today, and how much? | **Limited data; it will be entered by hand.** Import tools are no longer needed for launch. | 2026-12-27 | CLI-011, CAT-010, STK-034, NFR-052, NFR-053 |
 | OQ-011 (part) | Which language for the backend? | **Swift for the backend and iPhone app.** | 2026-12-27 | ADR-0010, ADR-0007, architecture §6 |
 | OQ-011 (part) | Who builds the system, and with what tools? | **Built with Claude Code, using Xcode where possible.** | 2026-12-27 | Architecture §6 |

@@ -41,6 +41,7 @@ details. Does not hold financial balances (Invoicing) or assets (Asset service).
 | CLI-021 | Administrators shall be able to mark client attributes as **controlled by the originating entity**. Only users with an editing role in the originating entity (or administrators) may change those attributes; users of other entities can view them and propose changes. | Must | Draft |
 | CLI-022 | Proposed changes to controlled attributes shall be sent to the originating entity for approval, and applied only when approved; all proposals and decisions are audited. | Must | Draft |
 | CLI-023 | By default, the following attributes shall be controlled by the originating entity: legal name (Japanese, kana reading, English), tax registration numbers, default payment terms, and key contacts (primary and billing contacts). Administrators may add or remove attributes from this list. | Must | Draft |
+| CLI-025 | Changes and change proposals made by clients in the client portal (POR-011, POR-012) shall be recorded with the portal user as the author; proposals shall go to the originating entity in the same work queue as staff proposals (CLI-024). | Must | Draft |
 | CLI-024 | Users of the originating entity shall see pending change proposals in a work queue and be notified of new ones; the proposer is notified of the decision. | Should | Draft |
 | CLI-013 | The system shall record a client's qualified invoice issuer registration number (T + 13 digits) where they have one, for information. | Could | Draft |
 

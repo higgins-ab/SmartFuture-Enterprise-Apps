@@ -83,7 +83,7 @@ flowchart LR
 | Reconciliation service | Bank statement import, AI-assisted matching, payment status | [reconciliation](components/05-reconciliation.md) |
 | Platform | Sign-in, roles, audit log, PDF generation, email, scheduled jobs, English/Japanese | [platform](components/06-platform.md) |
 | Mobile apps | Native apps (iPhone first; iPad and Android later) for field service, warehouse, sales and approvals; same backend APIs as the web app | [mobile apps](components/09-mobile-apps.md) |
-| Client portal | Self-service for clients: own invoices, products and service requests | [client portal](components/10-client-portal.md) |
+| Client portal | Self-service for clients: own invoices and details | [client portal](components/10-client-portal.md) |
 | Configuration | Run-time settings, feature switches, companies, countries and locations; separate console | [configuration](components/08-configuration.md) |
 | Accounting connector | Sends accounting documents (invoices, payments, bank lines, stock values, rental assets) to the accounting package; one connector per package, Odoo first | [accounting](integrations/accounting.md) |
 

@@ -15,7 +15,7 @@ erDiagram
   CLIENT ||--o{ CONTACT : has
   CLIENT ||--o{ ADDRESS : has
   CLIENT ||--o{ PORTAL_USER : "self-service by"
-  CUSTOMER_ASSET ||--o{ SERVICE_REQUEST : "requested for"
+  CLIENT ||--o{ CHANGE_PROPOSAL : "proposed for"
   CLIENT ||--o{ CUSTOMER_ASSET : holds
   CATALOGUE_ITEM ||--o{ PRICE : "priced by"
   CATALOGUE_ITEM ||--o{ CUSTOMER_ASSET : "instance of"
@@ -58,7 +58,7 @@ erDiagram
 | Rental agreement | Asset service | asset(s), period, rate, billing frequency, start/end, auto-renew |
 | Service record | Asset service | asset, date, engineer, work done, parts, billable flag |
 | Portal user | Platform | contact, client, sign-in email, language, status, invited by, last sign-in |
-| Service request | Asset service | asset, client, legal entity, raised by (portal user), description, date, status, resulting service record |
+| Change proposal | Client service | client, attribute, current and proposed value, proposed by (staff or portal user), date, status, decided by |
 | Invoice line | Invoicing service | item, quantity, list price, price source (client-specific/country/core/manual), line discount and reason, share of any invoice discount, net amount, tax category |
 | Invoice | Invoicing service | number, client, issue date, due date, currency, invoice-level discount (percentage or amount, reason, approver), subtotal and tax per tax rate, total, status |
 | Expected payment | Invoicing service | invoice, amount outstanding, due date, payment reference |
@@ -73,7 +73,7 @@ erDiagram
 - Each legal entity has a functional currency (JPY for SmartFuture Japan); group totals use the group reporting currency (JPY proposed). Conversion uses the dated exchange rate table and is only for reporting and valuation.
 
 ## Entity scoping
-Records owned by a legal entity: client account, discount limits, client-specific prices, stock location and stock, customer asset, rental agreement, service record, service request, invoice, expected payment, bank account, bank transaction, match. Shared across the group: client, contact, portal user, address, catalogue item, core price list, users. Country price lists are per country. See [ADR-0004](decisions/ADR-0004-multi-entity.md).
+Records owned by a legal entity: client account, discount limits, client-specific prices, stock location and stock, customer asset, rental agreement, service record, invoice, expected payment, bank account, bank transaction, match. Shared across the group: client, contact, portal user, change proposal, address, catalogue item, core price list, users. Country price lists are per country. See [ADR-0004](decisions/ADR-0004-multi-entity.md).
 
 ## Stock vs customer assets
 A serial-numbered unit is a **stock unit** while SmartFuture holds it and a **customer
